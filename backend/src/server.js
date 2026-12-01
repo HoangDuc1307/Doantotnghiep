@@ -7,6 +7,7 @@ import inventoryRouter from './routes/inventory.js';
 import mealPlanRouter from './routes/meal-plan.js';
 import foodsRouter from './routes/foods.js';
 import authRouter from './routes/auth.js';
+import nutritionRouter from './routes/nutrition.js';
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
@@ -26,6 +27,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/inventory', inventoryRouter);
 app.use('/api/meal-plans', mealPlanRouter);
 app.use('/api/foods', foodsRouter);
+app.use('/api/nutrition', nutritionRouter);
 app.use((error, _request, response, _next) => {
   console.error(error);
   response.status(500).json({ message: 'Đã có lỗi máy chủ. Vui lòng thử lại.' });
