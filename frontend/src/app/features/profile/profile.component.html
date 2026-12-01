@@ -1,40 +1,103 @@
-<div class="dialog-backdrop" (click)="dismiss()">
-  <section class="dialog profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-title" (click)="$event.stopPropagation()">
-    <div class="dialog-heading">
-      <div><span class="eyebrow">HỒ SƠ CỦA BẠN</span><h2 id="profile-title">Thiết lập mục tiêu hằng ngày</h2></div>
-      <button type="button" class="icon-button" (click)="dismiss()" [disabled]="saving" aria-label="Đóng thiết lập mục tiêu">×</button>
+<div class="modal-backdrop" (click)="dismiss()">
+  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="profile-title" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 id="profile-title">Mục tiêu năng lượng</h2>
+      <button type="button" class="btn-close" (click)="dismiss()" [disabled]="saving" aria-label="Đóng mục tiêu">×</button>
     </div>
-    <p class="intro profile-intro">Mục tiêu năng lượng giúp chuẩn bị cho tính năng gợi ý thực đơn. Chiều cao và cân nặng là tùy chọn.</p>
-    <form novalidate (submit)="save($event)">
-      <label class="form-field">Mục tiêu năng lượng mỗi ngày (kcal)
-        <input name="dailyCalorieTarget" type="text" inputmode="numeric" [(ngModel)]="dailyCalorieTarget" aria-describedby="calorie-help" [attr.aria-invalid]="formError ? 'true' : null" placeholder="Ví dụ: 2000" />
-      </label>
-      <small id="calorie-help" class="field-hint">Bạn có thể cập nhật mục tiêu này bất cứ lúc nào.</small>
-      <div class="form-split">
-        <label class="form-field">Chiều cao <span class="optional-label">(cm, tùy chọn)</span>
-          <input name="heightCm" type="text" inputmode="decimal" [(ngModel)]="heightCm" placeholder="Ví dụ: 165" />
-        </label>
-        <label class="form-field">Cân nặng <span class="optional-label">(kg, tùy chọn)</span>
-          <input name="weightKg" type="text" inputmode="decimal" [(ngModel)]="weightKg" placeholder="Ví dụ: 55,5" />
-        </label>
+
+    <form novalidate (submit)="save($event)" class="modal-body">
+      <div class="form-row">
+        <label for="calorieInput">Mục tiêu Calo mỗi ngày (kcal) *</label>
+        <input
+          id="calorieInput"
+          name="dailyCalorieTarget"
+          type="text"
+          inputmode="numeric"
+          [(ngModel)]="dailyCalorieTarget"
+          placeholder="Ví dụ: 1800"
+          required
+        />
+        <small class="field-hint">Mức tham chiếu thông thường cho người trưởng thành: 1.800 – 2.200 kcal/ngày.</small>
       </div>
-      <div class="form-split">
-        <label class="form-field">Tuổi <span class="optional-label">(tùy chọn)</span>
-          <input name="ageYears" type="text" inputmode="numeric" [(ngModel)]="ageYears" placeholder="Ví dụ: 22" />
-        </label>
-        <label class="form-field">Giới tính cho công thức <span class="optional-label">(tùy chọn)</span>
-          <select name="sexForEquation" [(ngModel)]="sexForEquation"><option value="">Chưa chọn</option><option value="male">Nam</option><option value="female">Nữ</option></select>
-        </label>
+
+      <div class="form-row">
+        <label for="activityFactor">Hệ số vận động</label>
+        <input
+          id="activityFactor"
+          name="activityFactor"
+          type="number"
+          min="1"
+          max="3"
+          step="0.25"
+          [(ngModel)]="activityFactor"
+          aria-describedby="activityFactor-help"
+        />
+        <small id="activityFactor-help" class="field-hint">Hệ số vận động tính chỉ số cơ bắp khởi đầu cho mục tiêu Calo (thường gặp: 1.2 – 1.725).</small>
       </div>
-      <label class="form-field">Hệ số vận động <span class="optional-label">(tùy chọn)</span>
-        <input name="activityFactor" type="text" inputmode="decimal" [(ngModel)]="activityFactor" placeholder="Chỉ nhập khi có hệ số đã xác định" />
-      </label>
-      @if (formError) { <p class="form-error" role="alert">{{ formError }}</p> }
-      <p class="form-note">Mục tiêu hiện do bạn tự xác nhận. Ứng dụng chưa tự tính BMR hoặc TDEE và không đưa ra tư vấn y khoa.</p>
-      <div class="dialog-actions">
-        @if (canSkip) { <button type="button" class="secondary-button" (click)="dismiss()" [disabled]="saving">Bỏ qua lúc này</button> }
-        <button type="submit" class="primary-button" [disabled]="saving">{{ saving ? 'Đang lưu…' : 'Lưu mục tiêu' }}</button>
+
+      <div class="form-row-grid">
+        <div class="form-row">
+          <label for="heightInput">Chiều cao (cm)</label>
+          <input
+            id="heightInput"
+            name="heightCm"
+            type="text"
+            inputmode="decimal"
+            [(ngModel)]="heightCm"
+            placeholder="Ví dụ: 168"
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="weightInput">Cân nặng (kg)</label>
+          <input
+            id="weightInput"
+            name="weightKg"
+            type="text"
+            inputmode="decimal"
+            [(ngModel)]="weightKg"
+            placeholder="Ví dụ: 62"
+          />
+        </div>
+      </div>
+
+      <div class="form-row-grid">
+        <div class="form-row">
+          <label for="ageInput">Tuổi (năm)</label>
+          <input
+            id="ageInput"
+            name="ageYears"
+            type="text"
+            inputmode="numeric"
+            [(ngModel)]="ageYears"
+            placeholder="Ví dụ: 22"
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="sexSelect">Giới tính sinh học</label>
+          <select id="sexSelect" name="sexForEquation" [(ngModel)]="sexForEquation">
+            <option value="">Chưa chọn</option>
+            <option value="male">Nam</option>
+            <option value="female">Nữ</option>
+          </select>
+        </div>
+      </div>
+
+      @if (formError) {
+        <div class="alert-banner error" role="alert">
+          <span>{{ formError }}</span>
+        </div>
+      }
+
+      <div class="modal-footer">
+        @if (canSkip) {
+          <button type="button" class="btn btn-secondary" (click)="dismiss()" [disabled]="saving">Bỏ qua</button>
+        }
+        <button type="submit" class="btn btn-primary" [disabled]="saving">
+          {{ saving ? 'Đang lưu...' : 'Lưu mục tiêu' }}
+        </button>
       </div>
     </form>
-  </section>
+  </div>
 </div>

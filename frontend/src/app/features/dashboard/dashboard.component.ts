@@ -57,6 +57,10 @@ export class DashboardComponent implements OnInit {
     return this.mealSuggestions.length > 0 && this.unverifiedItems.length === 0;
   }
 
+  openInventory(): void {
+    this.inventoryRequested.emit(new MouseEvent('click'));
+  }
+
   todayLabel(): string {
     return new Date().toLocaleDateString('vi-VN', {
       weekday: 'long',

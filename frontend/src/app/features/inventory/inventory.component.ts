@@ -20,6 +20,18 @@ type FoodField = 'name' | 'quantity' | 'unit' | 'expiry_date';
 type SortOrder = 'newest' | 'name';
 interface Feedback { message: string; tone: 'error' | 'success'; }
 
+interface SpeechRecognitionLike {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+  stop(): void;
+}
+type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
+
 @Component({
   selector: 'app-inventory',
   standalone: true,
@@ -49,6 +61,9 @@ export class InventoryComponent implements OnInit {
   nutritionResults: NutritionFood[] = [];
   searchingNutrition = false;
   nutritionError = '';
+  speechListening = false;
+  speechMessage = '';
+  private recognition: SpeechRecognitionLike | null = null;
   readonly units = ['món', 'g', 'kg', 'ml', 'lít', 'hộp', 'gói', 'chai', 'quả', 'bó'];
 
   constructor(
@@ -58,6 +73,10 @@ export class InventoryComponent implements OnInit {
 
   ngOnInit(): void {
     void this.loadItems();
+  }
+
+  get speechSupported(): boolean {
+    return this.speechRecognitionCtor() !== null;
   }
 
   get visibleItems(): InventoryItem[] {
@@ -81,6 +100,7 @@ export class InventoryComponent implements OnInit {
     this.editing = null;
     this.form = this.blankForm();
     this.clearFormErrors();
+    this.speechMessage = '';
     this.dialogOpen = true;
     this.focusFoodName();
   }
@@ -97,6 +117,7 @@ export class InventoryComponent implements OnInit {
       food_description: item.food_description || null,
     };
     this.clearFormErrors();
+    this.speechMessage = '';
     this.dialogOpen = true;
     this.focusFoodName();
   }
@@ -123,7 +144,59 @@ export class InventoryComponent implements OnInit {
   }
 
   closeDialog(): void {
-    if (!this.saving) this.dialogOpen = false;
+    if (this.saving) return;
+    if (this.speechListening) this.recognition?.stop();
+    this.speechMessage = '';
+    this.dialogOpen = false;
+  }
+
+  toggleSpeechInput(): void {
+    if (this.speechListening) {
+      this.recognition?.stop();
+      return;
+    }
+    if (this.saving) return;
+    const ctor = this.speechRecognitionCtor();
+    if (!ctor) {
+      this.speechMessage = 'Trình duyệt này không hỗ trợ nhập giọng nói. Bạn vẫn có thể gõ tên thủ công.';
+      return;
+    }
+    try {
+      const recognition = new ctor();
+      recognition.lang = 'vi-VN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onresult = (event) => {
+        const transcript = event.results[0]?.[0]?.transcript?.trim() ?? '';
+        if (!transcript) {
+          this.speechMessage = 'Không nhận được giọng nói. Vui lòng thử lại hoặc gõ tên.';
+        } else {
+          this.form = { ...this.form, name: transcript.slice(0, 120) };
+          this.clearFieldError('name');
+          this.speechMessage = `Đã nghe: “${this.form.name}”. Vui lòng xác nhận trước khi lưu.`;
+        }
+        this.changeDetector.markForCheck();
+      };
+      recognition.onerror = (event) => {
+        this.speechMessage = event.error === 'not-allowed'
+          ? 'Cần cấp quyền micro để nhập giọng nói. Bạn có thể gõ tên thủ công.'
+          : 'Không nhận diện được giọng nói. Vui lòng thử lại hoặc gõ tên.';
+        this.changeDetector.markForCheck();
+      };
+      recognition.onend = () => {
+        this.speechListening = false;
+        this.recognition = null;
+        this.changeDetector.markForCheck();
+      };
+      this.recognition = recognition;
+      this.speechListening = true;
+      this.speechMessage = 'Đang nghe... Nhấn dừng hoặc nói tên thực phẩm.';
+      recognition.start();
+    } catch {
+      this.speechListening = false;
+      this.recognition = null;
+      this.speechMessage = 'Không thể bật micro. Vui lòng gõ tên thực phẩm.';
+    }
   }
 
   @HostListener('document:keydown.escape')
@@ -326,6 +399,14 @@ export class InventoryComponent implements OnInit {
 
   private focusFoodName(): void {
     requestAnimationFrame(() => this.foodNameInput?.nativeElement.focus());
+  }
+
+  private speechRecognitionCtor(): SpeechRecognitionCtor | null {
+    const scope = window as unknown as {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    };
+    return scope.SpeechRecognition ?? scope.webkitSpeechRecognition ?? null;
   }
 
   private clearFormErrors(): void {

@@ -1,24 +1,289 @@
-<section class="welcome-row">
-  <div><div class="eyebrow"><span></span> GÓC BẾP HÔM NAY</div><h1>Chào bạn, <em>căn bếp đây rồi.</em></h1><p class="intro">Một chút chăm chút hôm nay, bữa ăn lành mạnh ngày mai.</p></div>
-  <div class="date-chip"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>{{ todayLabel() }}</div>
-</section>
-@if (showProfileReminder) {
-  <section class="profile-reminder" aria-label="Nhắc thiết lập mục tiêu năng lượng">
-    <div><span class="eyebrow">CÁ NHÂN HÓA THỰC ĐƠN</span><strong>Bạn chưa thiết lập mục tiêu năng lượng mỗi ngày.</strong><p>Thêm mục tiêu để sẵn sàng nhận gợi ý thực đơn phù hợp hơn.</p></div>
-    <div class="profile-reminder-actions"><button type="button" class="secondary-button" (click)="reminderDeferred.emit()">Nhắc tôi sau</button><button type="button" class="primary-button" (click)="profileRequested.emit()">Thiết lập</button></div>
+<div class="page-container">
+  <!-- Top Page Header -->
+  <header class="page-header">
+    <div class="header-main">
+      <h1>Tổng quan căn bếp</h1>
+      <span class="header-date">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+        {{ todayLabel() }}
+      </span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary" (click)="inventoryRequested.emit($event)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10H3Z" /><path d="m8 10 4-7 4 7" /></svg>
+        <span>Mở kho thực phẩm</span>
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary"
+        [disabled]="generatingSuggestion || !items.length || calorieTarget === null"
+        (click)="generateSuggestion()"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" /></svg>
+        <span>{{ generatingSuggestion ? 'Đang tạo thực đơn...' : 'Gợi ý bữa ăn từ kho' }}</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Calorie Target Setup Reminder (if unset) -->
+  @if (showProfileReminder) {
+    <div class="alert-banner warning">
+      <div class="alert-icon-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+      </div>
+      <div class="alert-content">
+        <strong>Bạn chưa thiết lập mục tiêu Calo hằng ngày</strong>
+        <span>Thêm mục tiêu năng lượng để AI cân đối khẩu phần các bữa ăn bám sát nhu cầu cơ thể.</span>
+      </div>
+      <div class="alert-actions">
+        <button type="button" class="btn-text" (click)="reminderDeferred.emit()">Nhắc sau</button>
+        <button type="button" class="btn btn-sm btn-primary" (click)="profileRequested.emit()">Cài đặt ngay</button>
+      </div>
+    </div>
+  }
+
+  <!-- 3 Distinct Metric Cards -->
+  <section class="overview-cards-grid" aria-label="Thống kê căn bếp">
+    <!-- Card 1: Kho thực phẩm -->
+    <div
+      class="metric-card"
+      role="link"
+      tabindex="0"
+      (click)="openInventory()"
+      (keydown.enter)="openInventory()"
+    >
+      <div class="card-head">
+        <span class="card-label">KHO THỰC PHẨM</span>
+        <div class="card-icon-avatar icon-pantry">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10H3Z" /><path d="m8 10 4-7 4 7" /></svg>
+        </div>
+      </div>
+      <div class="card-metric">
+        <strong class="number-display">{{ items.length }}</strong>
+        <span class="unit-text">món đang lưu trữ</span>
+      </div>
+      <div class="card-foot">
+        <span class="card-link">Quản lý kho nguyên liệu →</span>
+      </div>
+    </div>
+
+    <!-- Card 2: Cần dùng sớm -->
+    <div
+      class="metric-card"
+      [class.urgent-card]="urgentCount > 0"
+      role="link"
+      tabindex="0"
+      (click)="openInventory()"
+      (keydown.enter)="openInventory()"
+    >
+      <div class="card-head">
+        <span class="card-label" [class.label-urgent]="urgentCount > 0">CẦN DÙNG SỚM</span>
+        <div class="card-icon-avatar icon-urgent">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        </div>
+      </div>
+      <div class="card-metric">
+        <strong class="number-display" [class.text-urgent]="urgentCount > 0">{{ urgentCount }}</strong>
+        <span class="unit-text">món có hạn ≤ 3 ngày</span>
+      </div>
+      <div class="card-foot">
+        <span class="card-link" [class.link-urgent]="urgentCount > 0">Ưu tiên nấu trước →</span>
+      </div>
+    </div>
+
+    <!-- Card 3: Mục tiêu Calo -->
+    <div class="metric-card">
+      <div class="card-head">
+        <span class="card-label">MỤC TIÊU NĂNG LƯỢNG</span>
+        <div class="card-icon-avatar icon-energy">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+        </div>
+      </div>
+      <div class="card-metric">
+        @if (calorieTarget !== null) {
+          <strong class="number-display">{{ calorieTarget | number: '1.0-0' }}</strong>
+          <span class="unit-text">kcal / ngày</span>
+        } @else {
+          <strong class="number-display muted">—</strong>
+          <span class="unit-text">chưa thiết lập</span>
+        }
+      </div>
+      <div class="card-foot">
+        <button type="button" class="card-link-btn" (click)="profileRequested.emit()">
+          {{ calorieTarget === null ? 'Thiết lập mục tiêu →' : 'Đổi mục tiêu Calo →' }}
+        </button>
+      </div>
+    </div>
   </section>
-}
-<section class="dashboard-grid" aria-label="Tóm tắt căn bếp">
-  <a class="overview-stat" href="/inventory" (click)="inventoryRequested.emit($event)">
-    <span class="mini-icon olive"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10H3Z" /><path d="m8 10 4-7 4 7" /></svg></span>
-    <strong>{{ items.length }}</strong><span>thực phẩm trong kho</span><span class="overview-link">Mở kho thực phẩm <span aria-hidden="true">→</span></span>
-  </a>
-  <a class="overview-stat" href="/inventory" (click)="inventoryRequested.emit($event)">
-    <span class="mini-icon peach"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
-    <strong>{{ urgentCount }}</strong><span>món cần dùng sớm</span><span class="overview-link">Xem hạn sử dụng <span aria-hidden="true">→</span></span>
-  </a>
-  <article class="calorie-card"><div class="card-heading"><div><span class="eyebrow">{{ calorieTarget === null ? 'ĐANG HOÀN THIỆN' : 'MỤC TIÊU CỦA BẠN' }}</span><h2>{{ calorieTarget === null ? 'Thực đơn và năng lượng' : 'Năng lượng hằng ngày' }}</h2></div><span class="soft-icon" aria-hidden="true">✳</span></div>
-    @if (calorieTarget === null) { <p class="intro">Thiết lập mục tiêu để nhận gợi ý thực đơn và đối chiếu mức năng lượng ước tính.</p><button type="button" class="meal-link" (click)="profileRequested.emit()">Thiết lập mục tiêu <span aria-hidden="true">→</span></button> }
-  @else { <div class="calorie-target"><strong>{{ calorieTarget | number: '1.0-0' }}</strong><span>kcal mỗi ngày</span></div><button type="button" class="meal-link" (click)="profileRequested.emit()">Cập nhật mục tiêu <span aria-hidden="true">→</span></button><button type="button" class="meal-link" [disabled]="generatingSuggestion || !items.length" (click)="generateSuggestion()">{{ generatingSuggestion ? 'Đang tạo thực đơn ước tính...' : 'Gợi ý bữa ăn từ kho' }} <span aria-hidden="true">→</span></button>@if (!items.length) { <p class="intro">Thêm thực phẩm vào kho để nhận gợi ý.</p> } @if (suggestionError) { <p class="form-error" role="alert">{{ suggestionError }}</p> } @if (suggestion) { <section class="ai-suggestion" aria-label="Gợi ý bữa ăn từ AI"><strong>Gợi ý từ AI</strong><p>{{ suggestionSummary }}</p><div class="meal-suggestions">@for (meal of mealSuggestions; track meal.name) { <article class="meal-suggestion-card"><h3>{{ meal.name }}</h3><div><strong>Khẩu phần AI đề xuất</strong>@for (ingredient of meal.ingredients; track ingredient.inventoryId) { <span>{{ ingredient.name }} <b>{{ ingredient.quantity }} {{ ingredient.unit }}</b></span> }</div><div><strong>Cách nấu</strong><ol>@for (step of meal.steps; track $index) { <li>{{ step }}</li> }</ol></div></article> }</div>@if (unverifiedItems.length) { <p class="intro">Chưa tìm được dữ liệu dinh dưỡng cho: {{ unverifiedNames }}. Thực đơn vẫn dùng được, nhưng chưa có tổng kcal ước tính.</p> } @else { <button type="button" class="primary-button" [disabled]="savingPlan" (click)="saveSuggestion()">{{ savingPlan ? 'Đang lưu thực đơn…' : 'Lưu thực đơn' }}</button><p class="intro">Khẩu phần do AI đề xuất; hãy xác nhận trước khi nấu. Lưu thực đơn không tự trừ kho.</p> } @if (planSaveError) { <p class="form-error" role="alert">{{ planSaveError }}</p> } @if (planSaveMessage) { <p class="intro" role="status">{{ planSaveMessage }}</p> }</section> } @if (savedPlans.length) { <section class="ai-suggestion" aria-label="Thực đơn đã lưu"><strong>Thực đơn đã lưu</strong>@for (plan of savedPlans; track plan.id) { <p>{{ planDateLabel(plan.plan_date) }} · {{ plan.total_kcal | number: '1.0-0' }} kcal · {{ plan.meal_names.join(', ') }}</p><button type="button" class="text-button" [disabled]="loadingPlanDetail" (click)="openPlanDetail(plan.id)">{{ loadingPlanDetail ? 'Đang mở…' : 'Xem chi tiết' }}</button> } @if (planDetailError) { <p class="form-error" role="alert">{{ planDetailError }}</p> } @if (planDetail) { <section class="meal-suggestion-card" aria-label="Chi tiết thực đơn đã lưu"><button type="button" class="text-button" (click)="closePlanDetail()">Đóng chi tiết</button><h3>Thực đơn ngày {{ planDateLabel(planDetail.plan_date) }}</h3><p>{{ planDetail.total_kcal | number: '1.0-0' }} kcal trên mục tiêu {{ planDetail.target_kcal | number: '1.0-0' }} kcal.</p>@for (meal of planDetail.meals; track meal.line_no) { <div><strong>{{ mealSlotLabel(meal.meal_slot) }} · {{ meal.name }}</strong><p>@for (ingredient of meal.ingredients; track ingredient.line_no) { <span>{{ ingredient.food_name }} {{ ingredient.quantity }} {{ ingredient.unit }}; </span> }</p>@if (meal.instructions) { <p>{{ meal.instructions }}</p> }</div> }</section> }</section> } }
-  </article>
-</section>
+
+  <!-- Error Alert -->
+  @if (suggestionError) {
+    <div class="alert-banner error" role="alert">
+      <div class="alert-icon-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+      </div>
+      <div class="alert-content">
+        <strong>Không thể tạo gợi ý</strong>
+        <span>{{ suggestionError }}</span>
+      </div>
+    </div>
+  }
+
+  <!-- Loading State -->
+  @if (generatingSuggestion) {
+    <div class="panel-loading">
+      <div class="spinner"></div>
+      <strong>Đang tối ưu thực đơn từ nguyên liệu trong kho...</strong>
+      <p>AI đang tính toán lượng Calo bám sát mức {{ calorieTarget | number: '1.0-0' }} kcal của bạn.</p>
+    </div>
+  }
+
+  <!-- AI Suggestion Display -->
+  @if (suggestion && !generatingSuggestion) {
+    <section class="content-panel" aria-label="Gợi ý thực đơn">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <span class="section-tag">ĐỀ XUẤT HÔM NAY</span>
+          <h2>Thực đơn tối ưu từ kho</h2>
+          <p class="panel-desc">{{ suggestionSummary }}</p>
+        </div>
+        @if (canSaveSuggestion) {
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="savingPlan"
+            (click)="saveSuggestion()"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" /><polyline points="17 21 17 13 7 13 7 21" /><polyline points="7 3 7 8 15 8" /></svg>
+            <span>{{ savingPlan ? 'Đang lưu...' : 'Lưu thực đơn này' }}</span>
+          </button>
+        }
+      </div>
+
+      @if (planSaveMessage) {
+        <div class="alert-banner success" role="status">
+          <span>✓ {{ planSaveMessage }}</span>
+        </div>
+      }
+
+      @if (planSaveError) {
+        <div class="alert-banner error" role="alert">
+          <span>{{ planSaveError }}</span>
+        </div>
+      }
+
+      <div class="recipes-cards-grid">
+        @for (meal of mealSuggestions; track meal.name; let idx = $index) {
+          <article class="recipe-card">
+            <div class="recipe-card-top">
+              <span class="meal-tag">MÓN 0{{ idx + 1 }}</span>
+              <h3>{{ meal.name }}</h3>
+            </div>
+
+            <div class="recipe-ingredients-block">
+              <span class="block-label">Nguyên liệu định lượng:</span>
+              <div class="ing-tags-wrap">
+                @for (ingredient of meal.ingredients; track ingredient.inventoryId) {
+                  <span class="ing-chip">
+                    <span class="name">{{ ingredient.name }}</span>
+                    <strong class="qty">{{ ingredient.quantity }} {{ ingredient.unit }}</strong>
+                  </span>
+                }
+              </div>
+            </div>
+
+            <div class="recipe-steps-block">
+              <span class="block-label">Cách nấu:</span>
+              <ol class="steps-numbered-list">
+                @for (step of meal.steps; track $index) {
+                  <li>
+                    <span class="step-badge">{{ $index + 1 }}</span>
+                    <p>{{ step }}</p>
+                  </li>
+                }
+              </ol>
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (unverifiedItems.length) {
+        <div class="alert-banner warning" style="margin-top: 18px;">
+          <span>Lưu ý: Chưa đối chiếu được dữ liệu dinh dưỡng cho <strong>{{ unverifiedNames }}</strong>. Thực đơn có thể nấu nhưng chưa có tổng Calo chính thức.</span>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Saved Plans List -->
+  @if (savedPlans.length > 0) {
+    <section class="content-panel" aria-label="Lịch sử thực đơn">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <span class="section-tag">NHẬT KÝ</span>
+          <h2>Thực đơn đã lưu</h2>
+        </div>
+        <span class="badge-pill">{{ savedPlans.length }} bản ghi</span>
+      </div>
+
+      <div class="saved-plans-stack">
+        @for (plan of savedPlans; track plan.id) {
+          <div class="saved-plan-card">
+            <div class="plan-date-badge">
+              <strong>{{ planDateLabel(plan.plan_date) }}</strong>
+            </div>
+            <div class="plan-info-text">
+              <span class="plan-kcal-pill">{{ plan.total_kcal | number: '1.0-0' }} kcal</span>
+              <span class="dishes-names">{{ plan.meal_names.join(' • ') }}</span>
+            </div>
+            <div class="plan-cta">
+              <button
+                type="button"
+                class="btn btn-sm btn-secondary"
+                [disabled]="loadingPlanDetail"
+                (click)="openPlanDetail(plan.id)"
+              >
+                {{ loadingPlanDetail ? '...' : 'Chi tiết' }}
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Plan Detail Box -->
+      @if (planDetail) {
+        <div class="plan-detail-overlay">
+          <div class="detail-header-row">
+            <div>
+              <h3>Thực đơn ngày {{ planDateLabel(planDetail.plan_date) }}</h3>
+              <div class="detail-kcal-meta">
+                <span>Tổng: <strong>{{ planDetail.total_kcal | number: '1.0-0' }} kcal</strong></span>
+                <span class="divider">/</span>
+                <span>Mục tiêu: {{ planDetail.target_kcal | number: '1.0-0' }} kcal</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" (click)="closePlanDetail()">Đóng</button>
+          </div>
+
+          <div class="detail-meals-grid">
+            @for (meal of planDetail.meals; track meal.line_no) {
+              <div class="detail-meal-card">
+                <span class="slot-pill">{{ mealSlotLabel(meal.meal_slot) }}</span>
+                <h4>{{ meal.name }}</h4>
+                <p class="meal-ing-line">
+                  <strong>Nguyên liệu: </strong>
+                  @for (ingredient of meal.ingredients; track ingredient.line_no) {
+                    <span>{{ ingredient.food_name }} ({{ ingredient.quantity }} {{ ingredient.unit }})@if (!$last) {, }</span>
+                  }
+                </p>
+                @if (meal.instructions) {
+                  <p class="meal-instruct">{{ meal.instructions }}</p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </section>
+  }
+</div>
