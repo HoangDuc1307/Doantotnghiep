@@ -31,14 +31,39 @@ test('verifyMealPlan calculates kcal only for g or kg inventory and retains inve
   assert.equal(kilogramResult.totalKcal, 218);
 });
 
-test('verifyMealPlan rejects exceeding stock and keeps count-based inventory partial', () => {
+test('verifyMealPlan rejects exceeding stock and keeps unmapped unit inventory partial', () => {
   const grams = [{ id: 'pork', name: 'Thịt lợn', unit: 'g', availableQuantity: 200, energyKcalPer100g: 109 }];
   assert.throws(() => verifyMealPlan({ meals: [{ name: 'Sai', ingredients: [{ inventoryId: 'pork', quantity: 201, unit: 'g' }], steps: ['Nấu.'] }] }, grams, 2000));
   assert.throws(() => verifyMealPlan({ meals: [{ name: 'Sai đơn vị', ingredients: [{ inventoryId: 'pork', quantity: 1, unit: 'kg' }], steps: ['Nấu.'] }] }, grams, 2000));
-  const partial = verifyMealPlan({ meals: [{ name: 'Trứng', ingredients: [{ inventoryId: 'egg', quantity: 1, unit: 'quả' }], steps: ['Nấu.'] }] }, [{ id: 'egg', name: 'Trứng', unit: 'quả', availableQuantity: 2, energyKcalPer100g: 143 }], 2000);
+  const partial = verifyMealPlan(
+    { meals: [{ name: 'Bánh', ingredients: [{ inventoryId: 'snack', quantity: 1, unit: 'gói' }], steps: ['Mở ăn.'] }] },
+    [{ id: 'snack', name: 'Bánh quy', unit: 'gói', availableQuantity: 2, energyKcalPer100g: 143 }],
+    2000,
+  );
   assert.equal(partial.totalKcal, null);
   assert.equal(partial.knownKcal, null);
-  assert.deepEqual(partial.unverifiedItems, [{ id: 'egg', name: 'Trứng' }]);
+  assert.deepEqual(partial.unverifiedItems, [{ id: 'snack', name: 'Bánh quy' }]);
+});
+
+test('verifyMealPlan converts household units (quả, bát, thìa) to grams and calculates verified kcal', () => {
+  const items = [
+    { id: 'egg', name: 'Trứng gà', unit: 'quả', availableQuantity: 4, energyKcalPer100g: 165.6 },
+    { id: 'oil', name: 'Dầu ăn', unit: 'thìa canh', availableQuantity: 5, energyKcalPer100g: 900 },
+  ];
+  const plan = {
+    meals: [{
+      name: 'Trứng chiên',
+      ingredients: [
+        { inventoryId: 'egg', quantity: 2, unit: 'quả' }, // 2 quả = 100g -> 165.6 kcal
+        { inventoryId: 'oil', quantity: 1, unit: 'thìa canh' }, // 1 thìa canh = 10g -> 90 kcal
+      ],
+      steps: ['Đánh trứng.', 'Chiên với dầu.'],
+    }],
+  };
+  const result = verifyMealPlan(plan, items, 1500);
+  assert.equal(result.totalKcal, 255.6);
+  assert.equal(result.confidence, 'estimated');
+  assert.equal(result.unverifiedItems.length, 0);
 });
 
 test('verifyMealPlan keeps known kcal separate when 300 g pork belly has no verified profile', () => {

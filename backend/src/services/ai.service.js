@@ -1,3 +1,5 @@
+import { convertToGrams } from './nutrition-engine.service.js';
+
 const baseUrl = (process.env.MOTAPIS_BASE_URL || 'https://motapis.com/v1').replace(/\/+$/, '');
 const model = process.env.MOTAPIS_MODEL || 'gpt-6-sol';
 
@@ -70,10 +72,7 @@ function normalizeUnit(unit) {
 }
 
 function gramsFor(item, quantity) {
-  const unit = normalizeUnit(item.unit);
-  if (unit === 'g') return quantity;
-  if (unit === 'kg') return quantity * 1000;
-  return null;
+  return convertToGrams(item.name, item.unit, quantity);
 }
 
 export async function generateMealSuggestion(input) {
