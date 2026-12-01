@@ -8,11 +8,11 @@
 
 ## Tóm tắt nhanh phiên 2026-12-01 (tuần 8/15)
 
-- **Đã commit 4 nhóm backend**: `bb2da8a` (engine dinh dưỡng, alias, đơn vị gia đình), `a5c6688` (kiểm chứng đơn vị trước khi tính kcal), `57732ac` (API `/api/nutrition` nhận mã vạch), `517b81d` (guard migration). Backend `npm test` **27/27**.
-- **Đã có code nhưng chưa commit**: nhập giọng nói ở form kho (T05) và các sửa a11y. Build Angular development đạt, **chưa có snapshot browser** vì thiếu tài khoản QA.
+- **Đã commit 6 nhóm**: `bb2da8a` (engine dinh dưỡng, alias, đơn vị gia đình), `a5c6688` (kiểm chứng đơn vị), `57732ac` (API `/api/nutrition` nhận mã vạch), `517b81d` (guard migration), `d3be008` (skill + sửa tổng hợp tiến độ), `f46b90c` (giao diện, giọng nói, a11y). Backend `npm test` **27/27**; Angular dev build đạt lúc 08:37.
+- **Frontend đã commit nhưng chưa browser QA**: nhập giọng nói form kho (T05) và các sửa a11y; **chưa có snapshot** vì thiếu tài khoản QA. Commit `f46b90c` cũng gồm đợt làm mới token CSS/index.html có sẵn trong working tree; build đạt nhưng chưa review runtime từng màn hình.
 - **Migration**: chỉ sửa file SQL theo phê duyệt; **chưa chạy psql, chưa đụng database**.
-- **Skill**: cài thêm 4 skill (`grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`) → tổng **34**; `skills-lock.json` ghi rõ nguồn.
-- **Chờ bạn**: duyệt apply migration, cung cấp tài khoản QA (hoặc chấp nhận bỏ snapshot), ngày bắt đầu thực tế; frontend agent đang trả kết quả a11y.
+- **Skill**: cài thêm 4 skill (`grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`) → tổng **34**; `skills-lock.json` ghi rõ nguồn. 30 skill nền vẫn chưa được track trong Git.
+- **Chờ bạn**: duyệt apply migration, cung cấp tài khoản QA (hoặc chấp nhận bỏ snapshot), ngày bắt đầu thực tế, và quyết định có đưa 30 skill nền (~27 MB) cùng file báo cáo `.docx` vào repo hay không.
 - Chi tiết từng commit và bằng chứng ở cuối tệp, mục `### 2026-12-01 — tuần 8/15...`, và trong `docs/AGENT_TASKS.md`.
 
 ### Quy tắc cập nhật cho Team Lead
@@ -24,7 +24,7 @@
 
 ## Đã triển khai
 
-Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026-12-01; phần gắn nhãn "chưa commit" hoặc "chưa browser" chưa phải xác nhận runtime đầy đủ. Bản ghi cũ 2026-11-04 vẫn là lịch sử.
+Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026-12-01; phần gắn nhãn "chưa browser" chưa phải xác nhận runtime đầy đủ. Bản ghi cũ 2026-11-04 vẫn là lịch sử.
 
 - Backend Express có health check `GET /api/health`, request logger không ghi body, CORS theo whitelist `FRONTEND_ORIGINS` (tương thích `FRONTEND_ORIGIN` cũ) và JSON body giới hạn 32 KB.
 - Xác thực tài khoản: `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`; mật khẩu được băm bằng `scrypt`, token bearer HMAC có hạn 7 ngày.
@@ -40,7 +40,8 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 - Gợi ý bữa ăn AI: `POST /api/meal-plans/suggestions` yêu cầu bearer token và dùng tối đa 15 thực phẩm có hạn gần nhất thuộc tài khoản. Model mặc định là `gpt-6-sol`; AI trả tối đa ba bữa theo mã bản ghi kho và gram khẩu phần ước tính, còn backend tính kcal từ dữ liệu dinh dưỡng đã lưu. Trước khi gọi AI, Dashboard tự thử ghép tối đa ba thực phẩm chưa liên kết với kết quả DLPL gần nhất; thực đơn luôn ghi rõ kcal là ước tính, không phải số đo hay tư vấn y tế.
 - Nền tảng dinh dưỡng có cấu trúc (commit `bb2da8a`, `a5c6688`): 28 hồ sơ tham chiếu, từ điển đồng nghĩa, quy đổi đơn vị gia đình; backend kiểm chứng đơn vị trước khi cộng kcal.
 - API `POST /api/nutrition/resolve|confirm` đã mount và nhận tra cứu **chỉ bằng mã vạch** 8–14 chữ số (commit `57732ac`). Chưa có UI quét QR, chưa áp migration nên chưa có dữ liệu thật cho luồng này.
-- Nhập giọng nói cho form kho (Web Speech API, `vi-VN`, người dùng xác nhận transcript) đã có mã trong `inventory.component.*` nhưng **chưa commit** (T05); build development đạt, chưa kiểm thử tương tác trình duyệt.
+- Nhập giọng nói cho form kho (Web Speech API, `vi-VN`, người dùng xác nhận transcript) đã commit `f46b90c` (T05); build development đạt 08:37, chưa kiểm thử tương tác trình duyệt.
+- Giao diện làm mới token màu/font/bán kính và bổ sung a11y (viewport cho phép zoom, thẻ metric dùng bàn phím, nút icon có tên, input hệ số vận động có nhãn, focus rõ) nằm trong commit `f46b90c`; chưa có snapshot browser nghiệm thu.
 - Cài thêm 4 skill (`grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`), nâng tổng skill dự án lên **34**; mục đích: làm rõ yêu cầu và giữ mô hình nghiệp vụ nhất quán giữa các phiên.
 - Chưa có mã nguồn cho: quên/đặt lại mật khẩu (giao diện chỉ báo chưa triển khai), UI quét QR, đồng bộ kho offline/hàng đợi, BMR/TDEE tự tính, lưu/xem kế hoạch thực đơn hay đề xuất có năng lượng được kiểm chứng offline. Mục tiêu calo được gửi như ngữ cảnh cho gợi ý AI nhưng không được dùng để khẳng định thực đơn đáp ứng mục tiêu hoặc đưa ra khuyến nghị sức khỏe.
 
@@ -52,15 +53,15 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 
 ## Đang thực hiện
 
-- T02 (dọn commit treo): phần backend đã commit; nhóm a11y frontend do `flint#medium` đang xử lý, Team Lead sẽ tự review diff trước khi commit.
-- T05 (nhập giọng nói): mã đã có nhưng chưa commit; chờ kiểm thử browser (thiếu tài khoản QA để mở modal kho).
+- T02 (dọn commit treo): backend + frontend + docs đã commit (`bb2da8a`, `a5c6688`, `57732ac`, `f46b90c`, `d3be008`); còn lại quyết định với 30 skill nền và báo cáo `.docx`.
+- T05 (nhập giọng nói): mã đã commit `f46b90c`; chờ kiểm thử browser (thiếu tài khoản QA để mở modal kho). Sub-agent `flint#medium` đã trả kết quả a11y, Team Lead tự review diff và build lại đạt.
 - T01b (migration): **blocked / vàng** — đã sửa guard trong file SQL, chờ phê duyệt apply riêng.
 
 ## Ưu tiên tiếp theo
 
-1. Nhận kết quả frontend a11y, tự review diff, chạy build rồi commit frontend + docs; giữ phần tổng hợp ở đầu tệp luôn khớp mã.
-2. Kiểm thử browser nút "Nói" ở viewport 360 × 640; cần tài khoản QA hoặc phương án thay thế do người dùng cung cấp.
-3. Xin phê duyệt apply migration `001 → 002` trên DB scratch có backup; **không tự chạy**.
+1. Kiểm thử browser nút "Nói" ở viewport 360 × 640; cần tài khoản QA hoặc phương án thay thế do người dùng cung cấp.
+2. Xin phê duyệt apply migration `001 → 002` trên DB scratch có backup; **không tự chạy**.
+3. Quyết định có commit 30 skill nền (~27 MB, hiện `?? .agents/skills/*`) và file báo cáo `.docx` (đang tăng từ 2,6 MB lên 4,9 MB) hay giữ ngoài repo; commit riêng nếu được duyệt.
 4. Tuần 9–10: QR (UI quét + xác nhận dữ liệu), sau đó BMR/TDEE tự tính; offline kho tuần 10–11.
 5. Kiểm thử trên điện thoại thật luồng đăng ký → hồ sơ → kho (bài cũ từ 2026-11-04, vẫn mở). Không chặn quản lý kho bằng yêu cầu mục tiêu calo.
 
@@ -75,9 +76,11 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 - Dashboard hiện tự lưu kết quả DLPL đầu tiên cho tối đa ba thực phẩm chưa liên kết trước khi tạo gợi ý. Điều này khác với quyết định chỉ tự ghép khi tên chuẩn hóa khớp đúng duy nhất; cần sửa trước khi coi kcal ước tính là đáng tin cậy.
 - Các mục lịch sử 2026-10-26 nói về thay đổi trực tiếp trong `app.component.*` là đúng tại thời điểm đó, nhưng không còn là vị trí mã hiện tại sau refactor 2026-11-02; chức năng tương ứng hiện thuộc các feature component.
 - Phần tổng hợp ở đầu tệp từng bị bỏ sót các cập nhật 2026-12-01 (chỉ ghi nhật ký cuối), khiến người đọc từ đầu tưởng chưa làm gì; đã thêm mục "Tóm tắt nhanh" và cập nhật các mục trên. Không lặp lại lỗi này.
-- Reviewer chỉ ra hồi quy a11y: viewport chặn zoom, `metric-card` không dùng bàn phím, nút `×` không tên, `.alert-bar` không tồn tại, `activityFactor` mất input. Đang sửa; chưa có snapshot browser nghiệm thu.
+- Reviewer chỉ ra hồi quy a11y: viewport chặn zoom, `metric-card` không dùng bàn phím, nút `×` không tên, `.alert-bar` không tồn tại, `activityFactor` mất input. Đã sửa trong `f46b90c` (build đạt); chưa có snapshot browser nghiệm thu.
 - Migration 001/002 đã sửa guard nhưng chưa apply; thứ tự đúng là 001 → 002 → import 28 hồ sơ. Không chạy khi chưa có phê duyệt và backup.
 - Chưa có tài khoản QA để vào modal kho; T05 chưa có bằng chứng tương tác dù build đạt.
+- 30 skill nền trong `.agents/skills/` vẫn là `??` dù `AGENTS.md` nói dự án có 34 skill; cần quyết định track hay giữ máy. File báo cáo `.docx` cũng đang `M` với dung lượng tăng gấp đôi, chưa rõ nội dung nên chưa commit.
+- Commit `f46b90c` gộp cả đợt đổi thiết kế CSS/index.html có sẵn trong working tree; build đạt nhưng chưa review runtime từng màn hình trên trình duyệt.
 
 ## Kết quả kiểm thử
 
@@ -503,3 +506,10 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 - Triển khai nhập giọng nói cho form kho (T05): nút “Nói” dùng Web Speech API (`vi-VN`, `interimResults=false`), transcript trim/cắt 120 ký tự, hiển thị `role="status"` để người dùng xác nhận trước khi lưu; có fallback thủ công khi trình duyệt không hỗ trợ hoặc từ chối micro. Bổ sung `aria-label`, `aria-pressed` và CSS `.speech-row`. Angular development build thành công (1,59 MB). **Chưa có snapshot browser**: `agent-browser` khởi chạy Chrome được và thấy đúng màn hình đăng nhập, nhưng không có tài khoản QA hợp lệ để mở modal kho; đã đóng phiên browser, không coi build là xác minh tương tác.
 - Đang xử lý các hồi quy a11y do Reviewer chỉ ra (viewport chặn zoom, `metric-card` không dùng bàn phím, nút `×` không tên, `.alert-bar` không tồn tại, `activityFactor` mất input); Team Lead tự sửa phần trong `inventory.component.html`, giao phần còn lại cho `flint#medium`. Migration `20261123_001/002`: sau khi người dùng phê duyệt “chỉ sửa file SQL”, đã thêm guard `DO $$` cho hai constraint để re-apply an toàn và commit `517b81d`; **chưa chạy psql, chưa đụng database** — việc áp dụng vẫn là vàng, chờ phê duyệt riêng.
 - Bàn giao chi tiết, trạng thái task và bằng chứng model nằm trong `docs/AGENT_TASKS.md`.
+
+### 2026-12-01 — tiếp nối: skill làm rõ yêu cầu, commit frontend và làm sạch tổng hợp
+
+- Cài thêm `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling` từ `mattpocock/skills`; `skills list` báo 34 skill, `skills-lock.json` có 4 entry, audit Gen/Socket/Snyk an toàn. `AGENTS.md` mục 5.7 giải thích hai skill `grill-*` chỉ là điểm vào. Commit `d3be008`; phần đầu `PROGRESS.md` được sửa để người đọc từ đầu thấy ngay việc đã làm.
+- Sub-agent `flint-40b-free#medium` trả báo cáo G5-A11Y: bỏ chặn zoom, thẻ metric dùng được bằng Enter, nút icon-only có `aria-label`, nav có `aria-current`, khôi phục input `activityFactor`, đổi `.alert-bar` thành `.alert-banner`, bỏ `outline:none`. Build lần 1 fail `TS2345` do emit `Event` vào output `MouseEvent`, sửa bằng handler `openInventory()` rồi build lần 2 đạt 08:35:59.
+- Team Lead tự review diff, chạy lại `npm.cmd run build -- --configuration development` lúc 08:37:20 → `Application bundle generation complete`, initial total 1,59 MB. `git diff --cached --check` sạch, quét không có secret thật (chỉ trùng biến `showPassword`). Commit `f46b90c` gồm 10 file frontend; trong đó có đợt làm mới design token CSS/index.html có sẵn trong working tree từ trước, build đạt nhưng **chưa có snapshot browser**.
+- Cập nhật phần tổng hợp và Task Board theo 6 commit hiện có. Vẫn chờ: apply migration, tài khoản QA cho T05, ngày bắt đầu thực tế, quyết định với 30 skill nền chưa track và báo cáo `.docx` đang thay đổi.
