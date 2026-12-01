@@ -1,0 +1,276 @@
+{
+  "version": "1.0.0",
+  "aliases": {
+    "gạo": "Gạo tẻ máy",
+    "gạo tẻ": "Gạo tẻ máy",
+    "cơm": "Gạo tẻ máy",
+    "cơm trắng": "Gạo tẻ máy",
+    "cơm gạo tẻ": "Gạo tẻ máy",
+    
+    "trứng": "Trứng gà",
+    "hột gà": "Trứng gà",
+    "trứng gà ta": "Trứng gà",
+    "trứng gà công nghiệp": "Trứng gà",
+    
+    "thịt heo": "Thịt lợn nạc",
+    "thịt lợn": "Thịt lợn nạc",
+    "thịt nạc": "Thịt lợn nạc",
+    "nạc heo": "Thịt lợn nạc",
+    "nạc dăm": "Thịt lợn nạc",
+    "thịt heo nạc": "Thịt lợn nạc",
+    "thịt thăn lợn": "Thịt lợn nạc",
+    "thịt thăn heo": "Thịt lợn nạc",
+    "thịt ba chỉ": "Thịt lợn nạc",
+    "thịt ba rọi": "Thịt lợn nạc",
+    "ba chỉ": "Thịt lợn nạc",
+    "ba rọi": "Thịt lợn nạc",
+    "ba chỉ heo": "Thịt lợn nạc",
+    "ba chỉ lợn": "Thịt lợn nạc",
+    "ba rọi heo": "Thịt lợn nạc",
+    "thịt xay": "Thịt lợn nạc",
+    "thịt băm": "Thịt lợn nạc",
+    "sườn heo": "Thịt lợn nạc",
+    "sườn lợn": "Thịt lợn nạc",
+    
+    "đậu hũ": "Đậu phụ",
+    "đậu hủ": "Đậu phụ",
+    "tàu hũ": "Đậu phụ",
+    "đậu khuôn": "Đậu phụ",
+    
+    "cà chua bi": "Cà chua",
+    "trái cà chua": "Cà chua",
+    "quả cà chua": "Cà chua",
+    
+    "muống": "Rau muống",
+    "rau muống nước": "Rau muống",
+    "rau muống cạn": "Rau muống",
+    
+    "bắp cải": "Cải bắp",
+    "bắp sú": "Cải bắp",
+    "cải sú": "Cải bắp",
+    
+    "bí đỏ": "Bí ngô",
+    "bí rợ": "Bí ngô",
+    
+    "bí đao": "Bí đao (bí xanh)",
+    "bí xanh": "Bí đao (bí xanh)",
+    "bí chanh": "Bí đao (bí xanh)",
+    
+    "cải cay": "Cải xanh",
+    "cải bẹ xanh": "Cải xanh",
+    "cải đắng": "Cải xanh",
+    
+    "mồng tơi": "Rau mồng tơi",
+    "mùng tơi": "Rau mồng tơi",
+    
+    "bồ ngót": "Rau ngót",
+    "rau bù ngót": "Rau ngót",
+    "ngót": "Rau ngót",
+    
+    "đỗ xanh": "Đậu xanh (đậu tắt)",
+    "đậu xanh": "Đậu xanh (đậu tắt)",
+    "đỗ xanh hạt": "Đậu xanh (đậu tắt)",
+    
+    "củ khoai lang": "Khoai lang",
+    "khoai lang vàng": "Khoai lang",
+    "khoai lang tím": "Khoai lang",
+    
+    "cá rô": "Cá rô phi",
+    "cá phi": "Cá rô phi",
+    "phi lê cá rô phi": "Cá rô phi",
+    
+    "tôm": "Tôm đồng",
+    "tôm sông": "Tôm đồng",
+    "tôm tép": "Tôm đồng",
+    "tép đồng": "Tôm đồng",
+    "tép": "Tôm đồng",
+    
+    "tỏi": "Tỏi ta",
+    "củ tỏi": "Tỏi ta",
+    "tỏi bắc": "Tỏi ta",
+    
+    "hành hoa": "Hành lá (hành hoa)",
+    "hành lá": "Hành lá (hành hoa)",
+    "hành tươi": "Hành lá (hành hoa)",
+    
+    "đường": "Đường kính",
+    "đường trắng": "Đường kính",
+    "đường cát": "Đường kính",
+    "đường cát trắng": "Đường kính",
+    
+    "thịt bò": "Thịt bò thăn sống, nạc lọc mỡ ngoài",
+    "bò thăn": "Thịt bò thăn sống, nạc lọc mỡ ngoài",
+    "thăn bò": "Thịt bò thăn sống, nạc lọc mỡ ngoài",
+    "thịt bò thăn": "Thịt bò thăn sống, nạc lọc mỡ ngoài",
+    "bắp bò": "Thịt bò thăn sống, nạc lọc mỡ ngoài",
+    "nạc bò": "Thịt bò thăn sống, nạc lọc mỡ ngoài",
+    
+    "thịt gà": "Thịt gà thịt và da sống, không tính xương",
+    "thịt gà sống": "Thịt gà thịt và da sống, không tính xương",
+    "gà ta": "Thịt gà thịt và da sống, không tính xương",
+    "gà công nghiệp": "Thịt gà thịt và da sống, không tính xương",
+    "ức gà": "Thịt gà thịt và da sống, không tính xương",
+    "đùi gà": "Thịt gà thịt và da sống, không tính xương",
+    
+    "dầu ăn": "Dầu đậu tương",
+    "dầu thực vật": "Dầu đậu tương",
+    "dầu chiên": "Dầu đậu tương",
+    "dầu nành": "Dầu đậu tương",
+    
+    "củ hành tây": "Hành tây",
+    
+    "tiêu": "Hạt tiêu",
+    "tiêu đen": "Hạt tiêu",
+    "tiêu sọ": "Hạt tiêu",
+    "tiêu xay": "Hạt tiêu",
+    "bột tiêu": "Hạt tiêu",
+    
+    "nước mắm": "Nước mắm cá, loại tham chiếu ready-to-serve",
+    "mắm": "Nước mắm cá, loại tham chiếu ready-to-serve",
+    "nước mắm ngon": "Nước mắm cá, loại tham chiếu ready-to-serve",
+    
+    "muối": "Muối ăn",
+    "muối tinh": "Muối ăn",
+    "muối bọt": "Muối ăn",
+    "muối i-ốt": "Muối ăn",
+    
+    "hành khô": "Hành khô dạng củ tươi, chưa phi hoặc sấy",
+    "hành tím": "Hành khô dạng củ tươi, chưa phi hoặc sấy",
+    "củ hành tím": "Hành khô dạng củ tươi, chưa phi hoặc sấy",
+    "củ hành khô": "Hành khô dạng củ tươi, chưa phi hoặc sấy",
+    
+    "gừng": "Gừng tươi",
+    "củ gừng": "Gừng tươi"
+  },
+  "general_units": {
+    "g": 1,
+    "gam": 1,
+    "gram": 1,
+    "kg": 1000,
+    "kí": 1000,
+    "ký": 1000,
+    "cân": 1000,
+    "lạng": 100
+  },
+  "food_units": {
+    "Trứng gà": {
+      "quả": 50,
+      "trái": 50,
+      "hột": 50
+    },
+    "Cà chua": {
+      "quả": 100,
+      "trái": 100
+    },
+    "Cải bắp": {
+      "bắp": 500,
+      "nửa bắp": 250,
+      "đĩa": 150
+    },
+    "Bí ngô": {
+      "miếng": 200,
+      "khúc": 150
+    },
+    "Bí đao (bí xanh)": {
+      "khúc": 150,
+      "khoanh": 100
+    },
+    "Khoai lang": {
+      "củ": 150
+    },
+    "Cá rô phi": {
+      "con": 200
+    },
+    "Tỏi ta": {
+      "tép": 4,
+      "củ": 30
+    },
+    "Hành lá (hành hoa)": {
+      "cây": 10,
+      "nhánh": 10
+    },
+    "Hành tây": {
+      "củ": 150
+    },
+    "Hành khô dạng củ tươi, chưa phi hoặc sấy": {
+      "củ": 15
+    },
+    "Gừng tươi": {
+      "củ": 30,
+      "nhánh": 15,
+      "lát": 3
+    },
+    "Đậu phụ": {
+      "bìa": 150,
+      "miếng": 100,
+      "thanh": 100
+    },
+    "Gạo tẻ máy": {
+      "bát": 65,
+      "chén": 65,
+      "bát con": 65,
+      "lon": 200
+    },
+    "Đường kính": {
+      "thìa": 5,
+      "muỗng": 5,
+      "thìa cà phê": 5,
+      "muỗng cà phê": 5,
+      "thìa canh": 12,
+      "muỗng canh": 12
+    },
+    "Muối ăn": {
+      "thìa": 4,
+      "muỗng": 4,
+      "thìa cà phê": 4,
+      "muỗng cà phê": 4,
+      "nhúm": 1
+    },
+    "Hạt tiêu": {
+      "thìa": 3,
+      "muỗng": 3,
+      "thìa cà phê": 3,
+      "muỗng cà phê": 3,
+      "rắc": 0.5
+    },
+    "Dầu đậu tương": {
+      "thìa": 5,
+      "muỗng": 5,
+      "thìa cà phê": 5,
+      "muỗng cà phê": 5,
+      "thìa canh": 10,
+      "muỗng canh": 10,
+      "ml": 0.92
+    },
+    "Nước mắm cá, loại tham chiếu ready-to-serve": {
+      "thìa": 5,
+      "muỗng": 5,
+      "thìa cà phê": 5,
+      "muỗng cà phê": 5,
+      "thìa canh": 10,
+      "muỗng canh": 10,
+      "ml": 1.15
+    },
+    "Rau muống": {
+      "bó": 300,
+      "mớ": 300,
+      "nắm": 150,
+      "đĩa": 200
+    },
+    "Rau mồng tơi": {
+      "bó": 300,
+      "mớ": 300,
+      "nắm": 150
+    },
+    "Rau ngót": {
+      "bó": 250,
+      "mớ": 250,
+      "nắm": 100
+    },
+    "Cải xanh": {
+      "bó": 300,
+      "mớ": 300,
+      "cây": 50
+    }
+  }
+}

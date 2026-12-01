@@ -22,10 +22,17 @@ test('readEnergyKcal keeps an actual zero and rejects missing or invalid raw val
   assert.equal(toNutritionFood({ id: 'missing-kcal', name: 'Nước', energy_kcal_per_100g: null }), null);
 });
 
-test('exact nutrition matching does not substitute lean pork for pork belly', () => {
-  const foods = [{ id: 'lean-pork', description: 'Thịt lợn nạc', energy_kcal_per_100g: 139 }];
-  assert.equal(findSingleExactFood(foods, 'thịt ba chỉ'), null);
+test('exact nutrition matching matches aliases like thịt heo, thịt ba chỉ, trứng', () => {
+  const foods = [
+    { id: 'lean-pork', description: 'Thịt lợn nạc', energy_kcal_per_100g: 139 },
+    { id: 'egg', description: 'Trứng gà', energy_kcal_per_100g: 166 },
+  ];
   assert.deepEqual(findSingleExactFood(foods, '  THỊT  LỢN NẠC '), foods[0]);
+  assert.deepEqual(findSingleExactFood(foods, 'thịt heo'), foods[0]);
+  assert.deepEqual(findSingleExactFood(foods, 'thịt ba chỉ'), foods[0]);
+  assert.deepEqual(findSingleExactFood(foods, 'hột gà'), foods[1]);
+  assert.deepEqual(findSingleExactFood(foods, 'trứng'), foods[1]);
+  assert.equal(findSingleExactFood(foods, 'thịt đà điểu'), null);
 });
 
 test('reference CSV has 28 valid 100 g nutrition records with source metadata', async () => {

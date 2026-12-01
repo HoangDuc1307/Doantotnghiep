@@ -1,4 +1,5 @@
 import { pool } from '../db/pool.js';
+import { resolveCanonicalFoodName } from '../services/nutrition-engine.service.js';
 
 const baseUrl = 'https://api.dulieuphapluat.vn/v1';
 const source = 'Bảng thành phần thực phẩm Việt Nam (Viện Dinh dưỡng Quốc gia qua DLPL API)';
@@ -33,8 +34,18 @@ export function normalizeFoodName(value) {
 export function findSingleExactFood(foods, name) {
   const normalizedName = normalizeFoodName(name);
   if (!normalizedName || !Array.isArray(foods)) return null;
-  const matches = foods.filter((food) => normalizeFoodName(food.description) === normalizedName);
-  return matches.length === 1 ? matches[0] : null;
+
+  const exactMatches = foods.filter((food) => normalizeFoodName(food.description) === normalizedName);
+  if (exactMatches.length === 1) return exactMatches[0];
+  if (exactMatches.length > 1) return null;
+
+  const canonical = normalizeFoodName(resolveCanonicalFoodName(name));
+  if (canonical && canonical !== normalizedName) {
+    const aliasMatches = foods.filter((food) => normalizeFoodName(food.description) === canonical);
+    if (aliasMatches.length === 1) return aliasMatches[0];
+  }
+
+  return null;
 }
 
 async function getDlpl(path) {
@@ -85,29 +96,36 @@ export async function findExactNutritionFood(name) {
     `SELECT id, description, energy_kcal_per_100g
      FROM foods`,
   );
-  const localMatch = findSingleExactFood(local.rows.map(toStoredNutritionFood).filter(Boolean), normalizedName);
+  const localMatch = findSingleExactFood(local.rows.map(toStoredNutritionFood).filter(Boolean), name);
   if (localMatch) return localMatch;
 
-  const searched = await getDlpl(`/nutrition-foods?q=${encodeURIComponent(name)}&per_page=10`);
-  const searchedMatch = findSingleExactFood(Array.isArray(searched) ? searched.map(toNutritionFood).filter(Boolean) : [], normalizedName);
+  const targetSearch = resolveCanonicalFoodName(name) || name;
+  const searched = await getDlpl(`/nutrition-foods?q=${encodeURIComponent(targetSearch)}&per_page=10`);
+  const searchedMatch = findSingleExactFood(Array.isArray(searched) ? searched.map(toNutritionFood).filter(Boolean) : [], targetSearch);
   if (!searchedMatch) return null;
   const detail = toNutritionFood(await getDlpl(`/nutrition-foods/${encodeURIComponent(searchedMatch.id)}`));
-  return detail && normalizeFoodName(detail.description) === normalizedName ? saveDlplFood(detail) : null;
+  const normalizedDetail = detail ? normalizeFoodName(detail.description) : '';
+  const isMatch = normalizedDetail === normalizedName || normalizedDetail === normalizeFoodName(targetSearch);
+  return detail && isMatch ? saveDlplFood(detail) : null;
 }
 
 export async function search(request, response, next) {
   const query = typeof request.query.q === 'string' ? request.query.q.trim() : '';
   if (query.length < 2 || query.length > 120) return response.status(400).json({ message: 'Nhập ít nhất 2 ký tự để tìm thực phẩm Việt Nam.' });
   try {
+    const canonical = resolveCanonicalFoodName(query);
+    const searchTerms = canonical && canonical !== query ? [query, canonical] : [query];
+
     const local = await pool.query(
       `SELECT source_id AS id, description, energy_kcal_per_100g
        FROM foods
-       WHERE source_id ~ '^(SMILING2013|VN2007|USDA_SR2018):' AND description ILIKE '%' || $1 || '%'
+       WHERE source_id ~ '^(SMILING2013|VN2007|USDA_SR2018):'
+         AND (description ILIKE '%' || $1 || '%' OR description ILIKE '%' || $2 || '%')
        ORDER BY description ASC LIMIT 8`,
-      [query],
+      [searchTerms[0], searchTerms[1] || searchTerms[0]],
     );
     if (local.rowCount) return response.json(local.rows.map((food) => ({ ...food, energy_kcal_per_100g: Number(food.energy_kcal_per_100g) })));
-    const foods = await getDlpl(`/nutrition-foods?q=${encodeURIComponent(query)}&per_page=10`);
+    const foods = await getDlpl(`/nutrition-foods?q=${encodeURIComponent(canonical || query)}&per_page=10`);
     response.json(Array.isArray(foods) ? foods.map(toNutritionFood).filter(Boolean).slice(0, 8) : []);
   } catch (error) {
     if (error instanceof DlplError) return response.status(502).json({ message: error.message });
