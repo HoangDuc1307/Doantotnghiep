@@ -6,6 +6,15 @@
 - MVP hiện tại là ứng dụng Angular 22 ở `frontend` và API Node.js/Express với PostgreSQL ở `backend`. Theo mã nguồn và kiểm thử ngày 2026-11-04, phạm vi thực tế là xác thực tài khoản, hồ sơ mục tiêu năng lượng và quản lý kho thực phẩm; chưa suy diễn các chức năng khác từ định hướng đề tài.
 - Nguồn xác minh trạng thái ưu tiên là mã nguồn, cấu hình và kết quả kiểm thử có ngày ghi rõ. `README.md` mô tả cách chạy và `PROGRESS.md` ghi lịch sử, quyết định và bàn giao; tài liệu không thay thế mã nguồn hay kiểm thử hiện thời.
 
+## Tóm tắt nhanh phiên 2026-12-01 (tuần 8/15)
+
+- **Đã commit 4 nhóm backend**: `bb2da8a` (engine dinh dưỡng, alias, đơn vị gia đình), `a5c6688` (kiểm chứng đơn vị trước khi tính kcal), `57732ac` (API `/api/nutrition` nhận mã vạch), `517b81d` (guard migration). Backend `npm test` **27/27**.
+- **Đã có code nhưng chưa commit**: nhập giọng nói ở form kho (T05) và các sửa a11y. Build Angular development đạt, **chưa có snapshot browser** vì thiếu tài khoản QA.
+- **Migration**: chỉ sửa file SQL theo phê duyệt; **chưa chạy psql, chưa đụng database**.
+- **Skill**: cài thêm 4 skill (`grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`) → tổng **34**; `skills-lock.json` ghi rõ nguồn.
+- **Chờ bạn**: duyệt apply migration, cung cấp tài khoản QA (hoặc chấp nhận bỏ snapshot), ngày bắt đầu thực tế; frontend agent đang trả kết quả a11y.
+- Chi tiết từng commit và bằng chứng ở cuối tệp, mục `### 2026-12-01 — tuần 8/15...`, và trong `docs/AGENT_TASKS.md`.
+
 ### Quy tắc cập nhật cho Team Lead
 
 - Sau mỗi phiên làm việc đáng kể, Team Lead đọc `AGENTS.md`, `README.md`, mã nguồn liên quan và cập nhật tệp này. Trước khi kết luận một chức năng đã hoàn thành, phải kiểm tra mã nguồn thực tế và ghi rõ bằng chứng.
@@ -15,7 +24,7 @@
 
 ## Đã triển khai
 
-Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026-11-04; chưa phải xác nhận runtime của máy hiện tại.
+Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026-12-01; phần gắn nhãn "chưa commit" hoặc "chưa browser" chưa phải xác nhận runtime đầy đủ. Bản ghi cũ 2026-11-04 vẫn là lịch sử.
 
 - Backend Express có health check `GET /api/health`, request logger không ghi body, CORS theo whitelist `FRONTEND_ORIGINS` (tương thích `FRONTEND_ORIGIN` cũ) và JSON body giới hạn 32 KB.
 - Xác thực tài khoản: `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`; mật khẩu được băm bằng `scrypt`, token bearer HMAC có hạn 7 ngày.
@@ -29,7 +38,11 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 - PWA có `manifest.webmanifest` và service worker cache vỏ giao diện đã tải. Chỉnh sửa hay đồng bộ dữ liệu kho khi offline chưa có.
 - Dữ liệu USDA Foundation Foods: bảng `foods`, importer có thể chạy lại an toàn và API tìm kiếm để người dùng xác nhận thực phẩm. Bản nguồn 10/2026 đã nhập 95 bản ghi có kcal/100 g; tệp nguồn cục bộ bị Git ignore.
 - Gợi ý bữa ăn AI: `POST /api/meal-plans/suggestions` yêu cầu bearer token và dùng tối đa 15 thực phẩm có hạn gần nhất thuộc tài khoản. Model mặc định là `gpt-6-sol`; AI trả tối đa ba bữa theo mã bản ghi kho và gram khẩu phần ước tính, còn backend tính kcal từ dữ liệu dinh dưỡng đã lưu. Trước khi gọi AI, Dashboard tự thử ghép tối đa ba thực phẩm chưa liên kết với kết quả DLPL gần nhất; thực đơn luôn ghi rõ kcal là ước tính, không phải số đo hay tư vấn y tế.
-- Chưa có mã nguồn cho: quên/đặt lại mật khẩu (giao diện chỉ báo chưa triển khai), QR, nhập giọng nói, tra cứu sản phẩm, dữ liệu dinh dưỡng có cấu trúc, tính năng lượng tiêu thụ thực tế, lưu/xem kế hoạch thực đơn hay đề xuất có năng lượng được kiểm chứng. Mục tiêu calo được gửi như ngữ cảnh cho gợi ý AI nhưng không được dùng để khẳng định thực đơn đáp ứng mục tiêu hoặc đưa ra khuyến nghị sức khỏe.
+- Nền tảng dinh dưỡng có cấu trúc (commit `bb2da8a`, `a5c6688`): 28 hồ sơ tham chiếu, từ điển đồng nghĩa, quy đổi đơn vị gia đình; backend kiểm chứng đơn vị trước khi cộng kcal.
+- API `POST /api/nutrition/resolve|confirm` đã mount và nhận tra cứu **chỉ bằng mã vạch** 8–14 chữ số (commit `57732ac`). Chưa có UI quét QR, chưa áp migration nên chưa có dữ liệu thật cho luồng này.
+- Nhập giọng nói cho form kho (Web Speech API, `vi-VN`, người dùng xác nhận transcript) đã có mã trong `inventory.component.*` nhưng **chưa commit** (T05); build development đạt, chưa kiểm thử tương tác trình duyệt.
+- Cài thêm 4 skill (`grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`), nâng tổng skill dự án lên **34**; mục đích: làm rõ yêu cầu và giữ mô hình nghiệp vụ nhất quán giữa các phiên.
+- Chưa có mã nguồn cho: quên/đặt lại mật khẩu (giao diện chỉ báo chưa triển khai), UI quét QR, đồng bộ kho offline/hàng đợi, BMR/TDEE tự tính, lưu/xem kế hoạch thực đơn hay đề xuất có năng lượng được kiểm chứng offline. Mục tiêu calo được gửi như ngữ cảnh cho gợi ý AI nhưng không được dùng để khẳng định thực đơn đáp ứng mục tiêu hoặc đưa ra khuyến nghị sức khỏe.
 
 ### Quyết định kỹ thuật còn hiệu lực
 
@@ -39,14 +52,17 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 
 ## Đang thực hiện
 
-- Không có chức năng nào đang thực hiện dở được ghi nhận sau phiên này.
+- T02 (dọn commit treo): phần backend đã commit; nhóm a11y frontend do `flint#medium` đang xử lý, Team Lead sẽ tự review diff trước khi commit.
+- T05 (nhập giọng nói): mã đã có nhưng chưa commit; chờ kiểm thử browser (thiếu tài khoản QA để mở modal kho).
+- T01b (migration): **blocked / vàng** — đã sửa guard trong file SQL, chờ phê duyệt apply riêng.
 
 ## Ưu tiên tiếp theo
 
-1. Kiểm thử lại trên điện thoại thật luồng đăng ký → bỏ qua/lưu hồ sơ → cập nhật mục tiêu, nhất là bàn phím ảo và hộp thoại nhỏ. Browser automation ở viewport 360 × 640 đã xác nhận luồng chính, nhưng không thay thế thiết bị thật.
-2. Mở rộng kiểm thử tự động từ validation hồ sơ sang API xác thực, hồ sơ và CRUD kho.
-3. Khi có chức năng thực đơn, chỉ yêu cầu mục tiêu calo tại điểm người dùng mở chức năng đó; không chặn quản lý kho.
-4. Khi bắt đầu chức năng QR hoặc thực đơn, kiểm chứng nguồn dữ liệu sản phẩm/dinh dưỡng và khả năng truy cập trước khi thiết kế tích hợp; không dùng số liệu AI tự tạo làm nguồn tính năng lượng.
+1. Nhận kết quả frontend a11y, tự review diff, chạy build rồi commit frontend + docs; giữ phần tổng hợp ở đầu tệp luôn khớp mã.
+2. Kiểm thử browser nút "Nói" ở viewport 360 × 640; cần tài khoản QA hoặc phương án thay thế do người dùng cung cấp.
+3. Xin phê duyệt apply migration `001 → 002` trên DB scratch có backup; **không tự chạy**.
+4. Tuần 9–10: QR (UI quét + xác nhận dữ liệu), sau đó BMR/TDEE tự tính; offline kho tuần 10–11.
+5. Kiểm thử trên điện thoại thật luồng đăng ký → hồ sơ → kho (bài cũ từ 2026-11-04, vẫn mở). Không chặn quản lý kho bằng yêu cầu mục tiêu calo.
 
 ## Vấn đề tồn đọng
 
@@ -58,6 +74,10 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 - USDA Foundation Foods chỉ có 95 bản ghi có trường kcal trong bản tải 10/2026; phạm vi chưa bao phủ toàn bộ thực phẩm tại Việt Nam. Thực phẩm chưa được người dùng chọn USDA, hoặc dùng đơn vị khác g/kg, không được đưa vào phép tính kcal.
 - Dashboard hiện tự lưu kết quả DLPL đầu tiên cho tối đa ba thực phẩm chưa liên kết trước khi tạo gợi ý. Điều này khác với quyết định chỉ tự ghép khi tên chuẩn hóa khớp đúng duy nhất; cần sửa trước khi coi kcal ước tính là đáng tin cậy.
 - Các mục lịch sử 2026-10-26 nói về thay đổi trực tiếp trong `app.component.*` là đúng tại thời điểm đó, nhưng không còn là vị trí mã hiện tại sau refactor 2026-11-02; chức năng tương ứng hiện thuộc các feature component.
+- Phần tổng hợp ở đầu tệp từng bị bỏ sót các cập nhật 2026-12-01 (chỉ ghi nhật ký cuối), khiến người đọc từ đầu tưởng chưa làm gì; đã thêm mục "Tóm tắt nhanh" và cập nhật các mục trên. Không lặp lại lỗi này.
+- Reviewer chỉ ra hồi quy a11y: viewport chặn zoom, `metric-card` không dùng bàn phím, nút `×` không tên, `.alert-bar` không tồn tại, `activityFactor` mất input. Đang sửa; chưa có snapshot browser nghiệm thu.
+- Migration 001/002 đã sửa guard nhưng chưa apply; thứ tự đúng là 001 → 002 → import 28 hồ sơ. Không chạy khi chưa có phê duyệt và backup.
+- Chưa có tài khoản QA để vào modal kho; T05 chưa có bằng chứng tương tác dù build đạt.
 
 ## Kết quả kiểm thử
 
@@ -426,3 +446,60 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 - Xác minh: backend `npm.cmd test` đạt 14/14, gồm ca phân biệt kcal thiếu với 0. Không sửa frontend trong mốc này nên không chạy lại Angular build; backend runtime dùng PostgreSQL cục bộ và API test riêng.
 - Còn thiếu theo báo cáo: không có tệp dữ liệu cho 20 công thức V1. Để hiện thực an toàn cần từng công thức có tên, khẩu phần, danh sách `food_id` phù hợp đúng loại/phần/trạng thái sống-chín, lượng và đơn vị, hướng dẫn, nguồn/phiên bản và căn cứ quy đổi cho quả/hộp/ml. Chưa có hợp đồng API/UI cho chọn một bữa hay cả ngày, đổi khẩu phần hoặc nhiều phương án để xếp hạng; hiện AI chỉ tạo một tập món và chỉ phương án đủ tổng kcal mới có thể so mục tiêu. Chưa có khoảng năng lượng hoặc quy đổi có căn cứ nên hệ thống tiếp tục trả phần kcal đã tính cùng nguyên liệu thiếu.
 - QR, giọng nói, BMR/TDEE và đồng bộ kho offline tiếp tục để các phiên riêng, không mở rộng trong mốc này.
+
+### 2026-11-23 — nâng cấp cơ chế nạp Skills và chuẩn hóa quy tắc AGENTS.md
+
+- Phát hiện nguyên nhân Agent không nhận diện được skills: Antigravity tìm kiếm skills dự án tại `.agents/skills/<name>/SKILL.md`, trong khi các lệnh cài đặt trước đây lưu vào cache `autoskills` ngoài workspace.
+- Khởi tạo thư mục `.agents/skills` tại workspace và sao chép/tích hợp đầy đủ 28 skills lập trình từ `.codex`, `~/.agents/skills` và cache dự án: bao quát Angular 22, Express, PostgreSQL, REST API, UI/UX (`ui-ux-pro-max`), Ponytail refactoring, Testing/QA (TDD, E2E, Chrome DevTools), Security và `nutrition-engine`.
+- Nâng cấp toàn diện `AGENTS.md` theo nguyên tắc không xóa bỏ nội dung cũ: phổ quát hóa cho mọi AI Agent (Antigravity, Codex, Claude, Gemini, Cursor,...), trao toàn quyền đọc hiểu toàn bộ thư mục chứa code, kích hoạt cơ chế điều phối Multi-Agent tự động (AI Team Lead cùng các vai trò Frontend Agent, Backend Agent, QA Agent, Reviewer Agent), và quy định cụ thể cách áp dụng 28 skills lập trình.
+- Kiểm thử backend: 14/14 bài test native Node.js đạt thành công 100%.
+
+### 2026-11-23 — triển khai Nutrition Engine: từ điển đồng nghĩa & quy đổi đơn vị gia đình
+
+- Giữ nguyên vẹn 100% file gốc `docs/PWA_Nutrition_Reference_V1_28.csv` để bảo toàn tính liêm chính học thuật và mã băm SHA-256 đối chiếu với Báo cáo Chương 2.
+- Xây dựng `backend/src/data/food_standards.json` và service `backend/src/services/nutrition-engine.service.js`:
+  - **Từ điển đồng nghĩa (Aliases)**: Bao quát hơn 60 biến thể tên vùng miền và tên rút gọn (*thịt heo, thịt lợn, hột gà, trứng, bồ ngót, đậu hũ, bắp cải, bí đỏ, nước mắm, dầu ăn, cơm...*). Tích hợp vào `food.controller.js` giúp tự động nhận diện và tìm kiếm thực phẩm chính xác.
+  - **Quy đổi đơn vị gia đình (Household Units)**: Nâng cấp hàm `gramsFor()` trong `ai.service.js` hỗ trợ các đơn vị đời thường (*quả trứng = 50g, quả cà chua = 100g, củ hành tây = 150g, bát cơm = 65g gạo thô, thìa canh dầu = 10g, tép tỏi = 4g, bó rau = 250-300g, lạng = 100g, cân = 1000g, ml = 0.92-1.15g*).
+- Viết mới bộ test `backend/src/services/nutrition-engine.service.test.js` và cập nhật các test liên quan; toàn bộ **20/20 bài test backend** chạy đạt 100% (gồm 15 test cũ và 5 test mới).
+- Khắc phục triệt để lỗi tra cứu "thịt ba chỉ": ánh xạ alias `thịt ba chỉ`, `ba chỉ`, `thịt ba rọi`, `ba rọi` về hồ sơ thực phẩm chuẩn, bảo đảm API `GET /api/foods/search` trả kết quả dinh dưỡng chuẩn hóa (139 kcal/100g) thay vì thông báo "Chưa tìm thấy thực phẩm phù hợp".
+- Đồng bộ hóa toàn bộ các tệp backend, database test, skills và tài liệu từ worktree sang thư mục làm việc chính `D:\Đồ án tốt nghiệp`.
+
+### 2026-11-23 — Đại tu toàn diện Frontend UI/UX (Bếp Nhà): Loại bỏ cảm giác "Giao diện do AI làm", Chuẩn hóa PWA Mobile-First
+
+- **Bối cảnh & Đánh giá**: Sau buổi báo cáo tiến độ lần 1 trước hội đồng khoa học, giao diện frontend bị phê bình là mang cảm giác "giao diện do AI làm" (generic AI template / AI slop):
+  - Bảng màu xám xanh pastel nhạt nhòa, thiếu điểm nhấn ấm cúng của một căn bếp gia đình Việt Nam.
+  - Hình minh họa mâm cơm vẽ bằng div CSS và các biểu tượng hoa thị lạm dụng, thiếu tính thực tế và chuyên nghiệp.
+  - Thanh điều hướng sidebar trên màn hình nhỏ bị ẩn hoàn toàn (`display: none`), thiếu Bottom Navigation Bar chuẩn PWA di động.
+  - Hệ thống typography chưa phân cấp rõ rệt; form nhập liệu và modal còn thô cứng, kích thước chữ một số nơi quá bé (8-9px) gây khó khăn cho trải nghiệm người dùng và vi phạm chuẩn tiếp cận (accessibility).
+- **Phương án thiết kế mới (Áp dụng các skills: `frontend-design`, `ui-ux-pro-max`, `ui-styling`, `design-system`, `accessibility`)**:
+  - **Concept thẩm mỹ**: *Ấm cúng - Hiện đại - Đậm chất Ẩm thực Việt (Warm Editorial Culinary & Contemporary Kitchen)*. Kết hợp tông nền giấy nến ấm (`#FBF9F4`), màu than củi sâu đậm (`#1C1E1C`), điểm nhấn cam đất teracotta (`#D96B43` / `#C3532C`) và xanh thảo mộc (`#2A5C43`).
+  - **Kiến trúc PWA Mobile-First**: Bổ sung Bottom Navigation Bar trực quan trên thiết bị di động (Tổng quan, Kho thực phẩm, Thực đơn); thiết kế dạng thẻ nổi có bóng nhẹ (tactile elevation) và bottom-sheet thân thiện ngón tay cái.
+  - **Tái thiết kế các thành phần cốt lõi**:
+    - `auth.component`: Xóa bỏ hình đĩa cơm vẽ CSS giả lập; thay bằng bố cục Editorial hiện đại, typography ấn tượng, form đăng nhập/đăng ký gọn gàng, rõ ràng.
+    - `app.component`: Header tối giản hiện đại, Bottom Navigation Bar linh hoạt, badge đếm số lượng thực phẩm trực quan, toast feedback trang nhã.
+    - `dashboard.component`: Card thống kê trực quan, thanh năng lượng calo / chỉ số sinh động, khu vực đề xuất thực đơn AI được cấu trúc đẹp mắt, hiển thị định lượng thân thiện.
+    - `inventory.component`: Danh sách thực phẩm với thẻ trạng thái hạn dùng (Tươi mới / Cần dùng sớm / Quá hạn) bắt mắt, thanh tìm kiếm - lọc - sắp xếp tiện dụng, hộp thoại thêm/sửa món tối ưu form touch và tra cứu dinh dưỡng 1-chạm.
+    - `styles.css` & `auth.css`: Tái cấu trúc Design Tokens CSS variables, hoàn thiện micro-interactions, responsive hoàn chỉnh trên cả mobile 360px và desktop.
+- **Tích hợp Skills chống AI-Slop từ GitHub & Chuẩn hóa thiết kế phần mềm thực thụ**:
+  - Nghiên cứu và tích hợp hai bộ skills nổi bật trên GitHub chuyên trị lỗi "giao diện do AI làm":
+    1. **`no-slop-ui`** (`LeoStehlik/no-slop-ui`): Chuẩn hóa giao diện theo triết lý *"Normal, functional, honest, clean"* (lấy cảm hứng từ Stripe, Linear, GitHub, Raycast). Cấm triệt để: Hero marketing trong công cụ nội bộ, thẻ bo góc quá khổ (bubbly radius), hiệu ứng nhảy hover (`translateY`), nhãn gắn hạt phát sáng (kicker with pulse dot), câu chữ marketing sáo rỗng.
+    2. **`antislop-design`** (`Vanszs/AntiSlopUI`): Áp dụng bài kiểm tra *Brand Swap Test*, cấm lưới 3 card marketing khuôn mẫu, loại bỏ khối gradient mờ giả tạo, tối ưu mật độ thông tin (information density).
+  - Áp dụng triệt để vào codebase:
+    - **Màn hình Đăng nhập**: Chuyển thành thẻ xác thực tập trung, sắc nét, tối giản chuẩn Stripe/GitHub, xóa sạch bảng giới thiệu brochure thừa thãi.
+    - **Dashboard**: Xóa bỏ hoàn toàn Hero section và 3 khối thẻ to khuôn mẫu; thay bằng thanh tóm tắt chỉ số tinh gọn (Stat Strip) và bảng điều khiển thao tác trực tiếp.
+    - **Kho thực phẩm**: Bảng dữ liệu mật độ cao (Data Table) chuẩn phần mềm quản lý, thao tác đổi nhanh số lượng một chạm và kiểm soát hạn dùng trực quan.
+    - **Hệ thống Design Tokens**: Bo góc chuẩn mực 6px–8px, đường viền thanh mảnh 1px (`#E2E8F0`), nền trung tính nhã nhặn (`#F8FAFC`), dung lượng bundle CSS giảm ngoạn mục từ 60 kB xuống 22 kB.
+  - **Kết quả kiểm thử & Nghiệm thu**:
+    - Angular Production Build (`ng build`): 100% thành công không có lỗi hoặc cảnh báo (`Initial total: 314.54 kB`, thời gian build: 2.8s).
+    - Backend Unit Tests (`npm test`): 20/20 bài kiểm thử vượt qua tuyệt đối (100% pass, 0 fail).
+    - Đã đồng bộ mã nguồn hoàn chỉnh sang thư mục thực thi máy chủ của người dùng `D:\Đồ án tốt nghiệp`.
+
+### 2026-12-01 — tuần 8/15: nâng cấp điều phối Multi-Agent, dọn commit treo và nền tảng nutrition/QR
+
+- Cập nhật `AGENTS.md`: sửa số skill 28→30 (bổ sung `no-slop-ui`, `antislop-design`, `review`), thêm mục 4.4 (hợp đồng sub-agent, ma trận model free đã chốt, cổng QA/Reviewer, tối đa 2 sub-agent song song), bổ sung handoff/thu hồi lock ở mục 9 và mục 11 “chế độ chạy tiếp” với phân loại xanh/vàng/đỏ. Tạo `docs/AGENT_TASKS.md` (bảng trạng thái máy đọc được) và `.agents/RUNBOOK.md` (quy trình một vòng lặp). Tuần hiện tại **8/15** lấy theo xác nhận của người dùng; ngày bắt đầu trong kế hoạch DOCX vẫn để trống nên không tự suy diễn.
+- **Hiệu chỉnh model free (đã chốt giữ nguyên)**: QA `hy4-flash-free#high` chạy thật `npm test`, `node --check`, Angular build; Reviewer `seaglass-alpha-free#max` tìm đúng 4 vấn đề đã biết và phát hiện thêm hồi quy a11y/`activityFactor`; Backend `seaglass-alpha-free#max` làm T01 theo TDD. Không đổi sang `tidepool#max`/`beam#medium` vì chưa có bằng chứng yếu hơn. Hai key dạng `sk...` do người dùng gửi trong phiên **không được dùng** cho sub-agent, không ghi vào repo/Task Board; tiếp tục dùng riêng `MOTAPIS_API_KEY` cho AI gợi món.
+- **Backend T01 hoàn tất**: mount `/api/nutrition` vào `backend/src/server.js`; tách `validateResolveInput()` để cho phép tra cứu chỉ bằng `barcode` (8–14 chữ số), vẫn giữ validation tên 2–120 ký tự, `food_state` ≤ 60 và không đụng auth/CORS. Bằng chứng: RED 21 test/1 fail → GREEN 27/27; Team Lead chạy lại `npm.cmd test` được 27/27; `node --check` 3 file đạt.
+- **Commit atomic đã tạo**: `bb2da8a` (nutrition engine + alias + quy đổi gia đình + 28 hồ sơ tham chiếu), `a5c6688` (kiểm chứng đơn vị trước khi tính kcal), `57732ac` (API nutrition nhận barcode + import script). Mỗi commit đều kiểm tra `git diff --cached` không có mẫu secret trước khi commit; không dùng `git add .`, không force push.
+- Triển khai nhập giọng nói cho form kho (T05): nút “Nói” dùng Web Speech API (`vi-VN`, `interimResults=false`), transcript trim/cắt 120 ký tự, hiển thị `role="status"` để người dùng xác nhận trước khi lưu; có fallback thủ công khi trình duyệt không hỗ trợ hoặc từ chối micro. Bổ sung `aria-label`, `aria-pressed` và CSS `.speech-row`. Angular development build thành công (1,59 MB). **Chưa có snapshot browser**: `agent-browser` khởi chạy Chrome được và thấy đúng màn hình đăng nhập, nhưng không có tài khoản QA hợp lệ để mở modal kho; đã đóng phiên browser, không coi build là xác minh tương tác.
+- Đang xử lý các hồi quy a11y do Reviewer chỉ ra (viewport chặn zoom, `metric-card` không dùng bàn phím, nút `×` không tên, `.alert-bar` không tồn tại, `activityFactor` mất input); Team Lead tự sửa phần trong `inventory.component.html`, giao phần còn lại cho `flint#medium`. Migration `20261123_001/002`: sau khi người dùng phê duyệt “chỉ sửa file SQL”, đã thêm guard `DO $$` cho hai constraint để re-apply an toàn và commit `517b81d`; **chưa chạy psql, chưa đụng database** — việc áp dụng vẫn là vàng, chờ phê duyệt riêng.
+- Bàn giao chi tiết, trạng thái task và bằng chứng model nằm trong `docs/AGENT_TASKS.md`.
