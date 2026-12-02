@@ -10,7 +10,7 @@
 
 - **Đã commit 6 nhóm**: `bb2da8a` (engine dinh dưỡng, alias, đơn vị gia đình), `a5c6688` (kiểm chứng đơn vị), `57732ac` (API `/api/nutrition` nhận mã vạch), `517b81d` (guard migration), `d3be008` (skill + sửa tổng hợp tiến độ), `f46b90c` (giao diện, giọng nói, a11y). Backend `npm test` **27/27**; Angular dev build đạt lúc 08:37.
 - **Frontend đã commit nhưng chưa browser QA**: nhập giọng nói form kho (T05) và các sửa a11y; **chưa có snapshot** vì thiếu tài khoản QA. Commit `f46b90c` cũng gồm đợt làm mới token CSS/index.html có sẵn trong working tree; build đạt nhưng chưa review runtime từng màn hình.
-- **Migration**: chỉ sửa file SQL theo phê duyệt; **chưa chạy psql, chưa đụng database**.
+- **Migration (2026-12-02)**: đã backup `C:\Users\duc12\AppData\Local\Temp\opencode\pantry_pwa_pre_migration_20261202_081258.sql` (56338 bytes) rồi áp `001/002` + import 28 hồ sơ trên `localhost:5433/pantry_pwa` theo phê duyệt scratch. Verify: foods 127, ref_28 28, aliases 127, 3 nguồn nutrition.
 - **Skill**: cài thêm 4 skill (`grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`) → tổng **34**; `skills-lock.json` ghi rõ nguồn. 30 skill nền vẫn chưa được track trong Git.
 - **Chờ bạn**: duyệt apply migration, cung cấp tài khoản QA (hoặc chấp nhận bỏ snapshot), ngày bắt đầu thực tế, và quyết định có đưa 30 skill nền (~27 MB) cùng file báo cáo `.docx` vào repo hay không.
 - Chi tiết từng commit và bằng chứng ở cuối tệp, mục `### 2026-12-01 — tuần 8/15...`, và trong `docs/AGENT_TASKS.md`.
@@ -55,12 +55,12 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 
 - T02 (dọn commit treo): backend + frontend + docs đã commit (`bb2da8a`, `a5c6688`, `57732ac`, `f46b90c`, `d3be008`); còn lại quyết định với 30 skill nền và báo cáo `.docx`.
 - T05 (nhập giọng nói): mã đã commit `f46b90c`; chờ kiểm thử browser (thiếu tài khoản QA để mở modal kho). Sub-agent `flint#medium` đã trả kết quả a11y, Team Lead tự review diff và build lại đạt.
-- T01b (migration): **blocked / vàng** — đã sửa guard trong file SQL, chờ phê duyệt apply riêng.
+- T01b (migration): **done (scratch)** — đã backup + apply 001/002 + import 28 hồ sơ ngày 2026-12-02 theo phê duyệt.
 
 ## Ưu tiên tiếp theo
 
 1. Kiểm thử browser nút "Nói" ở viewport 360 × 640; cần tài khoản QA hoặc phương án thay thế do người dùng cung cấp.
-2. Xin phê duyệt apply migration `001 → 002` trên DB scratch có backup; **không tự chạy**.
+2. Cung cấp tài khoản QA để mình kiểm thử browser nút "Nói" (T05) tại viewport 360×640 và chụp snapshot.
 3. Quyết định có commit 30 skill nền (~27 MB, hiện `?? .agents/skills/*`) và file báo cáo `.docx` (đang tăng từ 2,6 MB lên 4,9 MB) hay giữ ngoài repo; commit riêng nếu được duyệt.
 4. Tuần 9–10: QR (UI quét + xác nhận dữ liệu), sau đó BMR/TDEE tự tính; offline kho tuần 10–11.
 5. Kiểm thử trên điện thoại thật luồng đăng ký → hồ sơ → kho (bài cũ từ 2026-11-04, vẫn mở). Không chặn quản lý kho bằng yêu cầu mục tiêu calo.
@@ -77,7 +77,7 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 - Các mục lịch sử 2026-10-26 nói về thay đổi trực tiếp trong `app.component.*` là đúng tại thời điểm đó, nhưng không còn là vị trí mã hiện tại sau refactor 2026-11-02; chức năng tương ứng hiện thuộc các feature component.
 - Phần tổng hợp ở đầu tệp từng bị bỏ sót các cập nhật 2026-12-01 (chỉ ghi nhật ký cuối), khiến người đọc từ đầu tưởng chưa làm gì; đã thêm mục "Tóm tắt nhanh" và cập nhật các mục trên. Không lặp lại lỗi này.
 - Reviewer chỉ ra hồi quy a11y: viewport chặn zoom, `metric-card` không dùng bàn phím, nút `×` không tên, `.alert-bar` không tồn tại, `activityFactor` mất input. Đã sửa trong `f46b90c` (build đạt); chưa có snapshot browser nghiệm thu.
-- Migration 001/002 đã sửa guard nhưng chưa apply; thứ tự đúng là 001 → 002 → import 28 hồ sơ. Không chạy khi chưa có phê duyệt và backup.
+- Migration 001/002 đã apply trên scratch DB `localhost:5433/pantry_pwa` ngày 2026-12-02 sau backup; thứ tự 001 → 002 → import 28 hồ sơ đã chạy. Chưa xác minh trên DB khác.
 - Chưa có tài khoản QA để vào modal kho; T05 chưa có bằng chứng tương tác dù build đạt.
 - 30 skill nền trong `.agents/skills/` vẫn là `??` dù `AGENTS.md` nói dự án có 34 skill; cần quyết định track hay giữ máy. File báo cáo `.docx` cũng đang `M` với dung lượng tăng gấp đôi, chưa rõ nội dung nên chưa commit.
 - Commit `f46b90c` gộp cả đợt đổi thiết kế CSS/index.html có sẵn trong working tree; build đạt nhưng chưa review runtime từng màn hình trên trình duyệt.
@@ -513,3 +513,9 @@ Trạng thái dưới đây được đối chiếu với mã nguồn ngày 2026
 - Sub-agent `flint-40b-free#medium` trả báo cáo G5-A11Y: bỏ chặn zoom, thẻ metric dùng được bằng Enter, nút icon-only có `aria-label`, nav có `aria-current`, khôi phục input `activityFactor`, đổi `.alert-bar` thành `.alert-banner`, bỏ `outline:none`. Build lần 1 fail `TS2345` do emit `Event` vào output `MouseEvent`, sửa bằng handler `openInventory()` rồi build lần 2 đạt 08:35:59.
 - Team Lead tự review diff, chạy lại `npm.cmd run build -- --configuration development` lúc 08:37:20 → `Application bundle generation complete`, initial total 1,59 MB. `git diff --cached --check` sạch, quét không có secret thật (chỉ trùng biến `showPassword`). Commit `f46b90c` gồm 10 file frontend; trong đó có đợt làm mới design token CSS/index.html có sẵn trong working tree từ trước, build đạt nhưng **chưa có snapshot browser**.
 - Cập nhật phần tổng hợp và Task Board theo 6 commit hiện có. Vẫn chờ: apply migration, tài khoản QA cho T05, ngày bắt đầu thực tế, quyết định với 30 skill nền chưa track và báo cáo `.docx` đang thay đổi.
+### 2026-12-02 — apply migration nutrition trên scratch
+
+- User xác nhận **DB scratch, chạy đi**. Backup trước khi đụng DB: `C:\Users\duc12\AppData\Local\Temp\opencode\pantry_pwa_pre_migration_20261202_081258.sql` (56338 bytes), dùng `pg_dump` PostgreSQL 18 (server 18.6; pg_dump 17 bị version mismatch nên chuyển sang 18).
+- Áp migration theo thứ tự: `20261123_001_nutrition_catalog_schema.sql` → `20261123_002_nutrition_catalog_backfill.sql` bằng `psql -v ON_ERROR_STOP=1`; cả hai `BEGIN/COMMIT` thành công. Verify: 4 bảng `nutrition_sources/food_aliases/nutrition_lookup_cache/nutrition_match_outcomes`, 2 constraint `foods_food_kind_check`, `foods_validation_status_check`.
+- Import 28 hồ sơ: `npm.cmd run import:nutrition-reference` trong `backend` → "Đã nhập 28 hồ sơ dinh dưỡng tham chiếu". Verify DB: `foods=127`, `ref_28=28`, `food_aliases=127`, `nutrition_sources=3`. Không đụng auth/CORS/dữ liệu người dùng ngoài backfill đã định nghĩa.
+- Vẫn chờ: tài khoản QA để snapshot browser T05 (360×640), quyết định T11 (30 skill nền + docx), ngày bắt đầu T09.
