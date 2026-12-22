@@ -25,6 +25,7 @@
 - Backend sau migration: 54 pass/0 fail/1 skip. Frontend production build exit 0.
 - **Commit Tuần 10**: `e9f1b53`, `0a30369`, `485cb4a`, `8ae5a34`, `327b86e`, `d5f8875`, `9137063`, `971c525`, `df2d749`, `f918602`; worktree còn tài liệu/skill/report và các thay đổi chưa thuộc commit hiện hành.
 - **Sửa review Tuần 10**: commit `e20b446` khôi phục scope cache/offline từ bearer payload khi reload mất mạng, cập nhật hướng dẫn áp dụng migration bootstrap và README trạng thái QR/giọng nói/BMR/TDEE/offline. Browser QA 360×640: reload offline vẫn giữ phiên và hiện lại item cache; tài khoản QA đã dọn.
+- **Hardening scope offline**: commit `7ab1238` yêu cầu bearer hai segment và đối chiếu `sub` với `pantry_user_scope`. Browser 360×640 PASS: reload offline hợp lệ hiện item cache, còn payload `sub` khác scope thì trở về màn đăng nhập và không hiện cache; account QA đã dọn.
 - **T11/T12/T13 đã chốt**: `.agents/skills/*` giữ ngoài Git; `skills-lock.json` sẽ được commit riêng; báo cáo DOCX đã commit `8317be9`; nguồn calo ưu tiên `nutrition_profiles.target_kcal`, fallback `users.daily_calorie_target`; auth/me và meal-plan đã thống nhất thứ tự nguồn.
 - Tuần 10 dùng mốc tạm; ngày bắt đầu thực tế trong kế hoạch DOCX vẫn để trống, chưa tự suy diễn.
 - Việc tiếp theo: chốt commit/worktree, dọn dữ liệu QA còn xác định, và xử lý các task được phê duyệt.
