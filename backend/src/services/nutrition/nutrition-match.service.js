@@ -1,7 +1,7 @@
+import { normalizeText } from '../nutrition-engine.service.js';
+
 export function normalizeNutritionName(value) {
-  return typeof value === 'string'
-    ? value.trim().normalize('NFC').toLocaleLowerCase('vi').replace(/\s+/g, ' ')
-    : '';
+  return normalizeText(value);
 }
 
 function sameState(candidate, requestedState) {
@@ -11,8 +11,12 @@ function sameState(candidate, requestedState) {
 export function decideNutritionMatch({ inputName, requestedState = null, candidates = [] }) {
   const normalizedInputName = normalizeNutritionName(inputName);
   const uniqueCandidates = [...new Map(candidates.filter((candidate) => candidate?.id).map((candidate) => [candidate.id, candidate])).values()];
-  if (!normalizedInputName || !uniqueCandidates.length) {
+  if (!uniqueCandidates.length) {
     return { outcome: 'no_match', normalizedInputName, candidate: null, candidates: [], rationale: { reason: 'no_local_candidate' } };
+  }
+  // Barcode-only lookup can have candidates without a normalized name query.
+  if (!normalizedInputName) {
+    // fall through using candidates (barcode/state matching still applies)
   }
 
   const stateCandidates = uniqueCandidates.filter((candidate) => sameState(candidate, requestedState));

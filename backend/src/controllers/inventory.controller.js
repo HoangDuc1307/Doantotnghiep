@@ -29,7 +29,7 @@ function readItem(body) {
 export async function list(request, response, next) {
   try {
     const result = await pool.query(
-      `SELECT i.id, i.name, i.quantity, i.unit, i.expiry_date, i.food_id, f.description AS food_description,
+      `SELECT i.id, i.name, i.quantity, i.unit, to_char(i.expiry_date, 'YYYY-MM-DD') AS expiry_date, i.food_id, f.description AS food_description,
               i.created_at, i.updated_at
        FROM inventory_items i LEFT JOIN foods f ON f.id = i.food_id
        WHERE i.user_id = $1 ORDER BY i.expiry_date ASC NULLS LAST, i.name ASC`, [request.user.id],
@@ -50,7 +50,7 @@ export async function create(request, response, next) {
     const result = await pool.query(
       `INSERT INTO inventory_items (name, quantity, unit, expiry_date, food_id, user_id)
        VALUES ($1, $2, $3, $4, $5, $6)
-       RETURNING id, name, quantity, unit, expiry_date, food_id, created_at, updated_at`, [...values, request.user.id],
+       RETURNING id, name, quantity, unit, to_char(expiry_date, 'YYYY-MM-DD') AS expiry_date, food_id, created_at, updated_at`, [...values, request.user.id],
     );
     response.status(201).json(result.rows[0]);
   } catch (error) { next(error); }
@@ -72,7 +72,7 @@ export async function update(request, response, next) {
     }
     const result = await pool.query(
       `UPDATE inventory_items SET name = $1, quantity = $2, unit = $3, expiry_date = $4, food_id = $5, updated_at = NOW()
-       WHERE id = $6 AND user_id = $7 RETURNING id, name, quantity, unit, expiry_date, food_id, created_at, updated_at`,
+       WHERE id = $6 AND user_id = $7 RETURNING id, name, quantity, unit, to_char(expiry_date, 'YYYY-MM-DD') AS expiry_date, food_id, created_at, updated_at`,
       [...values, request.params.id, request.user.id],
     );
     response.json(result.rows[0]);

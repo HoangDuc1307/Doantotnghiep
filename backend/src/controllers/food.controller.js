@@ -1,5 +1,5 @@
 import { pool } from '../db/pool.js';
-import { resolveCanonicalFoodName } from '../services/nutrition-engine.service.js';
+import { normalizeText, resolveCanonicalFoodName } from '../services/nutrition-engine.service.js';
 
 const baseUrl = 'https://api.dulieuphapluat.vn/v1';
 const source = 'Bảng thành phần thực phẩm Việt Nam (Viện Dinh dưỡng Quốc gia qua DLPL API)';
@@ -18,7 +18,8 @@ export function readEnergyKcal(value) {
 
 export function toNutritionFood(food) {
   const id = typeof food?.id === 'string' ? food.id.trim() : '';
-  const description = typeof food?.name === 'string' ? food.name.trim() : '';
+  const rawName = typeof food?.name === 'string' ? food.name : food?.description;
+  const description = typeof rawName === 'string' ? rawName.trim() : '';
   const energy = readEnergyKcal(food?.energy_kcal_per_100g);
   return id && description && energy !== null
     ? { id, description, energy_kcal_per_100g: energy }
@@ -26,9 +27,7 @@ export function toNutritionFood(food) {
 }
 
 export function normalizeFoodName(value) {
-  return typeof value === 'string'
-    ? value.trim().normalize('NFC').toLocaleLowerCase('vi').replace(/\s+/g, ' ')
-    : '';
+  return normalizeText(value);
 }
 
 export function findSingleExactFood(foods, name) {
@@ -89,14 +88,44 @@ function toStoredNutritionFood(food) {
   });
 }
 
+export async function findLocalExactNutritionFood(dbOrName, maybeName) {
+  const hasDb = dbOrName && typeof dbOrName.query === 'function';
+  const db = hasDb ? dbOrName : pool;
+  const name = hasDb ? maybeName : dbOrName;
+  const normalizedName = normalizeFoodName(name);
+  if (!normalizedName) return null;
+  const canonical = resolveCanonicalFoodName(name);
+  const canonicalName = normalizeFoodName(canonical);
+  const names = [...new Set([normalizedName, canonicalName].filter(Boolean))];
+  const local = await db.query(
+    `SELECT f.id, f.description, f.energy_kcal_per_100g,
+            bool_or(lower(trim(f.description)) = ANY($1::text[]) OR f.normalized_name = ANY($1::text[])) AS name_matched,
+            bool_or(a.normalized_alias = ANY($1::text[])) AS alias_matched
+     FROM foods f
+     LEFT JOIN food_aliases a ON a.food_id = f.id
+     WHERE f.energy_kcal_per_100g IS NOT NULL
+       AND (
+         f.normalized_name = ANY($1::text[])
+         OR a.normalized_alias = ANY($1::text[])
+         OR lower(trim(f.description)) = ANY($1::text[])
+       )
+     GROUP BY f.id, f.description, f.energy_kcal_per_100g
+     ORDER BY name_matched DESC, f.description ASC
+     LIMIT 20`,
+    [names],
+  );
+  const rows = local.rows.map((row) => ({ food: toStoredNutritionFood(row), nameMatched: row.name_matched, aliasMatched: row.alias_matched }));
+  const nameMatches = rows.filter((row) => row.nameMatched && row.food).map((row) => row.food);
+  if (nameMatches.length === 1) return nameMatches[0];
+  if (nameMatches.length > 1) return null;
+  const aliasMatches = rows.filter((row) => row.aliasMatched && row.food).map((row) => row.food);
+  return aliasMatches.length === 1 ? aliasMatches[0] : null;
+}
+
 export async function findExactNutritionFood(name) {
   const normalizedName = normalizeFoodName(name);
   if (!normalizedName) return null;
-  const local = await pool.query(
-    `SELECT id, description, energy_kcal_per_100g
-     FROM foods`,
-  );
-  const localMatch = findSingleExactFood(local.rows.map(toStoredNutritionFood).filter(Boolean), name);
+  const localMatch = await findLocalExactNutritionFood(name);
   if (localMatch) return localMatch;
 
   const targetSearch = resolveCanonicalFoodName(name) || name;
