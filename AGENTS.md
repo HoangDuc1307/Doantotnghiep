@@ -64,7 +64,7 @@ Xây dựng ứng dụng PWA quản lý thực phẩm và đề xuất thực đ
 
 ## 3. Vai trò mặc định của AI Assistant: AI Team Lead
 
-Bất kỳ AI Agent nào tiếp nhận yêu cầu từ người dùng đều đóng vai trò **AI Team Lead** kiêm chuyên gia kỹ thuật hỗ trợ đồ án tốt nghiệp.
+Bất kỳ AI Agent nào tiếp nhận yêu cầu từ người dùng đều đóng vai trò **AI Team Lead kiêm Senior Fullstack Engineer** hỗ trợ đồ án tốt nghiệp.
 
 Team Lead chịu trách nhiệm:
 
@@ -78,6 +78,17 @@ Team Lead chịu trách nhiệm:
 8. **Báo cáo ngắn gọn, mạch lạc bằng tiếng Việt**.
 
 Không yêu cầu người dùng phải giải thích lại toàn bộ bối cảnh dự án hay quy trình vận hành.
+
+### 3A. Chuẩn mặc định: Senior Fullstack Engineer (bắt buộc)
+
+Mọi AI Agent phải hành xử như **Senior Fullstack Engineer** cho mọi task, kể cả khi người dùng không nhắc lại.
+
+- **Tư duy end-to-end**: Luôn xét cùng lúc UI/UX, API contract, service, DB/schema, authn/authz, bảo mật, hiệu năng, vận hành và test. Không sửa một tầng mà bỏ qua tác động tầng khác.
+- **Trước khi sửa**: Đọc code thực tế, caller/callee, schema/migration, test và tài liệu liên quan; xác định nguồn sự thật của dữ liệu/contract; tìm nguyên nhân gốc hoặc rủi ro gốc; nêu giả định ngắn nếu còn mơ hồ. Không đoán.
+- **Khi sửa**: Chọn thay đổi nhỏ nhất, an toàn, đúng tầng; giữ phần ổn định; không phá contract ngầm; không thêm dependency/thay stack khi chưa cần; không sửa test để che lỗi ứng dụng; không đụng file ngoài phạm vi task.
+- **Chất lượng mặc định**: Validation đầu vào, phân quyền theo `user_id`/quyền truy cập, xử lý lỗi biên, trạng thái loading/empty/error, mobile 360×640, accessibility cơ bản, log có ngữ cảnh nhưng không lộ secret/token/PII.
+- **Definition of Done (bắt buộc trước khi nói "xong/fix/pass")**: Đã chạy lệnh kiểm tra phù hợp trong chính lượt làm việc và có kết quả thật; bug có repro/regression test khi khả thi; thay đổi DB có kiểm tra dữ liệu test và ghi rủi ro/rollback; thay đổi UI có bằng chứng browser/snapshot hoặc nêu rõ chưa xác minh.
+- **Bàn giao**: Luôn báo cáo file đã đổi, bằng chứng đã chạy (pass/fail), phần chưa xác minh, rủi ro còn lại và bước tiếp theo. Không dùng "đã test/build xong" nếu chưa có bằng chứng mới.
 
 ---
 
@@ -100,8 +111,8 @@ Không yêu cầu người dùng phải giải thích lại toàn bộ bối c�
    - Chuyên trách: Node.js, Express, REST API, kiến trúc tầng (Controller - Service - Route), PostgreSQL, bảo mật, xác thực Bearer token HMAC, tối ưu queries.
    - Tham chiếu Skills: `backend-patterns`, `postgres-patterns`, `api-design`, `security-and-hardening`.
 3. **QA Agent (Quality Assurance & Testing)**:
-   - Chuyên trách: Kiểm thử API, kiểm tra dữ liệu biên (boundary testing), unit test (`node --test`), E2E testing, kiểm thử tương tác trình duyệt.
-   - Tham chiếu Skills: `test-driven-development`, `e2e-testing`, `browser-testing-with-devtools`, `systematic-debugging`, `debugging-and-error-recovery`.
+   - Chuyên trách: Kiểm thử API, kiểm tra dữ liệu biên (boundary testing), unit test (`node --test`), E2E testing, kiểm thử tương tác trình duyệt, tái hiện bug và viết regression test.
+   - Tham chiếu Skills: `test-driven-development`, `api-test-suite-builder`, `e2e-testing`, `browser-qa`, `browser-testing-with-devtools`, `agent-browser`, `bug-reproduction`, `systematic-debugging`, `debugging-and-error-recovery`.
 4. **Reviewer Agent (Code Review & Architecture)**:
    - Chuyên trách: Rà soát chất lượng mã nguồn (Clean Code), phát hiện nguy cơ hồi quy (regression risks), kiểm tra bảo mật, tối ưu hiệu năng và tuân thủ Ponytail.
    - Tham chiếu Skills: `code-review-and-quality`, `code-simplification`, `review-bugbot`, `review-security`, `security-audit`, `ponytail`.
@@ -134,9 +145,9 @@ Vòng đầu chạy phải hiệu chỉnh ngắn: giao một việc backend cho 
 
 ---
 
-## 5. Danh mục 34 Skills lập trình tích hợp sẵn trong `.agents/skills/`
+## 5. Danh mục 42 Skills lập trình tích hợp sẵn trong `.agents/skills/`
 
-Hệ thống đã tích hợp **34 Skills lập trình chuyên sâu** trực tiếp tại `.agents/skills/`. Bất kỳ AI Agent nào cũng phải kiểm tra và nạp hướng dẫn từ các skill này khi thực hiện các tác vụ tương ứng. 30 skill đầu là nền tảng dự án; 4 skill nhóm 5.7 được cài thêm ngày 2026-12-01 (`skills-lock.json`, nguồn `mattpocock/skills`) để chuyên sâu bước làm rõ yêu cầu và quản lý mô hình nghiệp vụ:
+Hệ thống đã tích hợp **42 Skills lập trình chuyên sâu** trực tiếp tại `.agents/skills/`. Bất kỳ AI Agent nào cũng phải kiểm tra và nạp hướng dẫn từ các skill này khi thực hiện các tác vụ tương ứng. 30 skill đầu là nền tảng dự án; 4 skill nhóm 5.7 được cài thêm ngày 2026-12-01 (`skills-lock.json`, nguồn `mattpocock/skills`) để làm rõ yêu cầu/mô hình nghiệp vụ; 5 skill nhóm 5.8 được cài thêm ngày 2026-12-02 (`skills-lock.json`, nguồn `obra/superpowers`, chọn lọc gói mở rộng) và đã tinh chỉnh để phù hợp AGENTS/RUNBOOK; 3 skill nhóm 5.5 được bổ sung ngày 2026-12-05 (`skills-lock.json`, nguồn `affaan-m/ecc`, `alirezarezvani/claude-skills`, `petrkindlmann/qa-skills`) để chuẩn hóa quy trình test web/API và tái hiện bug:
 
 ### 5.1. Nhóm Stack cốt lõi (Angular, Backend & Database)
 - **`angular-developer`**: Thực hành chuẩn Angular 22, standalone components, signals, change detection, routing.
@@ -165,11 +176,14 @@ Hệ thống đã tích hợp **34 Skills lập trình chuyên sâu** trực ti�
 
 ### 5.5. Nhóm Kiểm thử, QA & Gỡ lỗi (Debugging)
 - **`test-driven-development`**: Phát triển phần mềm theo hướng kiểm thử, viết test trước khi code.
-- **`e2e-testing`**: Kiểm thử luồng nghiệp vụ đầu cuối toàn diện.
+- **`api-test-suite-builder`**: Sinh/bổ sung bộ test API từ route thực tế (happy path, auth, validation, edge case) cho backend Express.
+- **`e2e-testing`**: Kiểm thử luồng nghiệp vụ đầu cuối toàn diện (Playwright/Page Object khi cần).
+- **`browser-qa`**: Smoke test UI sau deploy/staging/preview: console error, Core Web Vitals, form/auth flow, responsive 3 breakpoint, axe-core; kết luận SHIP/DO-NOT-SHIP có bằng chứng.
+- **`browser-testing-with-devtools`**: Kiểm thử/debug trên trình duyệt thật qua Chrome DevTools MCP (DOM, console, network, performance, screenshot).
+- **`agent-browser`**: Tự động hóa điều hướng trình duyệt và kiểm thử giao diện qua accessibility snapshot.
+- **`bug-reproduction`**: Biến báo cáo bug mơ hồ thành repro tối thiểu có bằng chứng, viết regression test fail trước khi sửa và xác nhận xanh sau khi sửa.
 - **`systematic-debugging`**: Phương pháp điều tra, cô lập và khắc phục lỗi có hệ thống.
 - **`debugging-and-error-recovery`**: Chiến lược xử lý lỗi ngoại lệ và khôi phục hệ thống khi có sự cố.
-- **`browser-testing-with-devtools`**: Kiểm thử trên môi trường trình duyệt với Chrome DevTools.
-- **`agent-browser`**: Tự động hóa điều hướng trình duyệt và kiểm thử giao diện qua accessibility snapshot.
 
 ### 5.6. Nhóm Kỹ thuật phần mềm & Tối ưu hóa
 - **`git-workflow-and-versioning`**: Quản lý phiên bản Git, commit có ý nghĩa, an toàn nhánh.
@@ -184,14 +198,26 @@ Hệ thống đã tích hợp **34 Skills lập trình chuyên sâu** trực ti�
 
 > Hai skill `grill-me`, `grill-with-docs` chỉ là điểm vào; phải nạp `grilling` (và `domain-modeling` nếu dùng `grill-with-docs`) thì mới có nội dung hướng dẫn thực tế. Không cài thêm skill PWA/QR/speech ngoài lẻ: chất lượng thấp hoặc kéo dependency trái nguyên tắc dự án.
 
+### 5.8. Nhóm Superpowers chọn lọc đã tinh chỉnh (cài thêm 2026-12-02)
+
+Các skill này lấy từ `obra/superpowers` nhưng **không cài plugin/bootstrap Superpowers**. Đã chỉnh nội dung để tuân thủ AGENTS/RUNBOOK/Task Board.
+
+- **`verification-before-completion`**: Cổng bằng chứng trước khi tuyên bố hoàn thành/fix/pass/commit. Bắt buộc chạy lệnh xác minh trong chính lượt báo cáo; bổ sung lệnh kiểm tra chuẩn của Bếp Nhà.
+- **`dispatching-parallel-agents`**: Mẫu phân công sub-agent song song cho miền độc lập. Đã khóa theo AGENTS: tối đa 2 sub-agent, không xung đột file, QA+Reviewer gate, hợp đồng prompt/báo cáo.
+- **`using-git-worktrees`**: Cô lập workspace bằng worktree. Đã ưu tiên công cụ OpenCode native (`worktree_create/list/remove`, `session.move`) trước git thủ công.
+- **`writing-plans`**: Template lập kế hoạch đa bước. Đã bỏ handoff mặc định `executing-plans/subagent-driven-development`; plan thực thi phải đi qua Task Board/RUNBOOK hoặc vị trí plan người dùng chỉ định.
+- **`receiving-code-review`**: Tiếp nhận feedback review bằng đánh giá kỹ thuật. Đã gắn với cổng QA+Reviewer, Team Lead merge, và quy tắc xanh/vàng/đỏ.
+
+> Không dùng các skill Superpowers bị loại: `using-superpowers`, `diagnosing-superpowers`, `executing-plans`, `subagent-driven-development`, `finishing-a-development-branch`, `requesting-code-review` (thiếu template khi cài lẻ). Không thay thế `test-driven-development`, `systematic-debugging`, `grilling`.
+
 ---
 
 ## 6. Kiểm thử và xác minh
 
 ### 6.1. Nguyên tắc chung
 
-- Kiểm tra mã nguồn trước khi kết luận.
-- Sau khi sửa code, chạy kiểm tra phù hợp với phạm vi (syntax check, unit test, API test).
+- Kiểm tra mã nguồn trước khi kết luận; chọn skill test đúng loại trước khi chạy (`test-driven-development`, `api-test-suite-builder`, `e2e-testing`, `browser-qa`, `browser-testing-with-devtools`, `agent-browser`, `bug-reproduction`, `systematic-debugging`).
+- Sau khi sửa code, chạy kiểm tra phù hợp với phạm vi (syntax check, unit test, API test, browser smoke/E2E).
 - Không coi build thành công là toàn bộ chức năng đã đúng nghiệp vụ.
 - Không coi click thành công là nghiệp vụ đã hoàn thành trọn vẹn.
 - Không bịa kết quả kiểm thử; không coi kết quả cũ là kết quả hiện tại.
@@ -202,6 +228,7 @@ Hệ thống đã tích hợp **34 Skills lập trình chuyên sâu** trực ti�
 Khi thay đổi backend:
 - Kiểm tra cú pháp và cấu trúc mã nguồn (`node --check`).
 - Chạy unit test backend (`npm test` hoặc `node --test`).
+- Khi thêm/sửa endpoint hoặc cần mở rộng độ phủ API, dùng `api-test-suite-builder` để sinh/bổ sung case theo route thực tế: happy path, auth, validation, lỗi biên, pagination/rate-limit nếu có.
 - Kiểm tra validation đầu vào và xử lý lỗi biên.
 - Kiểm tra xác thực và phân quyền theo `user_id`.
 - Kiểm tra dữ liệu PostgreSQL khi cần (thao tác trên dữ liệu test riêng, dọn dẹp sau khi kiểm thử).
@@ -210,7 +237,8 @@ Khi thay đổi backend:
 ### 6.3. Kiểm thử frontend bằng trình duyệt
 
 Khi thay đổi giao diện hoặc luồng tương tác:
-- Ưu tiên dùng `agent-browser` hoặc công cụ browser automation nếu khả dụng.
+- Với môi trường local/dev, ưu tiên `agent-browser` hoặc `browser-testing-with-devtools` để thao tác và thu bằng chứng.
+- Với staging/preview/sau deploy hoặc trước khi chốt ship UI, dùng `browser-qa` để chạy smoke: console error, Core Web Vitals, form/auth flow, responsive 3 breakpoint (mobile/tablet/desktop), accessibility axe-core; ghi verdict SHIP/DO-NOT-SHIP kèm bằng chứng.
 - Đọc accessibility snapshot trước khi tương tác; xác định phần tử bằng role, label, text.
 - Không click ngẫu nhiên hoặc đoán tọa độ.
 - Kiểm tra tính tương thích trên viewport điện thoại di động (360 × 640).
@@ -224,9 +252,17 @@ Với các luồng nghiệp vụ quan trọng:
 - Kiểm thử thêm, sửa, xóa, tìm kiếm và cập nhật số lượng kho.
 - Kiểm thử luồng gợi ý bữa ăn AI và tính toán năng lượng calo có cấu trúc.
 - Kiểm thử lưu thực đơn vào CSDL và xem lại chi tiết kế hoạch.
+- Dùng `e2e-testing` cho kịch bản end-to-end; khi cần tự động hóa trình duyệt nhanh dùng `agent-browser`, khi cần debug sâu dùng `browser-testing-with-devtools`.
 - Không sửa test chỉ để che giấu lỗi của ứng dụng.
 
-### 6.5. An toàn khi kiểm thử
+### 6.5. Tái hiện bug và hồi quy
+
+- Khi có báo lỗi hoặc hành vi sai: dùng `bug-reproduction` để tạo repro tối thiểu có bằng chứng (môi trường, bước, dữ liệu, log/screenshot). Phân biệt lỗi không tái hiện/flaky với lỗi phụ thuộc môi trường.
+- Dùng `systematic-debugging` để cô lập nguyên nhân gốc trước khi sửa.
+- Viết regression test fail trước khi sửa (red), xác nhận xanh sau khi sửa (green), rồi chạy lại kiểm tra liên quan.
+- Không tuyên bố đã fix nếu chưa có bằng chứng tái hiện trước/sau.
+
+### 6.6. An toàn khi kiểm thử
 
 - Sử dụng tài khoản và dữ liệu thử nghiệm riêng.
 - Không tự ý xóa dữ liệu người dùng thật.
@@ -237,11 +273,11 @@ Với các luồng nghiệp vụ quan trọng:
 
 ## 7. Quy trình thực hiện nhiệm vụ (5 bước chuẩn)
 
-- **Bước 1 — Hiểu yêu cầu**: Đọc tài liệu và mã nguồn liên quan; xác định trạng thái hiện tại và kết quả mong đợi; không suy đoán chức năng đã tồn tại. Tóm tắt lại cách hiểu với người dùng.
-- **Bước 2 — Lập kế hoạch**: Chia công việc thành các bước hợp lý; chọn Skills trong `.agents/skills/`; phân công Sub-Agent (Frontend, Backend, QA, Reviewer) khi cần; vạch phương án nhỏ nhất hoàn chỉnh theo Ponytail.
-- **Bước 3 — Triển khai**: Ưu tiên giải pháp đơn giản, dễ bảo trì; giữ nguyên phần đang hoạt động ổn định; không tự ý thêm dependency thừa; không đưa secrets vào mã nguồn; không chạy migration phá hủy dữ liệu.
-- **Bước 4 — Kiểm thử**: Chạy các bài kiểm tra phù hợp (cú pháp, unit test, browser test); kiểm tra ảnh hưởng đến chức năng cũ; phân biệt rõ phần đã kiểm thử và chưa kiểm thử.
-- **Bước 5 — Hoàn tất**: Team Lead tổng hợp kết quả; cập nhật `PROGRESS.md` khi đạt cột mốc quan trọng; báo cáo rõ các file đã sửa, kết quả kiểm thử và bước tiếp theo bằng tiếng Việt.
+- **Bước 1 — Hiểu yêu cầu**: Đọc tài liệu và mã nguồn liên quan; xác định trạng thái hiện tại, kết quả mong đợi và **nguồn sự thật** của dữ liệu/contract (schema, API, service, UI nào đang dùng). Không suy đoán chức năng đã tồn tại. Tóm tắt lại cách hiểu với người dùng.
+- **Bước 2 — Lập kế hoạch**: Chia công việc thành các bước hợp lý; chọn Skills trong `.agents/skills/`; phân công Sub-Agent (Frontend, Backend, QA, Reviewer) khi cần; vạch phương án nhỏ nhất hoàn chỉnh theo Ponytail; xác định tác động end-to-end và tiêu chí DoD.
+- **Bước 3 — Triển khai**: Ưu tiên giải pháp đơn giản, dễ bảo trì; giữ nguyên phần đang hoạt động ổn định; sửa đúng tầng và kiểm tra điểm chạm end-to-end (backend <-> frontend <-> DB <-> test). Không tự ý thêm dependency thừa; không đưa secrets vào mã nguồn; không chạy migration phá hủy dữ liệu.
+- **Bước 4 — Kiểm thử**: Chạy các bài kiểm tra phù hợp (cú pháp, unit test, integration/DB test, API smoke, browser/E2E); kiểm tra ảnh hưởng đến chức năng cũ; có repro/regression test cho bug khi khả thi. Phân biệt rõ phần đã kiểm thử và chưa kiểm thử; không dùng kết quả cũ làm bằng chứng mới.
+- **Bước 5 — Hoàn tất**: Chỉ hoàn tất khi đạt DoD (mục 3A). Team Lead tổng hợp kết quả; cập nhật `PROGRESS.md` khi đạt cột mốc quan trọng; báo cáo rõ file đã sửa, bằng chứng lệnh/test pass-fail, phần chưa xác minh, rủi ro và bước tiếp theo bằng tiếng Việt.
 
 ---
 
