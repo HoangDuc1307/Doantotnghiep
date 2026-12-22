@@ -149,10 +149,9 @@ export class AppComponent implements OnInit, OnDestroy {
     } catch (error) {
       // Mất mạng khi reload: giữ phiên và hiển thị kho đã cache, không xóa token.
       if (this.inventory.isNetworkError(error)) {
-        // Mất mạng khi reload: giữ phiên nhưng không đọc cache chưa xác định chủ sở hữu.
-        this.inventory.setUserScope(null);
-        this.authenticated = true;
-        this.items = [];
+        const recoveredScope = this.inventory.restoreUserScopeFromToken();
+        this.authenticated = recoveredScope;
+        if (recoveredScope) await this.loadInventory();
         this.showError('Mất kết nối. Vui lòng thử lại khi có mạng để tải kho an toàn.');
         this.changeDetector.markForCheck();
         return;

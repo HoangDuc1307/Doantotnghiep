@@ -171,8 +171,7 @@ export class ProfileComponent implements OnChanges, AfterViewInit {
     };
   }
 
-  // DB stores activity_factor as NUMERIC(4,2), so 1.725 -> 1.73 and 1.375 -> 1.38.
-  // Map back to the canonical option so the select does not render empty on reopen.
+  // DB stores activity_factor as NUMERIC(4,3); map it back to the canonical option.
   private selectableActivityFactor(value: number | null): string {
     if (value == null) return '';
     const option = ProfileComponent.ACTIVITY_FACTOR_OPTIONS.find((factor) => Math.abs(factor - value) < 0.01);

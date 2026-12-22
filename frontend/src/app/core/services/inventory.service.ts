@@ -165,6 +165,27 @@ export class InventoryService {
   private userScope = 'anonymous';
 
   getToken(): string | null { return localStorage.getItem(this.tokenKey); }
+  restoreUserScopeFromToken(): boolean {
+    const token = this.getToken();
+    if (!token) return false;
+    try {
+      const payloadPart = token.split('.')[0];
+      const base64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+      const payload = JSON.parse(atob(padded)) as { sub?: unknown; exp?: unknown };
+      const userId = typeof payload.sub === 'string' ? payload.sub : '';
+      const exp = typeof payload.exp === 'number' ? payload.exp : 0;
+      if (!userId || exp <= Date.now()) {
+        this.setUserScope(null);
+        return false;
+      }
+      this.setUserScope(userId);
+      return true;
+    } catch {
+      this.setUserScope(null);
+      return false;
+    }
+  }
   setUserScope(userId: string | null | undefined): void {
     this.userScope = userId && userId.trim() ? userId : 'anonymous';
   }

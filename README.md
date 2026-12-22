@@ -1,8 +1,8 @@
 # Bếp Nhà — nền tảng quản lý kho thực phẩm
 
-Đây là bước khởi tạo MVP cho đồ án: giao diện Angular responsive, API Node.js/Express và PostgreSQL. Phạm vi hiện có gồm xác thực, hồ sơ mục tiêu năng lượng, CRUD kho thực phẩm, đối chiếu dữ liệu dinh dưỡng, gợi ý AI và lưu thực đơn. Khi nhập mới, backend chỉ tự liên kết hồ sơ dinh dưỡng nếu tìm được đúng một tên thực phẩm; lỗi hay không có kết quả tra cứu không chặn việc lưu kho. AI chỉ đề xuất lượng theo đúng đơn vị đang có trong kho; backend cộng lượng qua toàn bộ món, chặn phương án vượt kho và chỉ tính kcal khi thực phẩm đã đối chiếu dữ liệu cùng đơn vị g hoặc kg. Nếu còn nguyên liệu thiếu dữ liệu, hệ thống hiển thị riêng phần kcal đã tính và không đối chiếu gợi ý đó với mục tiêu. Kết quả vẫn là ước tính cần người dùng xác nhận, không phải số đo hay tư vấn y tế. QR, giọng nói, tra cứu sản phẩm bao bì và đồng bộ kho offline chưa được triển khai.
+Đây là bước khởi tạo MVP cho đồ án: giao diện Angular responsive, API Node.js/Express và PostgreSQL. Phạm vi hiện có gồm xác thực, hồ sơ mục tiêu năng lượng và BMR/TDEE tham khảo, CRUD kho thực phẩm, đối chiếu dữ liệu dinh dưỡng, gợi ý AI theo slot bữa, lưu/xem thực đơn, nhập giọng nói và tra cứu/quét mã vạch. Khi nhập mới, backend chỉ tự liên kết hồ sơ dinh dưỡng nếu tìm được đúng một tên thực phẩm; lỗi hay không có kết quả tra cứu không chặn việc lưu kho. AI chỉ đề xuất lượng theo đúng đơn vị đang có trong kho; backend cộng lượng qua toàn bộ món, chặn phương án vượt kho và chỉ tính kcal khi thực phẩm đã đối chiếu dữ liệu cùng đơn vị g hoặc kg. Nếu còn nguyên liệu thiếu dữ liệu, hệ thống hiển thị riêng phần kcal đã tính và không đối chiếu gợi ý đó với mục tiêu. Kết quả vẫn là ước tính cần người dùng xác nhận, không phải số đo hay tư vấn y tế.
 
-Service worker lưu vỏ giao diện đã tải để có thể mở lại giao diện cơ bản khi mất mạng. Các thao tác kho vẫn cần backend và PostgreSQL hoạt động; đồng bộ hoặc chỉnh sửa dữ liệu offline chưa có.
+Service worker lưu vỏ giao diện đã tải để có thể mở lại giao diện cơ bản khi mất mạng. Kho thực phẩm dùng cache theo tài khoản cùng hàng đợi thêm/sửa/xóa localStorage và đồng bộ lại khi có mạng; yêu cầu thực đơn và tra cứu dinh dưỡng vẫn cần backend/PostgreSQL hoạt động. QR/camera, giọng nói và thao tác trên thiết bị thật cần trình duyệt hỗ trợ quyền camera/micro và vẫn đang cần xác minh thiết bị thêm.
 
 ## Yêu cầu môi trường
 
@@ -11,7 +11,7 @@ Service worker lưu vỏ giao diện đã tải để có thể mở lại giao 
 
 ## Khởi tạo cơ sở dữ liệu
 
-Chạy `backend/schema.sql` trong database, ví dụ bằng pgAdmin hoặc `psql`. Script tạo/cập nhật bảng tài khoản, kho, dữ liệu dinh dưỡng, hồ sơ dinh dưỡng, công thức và thực đơn. Nếu database đã có dữ liệu từ bản trước, những thực phẩm cũ chưa thuộc tài khoản nào sẽ không xuất hiện trong kho người dùng; dữ liệu đó vẫn được giữ nguyên trong database.
+Chạy `backend/schema.sql`, sau đó chạy các migration theo thứ tự `20261123_001_nutrition_catalog_schema.sql`, `20261123_002_nutrition_catalog_backfill.sql` và `20261222_003_activity_factor_precision.sql` trong database. Với database mới, schema tạo bảng cơ bản rồi migration bổ sung catalog dinh dưỡng và độ chính xác hệ số vận động. Với database đã áp dụng migration trước đó, chạy lại migration vẫn cần dùng kiểm tra `ON_ERROR_STOP=1`. Nếu database đã có dữ liệu cũ, thực phẩm chưa thuộc tài khoản không xuất hiện trong kho người dùng và dữ liệu cũ vẫn được giữ.
 
 Để đối chiếu kcal cho gợi ý thực đơn, đăng ký key miễn phí tại [DLPL API](https://api.dulieuphapluat.vn/tai-lieu/bo-du-lieu/nutrition-foods) và đặt `DLPL_API_KEY` trong `backend/.env`. Khi người dùng chọn một thực phẩm Việt Nam, backend tự xác minh kcal/100 g từ Bảng thành phần thực phẩm Việt Nam của Viện Dinh dưỡng Quốc gia qua DLPL API, rồi lưu bản ghi đã chọn trong database cục bộ.
 
@@ -45,7 +45,7 @@ Angular CLI phục vụ giao diện tại `http://localhost:4200`. API mặc đ�
 
 Để thử trên điện thoại cùng Wi-Fi, thêm origin frontend vào `FRONTEND_ORIGINS` trong `backend/.env`, phân tách bằng dấu phẩy, ví dụ `http://localhost:4200,http://127.0.0.1:4200,http://192.168.31.181:4200`. Địa chỉ IP LAN có thể đổi sau khi kết nối lại mạng; cần cập nhật biến này và bảo đảm Windows Firewall cho phép cổng `4000`.
 
-Đăng ký và đăng nhập dùng tài khoản PostgreSQL; mật khẩu được băm ở backend. Phiên đăng nhập dùng bearer token có hạn 7 ngày, được lưu trong localStorage. Mỗi tài khoản chỉ truy cập được thực phẩm và thực đơn của mình. Sau khi đăng ký, người dùng có thể thiết lập mục tiêu calo hằng ngày; chiều cao, cân nặng, tuổi, tham số giới tính và hệ số vận động đều tùy chọn. Ứng dụng chưa tự tính BMR/TDEE; mục tiêu năng lượng vẫn do người dùng xác nhận. Chức năng quên mật khẩu, quét mã, nhập giọng nói và tra cứu sản phẩm từ bao bì chưa triển khai.
+Đăng ký và đăng nhập dùng tài khoản PostgreSQL; mật khẩu được băm ở backend. Phiên đăng nhập dùng bearer token có hạn 7 ngày, được lưu trong localStorage. Mỗi tài khoản chỉ truy cập được thực phẩm và thực đơn của mình. Sau khi đăng ký, người dùng có thể thiết lập mục tiêu calo hằng ngày; chiều cao, cân nặng, tuổi, tham số giới tính và hệ số vận động đều tùy chọn. Ứng dụng có công thức BMR/TDEE tham khảo để người dùng xác nhận mục tiêu, không khẳng định tư vấn y khoa. Chức năng quên mật khẩu chưa triển khai; quét mã, nhập giọng nói và tra cứu bao bì có trong ứng dụng nhưng cần xác minh thiết bị thật.
 
 ## API hiện có
 
