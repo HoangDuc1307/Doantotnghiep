@@ -1,6 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { InventoryItem, InventoryService, Meal, SavedMealPlan, SavedMealPlanDetail, UnverifiedItem } from '../../core/services/inventory.service';
+import { InventoryItem, InventoryService, Meal, MealSlot, MealSuggestion, SavedMealPlan, SavedMealPlanDetail, UnverifiedItem } from '../../core/services/inventory.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,7 +15,6 @@ export class DashboardComponent implements OnInit {
   @Output() inventoryRequested = new EventEmitter<MouseEvent>();
   @Output() profileRequested = new EventEmitter<void>();
   @Output() reminderDeferred = new EventEmitter<void>();
-  @Output() itemsUpdated = new EventEmitter<InventoryItem[]>();
   generatingSuggestion = false;
   suggestion = '';
   suggestionError = '';
@@ -29,6 +28,8 @@ export class DashboardComponent implements OnInit {
   loadingPlanDetail = false;
   planDetail: SavedMealPlanDetail | null = null;
   planDetailError = '';
+  selectedMealSlot: '' | MealSlot = '';
+  suggestionSlot = '';
 
   constructor(
     private readonly inventory: InventoryService,
@@ -74,12 +75,63 @@ export class DashboardComponent implements OnInit {
     return year && month && day ? `${day}/${month}/${year}` : value;
   }
 
-  mealSlotLabel(value: SavedMealPlanDetail['meals'][number]['meal_slot']): string {
-    return { breakfast: 'Bữa sáng', lunch: 'Bữa trưa', dinner: 'Bữa tối', snack: 'Bữa phụ' }[value];
+  mealSlotLabel(value?: string | null): string {
+    switch (value) {
+      case 'breakfast': return 'Bữa sáng';
+      case 'lunch': return 'Bữa trưa';
+      case 'dinner': return 'Bữa tối';
+      case 'snack': return 'Bữa phụ';
+      default: return 'Bữa';
+    }
+  }
+
+  mealSlotPhrase(value?: string | null): string {
+    switch (value) {
+      case 'breakfast': return 'bữa sáng';
+      case 'lunch': return 'bữa trưa';
+      case 'dinner': return 'bữa tối';
+      default: return 'bữa phụ';
+    }
+  }
+
+  selectMealSlot(slot: MealSlot): void {
+    this.selectedMealSlot = slot;
+  }
+
+  saveButtonLabel(): string {
+    return `Lưu ${this.mealSlotPhrase(this.suggestionSlot || this.selectedMealSlot)} này`;
+  }
+
+  suggestionHeading(): string {
+    return `${this.mealSlotLabel(this.suggestionSlot || this.selectedMealSlot || '')} gồm ${this.mealSuggestions.length} món`;
+  }
+
+  planDetailHeading(): string {
+    if (!this.planDetail) return '';
+    const slot = this.planDetail.meals[0]?.meal_slot;
+    return `Thực đơn ${this.mealSlotPhrase(slot)} ngày ${this.planDateLabel(this.planDetail.plan_date)}`;
+  }
+
+  private buildSuggestionSummary(result: MealSuggestion): string {
+    const slotLabel = this.mealSlotLabel(result.mealSlot || this.selectedMealSlot || '');
+    const targetText = result.targetKcal.toLocaleString('vi-VN');
+    const budgetText = result.budgetKcal !== null ? `~${result.budgetKcal.toLocaleString('vi-VN')}` : '~nhiều kcal';
+    const budgetCompare = result.budgetKcal !== null
+      ? `ngân sách bữa ${result.budgetKcal.toLocaleString('vi-VN')} kcal`
+      : 'ngân sách bữa';
+    const head = `${slotLabel} — hướng tới ${budgetText} kcal (từ mục tiêu ${targetText} kcal/ngày).`;
+    if (result.confidence === 'estimated') {
+      return `${head} Ước tính ${result.totalKcal?.toLocaleString('vi-VN')} kcal, chênh ${result.differenceKcal?.toLocaleString('vi-VN')} kcal so với ${budgetCompare}. Máy chỉ tính từ lượng g hoặc kg AI đề xuất trong giới hạn kho.`;
+    }
+    if (result.knownKcal === null) {
+      return `${head} Chưa có phần kcal nào đủ căn cứ. Cần thiếu dữ liệu cho: ${result.unverifiedItems.map((item) => item.name).join(', ')}. Không đối chiếu gợi ý này với mục tiêu kcal.`;
+    }
+    return `${head} Đã tính được ${result.knownKcal.toLocaleString('vi-VN')} kcal từ nguyên liệu có dữ liệu; còn thiếu: ${result.unverifiedItems.map((item) => item.name).join(', ')}. Không đối chiếu gợi ý này với mục tiêu kcal.`;
   }
 
   async generateSuggestion(): Promise<void> {
     if (this.generatingSuggestion) return;
+    if (!this.selectedMealSlot) return;
     this.generatingSuggestion = true;
     this.suggestion = '';
     this.suggestionError = '';
@@ -90,15 +142,12 @@ export class DashboardComponent implements OnInit {
     this.planSaveError = '';
     this.changeDetector.markForCheck();
     try {
-      const result = await this.inventory.suggestMeals();
+      const result = await this.inventory.suggestMeals(this.selectedMealSlot);
+      this.suggestionSlot = result.mealSlot || this.selectedMealSlot;
       this.suggestion = result.suggestion;
       this.mealSuggestions = result.meals;
       this.unverifiedItems = result.unverifiedItems;
-      this.suggestionSummary = result.confidence === 'estimated'
-        ? `Ước tính ${result.totalKcal?.toLocaleString('vi-VN')} kcal · chênh ${result.differenceKcal?.toLocaleString('vi-VN')} kcal so với mục tiêu ${result.targetKcal.toLocaleString('vi-VN')} kcal. Máy chủ tính từ lượng g hoặc kg AI đề xuất trong giới hạn kho.`
-        : result.knownKcal === null
-          ? `Chưa có phần kcal nào đủ căn cứ. Còn thiếu dữ liệu cho: ${result.unverifiedItems.map((item) => item.name).join(', ')}. Không đối chiếu gợi ý này với mục tiêu kcal.`
-          : `Đã tính được ${result.knownKcal.toLocaleString('vi-VN')} kcal từ nguyên liệu có dữ liệu; còn thiếu: ${result.unverifiedItems.map((item) => item.name).join(', ')}. Không đối chiếu gợi ý này với mục tiêu kcal.`;
+      this.suggestionSummary = this.buildSuggestionSummary(result);
     } catch (error) {
       this.suggestionError = error instanceof Error ? error.message : 'Chưa thể tạo gợi ý.';
     } finally {
@@ -115,8 +164,12 @@ export class DashboardComponent implements OnInit {
     this.changeDetector.markForCheck();
     try {
       const saved = await this.inventory.saveMealPlan(this.todayIsoDate(), this.mealSuggestions);
-      this.savedPlans = [saved, ...this.savedPlans.filter((plan) => plan.id !== saved.id)];
-      this.planSaveMessage = 'Đã lưu thực đơn. Kho thực phẩm không tự bị trừ.';
+      const savedPlan: SavedMealPlan = {
+        ...saved,
+        meal_slots: [...new Set(this.mealSuggestions.map((meal) => meal.mealSlot))],
+      };
+      this.savedPlans = [savedPlan, ...this.savedPlans.filter((plan) => plan.id !== savedPlan.id)];
+      this.planSaveMessage = `Đã lưu ${this.mealSlotPhrase(this.suggestionSlot || this.selectedMealSlot)}. Kho thực phẩm không tự bị trừ.`;
     } catch (error) {
       this.planSaveError = error instanceof Error ? error.message : 'Chưa thể lưu thực đơn.';
     } finally {
