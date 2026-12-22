@@ -92,7 +92,7 @@ CREATE TABLE IF NOT EXISTS nutrition_profiles (
   height_cm NUMERIC(5, 2) CHECK (height_cm IS NULL OR height_cm > 0),
   age_years SMALLINT CHECK (age_years IS NULL OR age_years BETWEEN 18 AND 120),
   sex_for_equation TEXT CHECK (sex_for_equation IS NULL OR sex_for_equation IN ('male', 'female')),
-  activity_factor NUMERIC(4, 2) CHECK (activity_factor IS NULL OR activity_factor > 0),
+  activity_factor NUMERIC(4, 3) CHECK (activity_factor IS NULL OR activity_factor > 0),
   target_kcal NUMERIC(8, 2) CHECK (target_kcal IS NULL OR target_kcal > 0),
   target_method TEXT NOT NULL DEFAULT 'manual' CHECK (target_method IN ('manual', 'estimated')),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
