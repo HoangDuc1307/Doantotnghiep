@@ -35,6 +35,10 @@ export function readProfile(body) {
   if (!Number.isInteger(dailyCalorieTarget) || dailyCalorieTarget <= 0 || dailyCalorieTarget > 10000) {
     return { error: 'Mục tiêu năng lượng phải là số nguyên từ 1 đến 10.000 kcal.' };
   }
+  const targetMethod = body.target_method == null ? 'manual' : body.target_method;
+  if (targetMethod !== 'manual' && targetMethod !== 'estimated') {
+    return { error: 'Phương thức mục tiêu phải là manual hoặc estimated.' };
+  }
 
-  return { values: [height.value, weight.value, dailyCalorieTarget, age.value, sex, activity.value] };
+  return { values: [height.value, weight.value, dailyCalorieTarget, age.value, sex, activity.value], targetMethod };
 }

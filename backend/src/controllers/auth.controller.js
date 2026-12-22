@@ -1,6 +1,7 @@
 import { pool } from '../db/pool.js';
 import { createToken, hashPassword, verifyPassword } from '../services/auth.service.js';
 import { readProfile } from './profile.validation.js';
+import { estimateDailyCalorieTarget } from '../services/nutrition-profile.service.js';
 
 const publicUserColumns = `u.id, u.name, u.email,
   COALESCE(p.height_cm, u.height_cm)::float8 AS height_cm,
@@ -63,6 +64,28 @@ export async function me(request, response, next) {
   } catch (error) { next(error); }
 }
 
+export async function estimateProfile(request, response) {
+  const sex = request.body?.sex_for_equation;
+  const ageYears = request.body?.age_years;
+  const weightKg = request.body?.weight_kg;
+  const heightCm = request.body?.height_cm;
+  const activityFactor = request.body?.activity_factor ?? 1.2;
+  const result = estimateDailyCalorieTarget({ sex, ageYears, weightKg, heightCm, activityFactor });
+  if (result.bmr === null || result.tdee === null) {
+    return response.status(400).json({
+      message: 'Cần nhập đủ giới tính, tuổi (18-120), chiều cao, cân nặng và hệ số vận động hợp lệ để ước tính BMR/TDEE.',
+      missing: result.missing ?? [],
+    });
+  }
+  return response.json({
+    bmr: result.bmr,
+    tdee: result.tdee,
+    suggested_daily_calorie_target: result.tdee,
+    formula: 'Mifflin-St Jeor',
+    note: 'Kết quả chỉ là ước tính tham khảo, không phải tư vấn y khoa. Bạn cần xác nhận trước khi lưu.',
+  });
+}
+
 export async function updateProfile(request, response, next) {
   const profile = readProfile(request.body);
   if (profile.error) return response.status(400).json({ message: profile.error });
@@ -78,12 +101,12 @@ export async function updateProfile(request, response, next) {
       return response.status(401).json({ message: 'Tài khoản không còn tồn tại.' });
     }
     await client.query(
-      `INSERT INTO nutrition_profiles (user_id, height_cm, weight_kg, target_kcal, age_years, sex_for_equation, activity_factor)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
+      `INSERT INTO nutrition_profiles (user_id, height_cm, weight_kg, target_kcal, age_years, sex_for_equation, activity_factor, target_method)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
        ON CONFLICT (user_id) DO UPDATE SET height_cm = EXCLUDED.height_cm, weight_kg = EXCLUDED.weight_kg,
          target_kcal = EXCLUDED.target_kcal, age_years = EXCLUDED.age_years, sex_for_equation = EXCLUDED.sex_for_equation,
-         activity_factor = EXCLUDED.activity_factor, target_method = 'manual', updated_at = NOW()`,
-      [request.user.id, profile.values[0], profile.values[1], profile.values[2], profile.values[3], profile.values[4], profile.values[5]],
+         activity_factor = EXCLUDED.activity_factor, target_method = EXCLUDED.target_method, updated_at = NOW()`,
+      [request.user.id, profile.values[0], profile.values[1], profile.values[2], profile.values[3], profile.values[4], profile.values[5], profile.targetMethod],
     );
     const result = await client.query(`SELECT ${publicUserColumns} ${userFrom} WHERE u.id = $1`, [request.user.id]);
     await client.query('COMMIT');
