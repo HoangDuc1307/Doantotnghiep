@@ -1,5 +1,5 @@
 @if (feedbackMessage) {
-  <aside
+  <div
     class="toast-bar"
     [class.success]="feedbackTone === 'success'"
     [class.error]="feedbackTone === 'error'"
@@ -7,7 +7,7 @@
   >
     <span>{{ feedbackMessage }}</span>
     <button type="button" class="toast-close-btn" (click)="feedbackMessage = ''" aria-label="Đóng thông báo">×</button>
-  </aside>
+  </div>
 }
 
 @if (!authenticated) {
@@ -62,7 +62,7 @@
 
         <button type="button" class="menu-link" (click)="openProfile()">
           <svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            <path d="M12 22a6 6 0 0 0 6-6c0-4-3-6-4-9-1 2-2 3-3 3-1 0-2-1-2-3-2 2-3 5-3 9a6 6 0 0 0 6 6Z" />
           </svg>
           <span>Mục tiêu Calo</span>
           @if (account?.daily_calorie_target) {
@@ -124,12 +124,13 @@
           (inventoryRequested)="navigate($event, '/inventory')"
           (profileRequested)="openProfile()"
           (reminderDeferred)="deferProfileReminder()"
-          (itemsUpdated)="items = $event"
         />
       }
 
       <app-inventory
         [hidden]="currentPath !== '/inventory'"
+        [items]="items"
+        [loading]="inventoryLoading"
         (itemsChange)="items = $event"
         (feedback)="handleInventoryFeedback($event)"
       />
@@ -172,19 +173,19 @@
 
       <button type="button" class="mobile-nav-tab" (click)="openProfile()">
         <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          <path d="M12 22a6 6 0 0 0 6-6c0-4-3-6-4-9-1 2-2 3-3 3-1 0-2-1-2-3-2 2-3 5-3 9a6 6 0 0 0 6 6Z" />
         </svg>
         <span>Mục tiêu</span>
       </button>
     </nav>
   </div>
+}
 
-  @if (profileDialogOpen && account) {
-    <app-profile
-      [account]="account"
-      [canSkip]="account.daily_calorie_target === null"
-      (profileUpdated)="completeProfile($event)"
-      (dismissed)="closeProfile()"
-    />
-  }
+@if (profileDialogOpen && account) {
+  <app-profile
+    [account]="account"
+    [canSkip]="account.daily_calorie_target === null"
+    (profileUpdated)="completeProfile($event)"
+    (dismissed)="closeProfile()"
+  />
 }
