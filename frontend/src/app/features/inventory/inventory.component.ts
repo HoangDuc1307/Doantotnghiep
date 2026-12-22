@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, OnInit, Output, ViewChild } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InventoryInput, InventoryItem, InventoryService, NutritionFood } from '../../core/services/inventory.service';
 
@@ -20,32 +21,42 @@ type FoodField = 'name' | 'quantity' | 'unit' | 'expiry_date';
 type SortOrder = 'newest' | 'name';
 interface Feedback { message: string; tone: 'error' | 'success'; }
 
+interface SpeechRecognitionAlternativeLike { transcript: string; }
+interface SpeechRecognitionResultLike { 0: SpeechRecognitionAlternativeLike; isFinal?: boolean; length: number; [index: number]: SpeechRecognitionAlternativeLike; }
+interface SpeechRecognitionEventLike { resultIndex?: number; results: ArrayLike<SpeechRecognitionResultLike>; }
 interface SpeechRecognitionLike {
   lang: string;
+  continuous: boolean;
   interimResults: boolean;
   maxAlternatives: number;
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
   stop(): void;
 }
 type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
+interface BarcodeDetectorLike {
+  detect(video: HTMLVideoElement): Promise<Array<{ rawValue?: string }>>;
+}
+interface BarcodeDetectorCtor {
+  new (options: { formats: string[] }): BarcodeDetectorLike;
+}
 
 @Component({
   selector: 'app-inventory',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, DecimalPipe],
   templateUrl: './inventory.component.html',
 })
-export class InventoryComponent implements OnInit {
+export class InventoryComponent {
   @ViewChild('foodNameInput') private foodNameInput?: ElementRef<HTMLInputElement>;
   @ViewChild('quickQuantityInput') private quickQuantityInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('addItemButton') private addItemButton?: ElementRef<HTMLButtonElement>;
+  @Input() items: InventoryItem[] = [];
+  @Input() loading = false;
   @Output() itemsChange = new EventEmitter<InventoryItem[]>();
   @Output() feedback = new EventEmitter<Feedback>();
-
-  items: InventoryItem[] = [];
-  loading = true;
   query = '';
   sortOrder: SortOrder = 'newest';
   dialogOpen = false;
@@ -58,22 +69,26 @@ export class InventoryComponent implements OnInit {
   form: FoodForm = this.blankForm();
   fieldErrors: Partial<Record<FoodField, string>> = {};
   formError = '';
-  nutritionResults: NutritionFood[] = [];
+    nutritionResults: NutritionFood[] = [];
+  nutritionOutcomeId = '';
   searchingNutrition = false;
   nutritionError = '';
   speechListening = false;
   speechMessage = '';
   private recognition: SpeechRecognitionLike | null = null;
-  readonly units = ['món', 'g', 'kg', 'ml', 'lít', 'hộp', 'gói', 'chai', 'quả', 'bó'];
+  scanningBarcode = false;
+  barcodeMessage = '';
+  barcodeManual = '';
+  private barcodeStream: MediaStream | null = null;
+  private barcodeScanTimer: number | null = null;
+  private dialogOpener: HTMLElement | null = null;
+  private quantityOpener: HTMLElement | null = null;
+  readonly units = ['món', 'g', 'kg', 'ml', 'lít', 'hộp', 'gói', 'chai', 'quả', 'bó', 'củ', 'lon', 'túi'];
 
   constructor(
     private readonly inventory: InventoryService,
     private readonly changeDetector: ChangeDetectorRef,
   ) {}
-
-  ngOnInit(): void {
-    void this.loadItems();
-  }
 
   get speechSupported(): boolean {
     return this.speechRecognitionCtor() !== null;
@@ -97,6 +112,7 @@ export class InventoryComponent implements OnInit {
 
   openCreate(): void {
     if (this.saving) return;
+    this.dialogOpener = this.captureOpener();
     this.editing = null;
     this.form = this.blankForm();
     this.clearFormErrors();
@@ -107,6 +123,7 @@ export class InventoryComponent implements OnInit {
 
   openEdit(item: InventoryItem): void {
     if (this.saving) return;
+    this.dialogOpener = this.captureOpener();
     this.editing = item;
     this.form = {
       name: item.name,
@@ -133,6 +150,7 @@ export class InventoryComponent implements OnInit {
 
   openQuantityDialog(item: InventoryItem): void {
     if (this.saving || this.savingQuantity) return;
+    this.quantityOpener = this.captureOpener();
     this.quantityDialogItem = item;
     this.quickQuantity = String(item.quantity);
     this.quickQuantityError = '';
@@ -140,19 +158,50 @@ export class InventoryComponent implements OnInit {
   }
 
   closeQuantityDialog(): void {
-    if (!this.savingQuantity) this.quantityDialogItem = null;
+    if (this.savingQuantity) return;
+    this.quantityDialogItem = null;
+    this.restoreFocus(this.quantityOpener);
+    this.quantityOpener = null;
   }
 
   closeDialog(): void {
     if (this.saving) return;
+    this.speechShouldContinue = false;
     if (this.speechListening) this.recognition?.stop();
+    this.stopBarcodeScan();
     this.speechMessage = '';
+    this.barcodeMessage = '';
     this.dialogOpen = false;
+    this.restoreFocus(this.dialogOpener);
+    this.dialogOpener = null;
   }
+
+  private captureOpener(): HTMLElement | null {
+    return document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
+
+  private restoreFocus(opener: HTMLElement | null): void {
+    const fallback = this.addItemButton?.nativeElement ?? null;
+    const target = opener?.isConnected ? opener : fallback?.isConnected ? fallback : null;
+    if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
+  }
+
+  ngOnDestroy(): void {
+    this.stopBarcodeScan();
+    this.speechShouldContinue = false;
+    if (this.speechListening) this.recognition?.stop();
+  }
+
+  private speechShouldContinue = false;
 
   toggleSpeechInput(): void {
     if (this.speechListening) {
+      this.speechShouldContinue = false;
+      this.speechListening = false;
       this.recognition?.stop();
+      this.speechMessage = this.speechMessage.startsWith('Đang nghe')
+        ? 'Đã dừng nghe. Kiểm tra lại tên/số lượng trước khi lưu.'
+        : this.speechMessage;
       return;
     }
     if (this.saving) return;
@@ -164,36 +213,63 @@ export class InventoryComponent implements OnInit {
     try {
       const recognition = new ctor();
       recognition.lang = 'vi-VN';
-      recognition.interimResults = false;
+      recognition.continuous = true;
+      recognition.interimResults = true;
       recognition.maxAlternatives = 1;
       recognition.onresult = (event) => {
-        const transcript = event.results[0]?.[0]?.transcript?.trim() ?? '';
-        if (!transcript) {
-          this.speechMessage = 'Không nhận được giọng nói. Vui lòng thử lại hoặc gõ tên.';
+        let finalText = '';
+        let interimText = '';
+        for (let i = 0; i < event.results.length; i++) {
+          const text = event.results[i]?.[0]?.transcript ?? '';
+          if (event.results[i]?.isFinal) finalText += text;
+          else interimText += text;
+        }
+        const finalClean = finalText.trim().replace(/\s+/g, ' ');
+        const interimClean = interimText.trim().replace(/\s+/g, ' ');
+        if (finalClean) {
+          this.applySpeechTranscript(finalClean);
+        } else if (interimClean) {
+          this.speechMessage = `Đang nghe: "${interimClean.slice(0, 120)}". Bấm "Dừng" khi nói xong.`;
         } else {
-          this.form = { ...this.form, name: transcript.slice(0, 120) };
-          this.clearFieldError('name');
-          this.speechMessage = `Đã nghe: “${this.form.name}”. Vui lòng xác nhận trước khi lưu.`;
+          this.speechMessage = 'Đang nghe... Bấm "Dừng" khi bạn nói xong.';
         }
         this.changeDetector.markForCheck();
       };
       recognition.onerror = (event) => {
+        if (event.error === 'aborted' && !this.speechShouldContinue) return;
+        if (event.error === 'no-speech') {
+          this.speechMessage = 'Chưa nghe rõ. Bạn có thể nói tiếp hoặc bấm "Dừng" rồi thử lại.';
+          this.changeDetector.markForCheck();
+          return;
+        }
+        this.speechShouldContinue = false;
         this.speechMessage = event.error === 'not-allowed'
           ? 'Cần cấp quyền micro để nhập giọng nói. Bạn có thể gõ tên thủ công.'
           : 'Không nhận diện được giọng nói. Vui lòng thử lại hoặc gõ tên.';
         this.changeDetector.markForCheck();
       };
       recognition.onend = () => {
+        if (this.speechShouldContinue && this.recognition) {
+          try {
+            this.recognition.start();
+            return;
+          } catch {
+            // fall through to stopped state
+          }
+        }
         this.speechListening = false;
         this.recognition = null;
+        this.speechShouldContinue = false;
         this.changeDetector.markForCheck();
       };
       this.recognition = recognition;
       this.speechListening = true;
-      this.speechMessage = 'Đang nghe... Nhấn dừng hoặc nói tên thực phẩm.';
+      this.speechShouldContinue = true;
+      this.speechMessage = 'Đang nghe... Bấm "Dừng" khi bạn nói xong. Ví dụ: "2 quả trứng gà" hoặc "trứng gà 2 quả".';
       recognition.start();
     } catch {
       this.speechListening = false;
+      this.speechShouldContinue = false;
       this.recognition = null;
       this.speechMessage = 'Không thể bật micro. Vui lòng gõ tên thực phẩm.';
     }
@@ -203,6 +279,27 @@ export class InventoryComponent implements OnInit {
   onEscape(): void {
     if (this.quantityDialogItem) this.closeQuantityDialog();
     else this.closeDialog();
+  }
+
+  onModalKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Tab') return;
+    const modal = event.currentTarget as HTMLElement | null;
+    if (!modal || typeof modal.querySelectorAll !== 'function') return;
+    const focusables = Array.from(modal.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
+    )).filter((el) => el.getClientRects().length > 0);
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey) {
+      if (document.activeElement === first || !modal.contains(document.activeElement)) {
+        event.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   focusFormControl(event: PointerEvent): void {
@@ -259,13 +356,16 @@ export class InventoryComponent implements OnInit {
     const editing = this.editing;
 
     try {
-      if (editing) await this.inventory.update(editing.id, payload);
-      else await this.inventory.create(payload);
+      const saved = editing ? await this.inventory.update(editing.id, payload) : await this.inventory.create(payload);
       this.dialogOpen = false;
-      this.changeDetector.markForCheck();
-      if (await this.loadItems()) {
-        this.feedback.emit({ message: editing ? 'Đã lưu thay đổi.' : 'Đã thêm thực phẩm vào kho.', tone: 'success' });
-      }
+      this.items = this.mergeSavedItem(saved);
+      this.itemsChange.emit(this.items);
+      this.feedback.emit({
+        message: saved.pendingSync
+          ? (editing ? 'Đã lưu thay đổi tạm trên máy. Sẽ tự đồng bộ khi có mạng.' : 'Đã lưu tạm trên máy. Sẽ tự đồng bộ khi có mạng.')
+          : (editing ? 'Đã lưu thay đổi.' : 'Đã thêm thực phẩm vào kho.'),
+        tone: 'success',
+      });
     } catch (error) {
       this.formError = this.errorMessage(error);
     } finally {
@@ -326,7 +426,12 @@ export class InventoryComponent implements OnInit {
     if (!value) return { label: 'Chưa có ngày', tone: 'muted' };
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const expiry = new Date(`${value}T00:00:00`);
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+    const expiry = match
+      ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+      : new Date(value);
+    if (Number.isNaN(expiry.getTime())) return { label: 'Ngày không hợp lệ', tone: 'muted' };
+    expiry.setHours(0, 0, 0, 0);
     const days = Math.ceil((expiry.getTime() - today.getTime()) / 86400000);
     if (days < 0) return { label: 'Đã hết hạn', tone: 'danger' };
     if (days <= 3) return { label: days === 0 ? 'Hết hạn hôm nay' : `Còn ${days} ngày`, tone: 'warning' };
@@ -338,12 +443,16 @@ export class InventoryComponent implements OnInit {
     if (this.form.food_id) this.form = { ...this.form, food_id: null, food_description: null };
     this.nutritionResults = [];
     this.nutritionError = '';
+    this.nutritionOutcomeId = '';
+    this.barcodeMessage = '';
   }
 
   clearNutrition(): void {
     this.form = { ...this.form, food_id: null, food_description: null };
     this.nutritionResults = [];
     this.nutritionError = '';
+    this.nutritionOutcomeId = '';
+    this.barcodeMessage = '';
   }
 
   async searchNutrition(): Promise<void> {
@@ -356,8 +465,18 @@ export class InventoryComponent implements OnInit {
     this.nutritionError = '';
     this.nutritionResults = [];
     try {
-      this.nutritionResults = await this.inventory.searchFoods(name);
-      if (!this.nutritionResults.length) this.nutritionError = 'Chưa tìm thấy thực phẩm phù hợp. Bạn vẫn có thể lưu kho mà không đối chiếu.';
+      const result = await this.inventory.resolveNutrition({ query: name, allow_external: false });
+      this.nutritionOutcomeId = result.outcomeId;
+      if (result.status === 'auto_match' && result.candidates[0]) {
+        const selected = await this.inventory.confirmNutrition(result.outcomeId, result.candidates[0].id);
+        this.form = { ...this.form, food_id: selected.id, food_description: selected.description };
+      } else if (result.status === 'needs_confirmation' && result.candidates.length) {
+        this.nutritionResults = result.candidates;
+      } else if (result.status === 'needs_confirmation') {
+        this.nutritionError = 'Có nhiều hồ sơ trùng nhưng chưa đủ dữ liệu để chọn. Bạn vẫn có thể lưu kho mà không đối chiếu.';
+      } else {
+        this.nutritionError = 'Chưa tìm thấy thực phẩm phù hợp. Bạn vẫn có thể lưu kho mà không đối chiếu.';
+      }
     } catch (error) {
       this.nutritionError = this.errorMessage(error);
     } finally {
@@ -371,9 +490,12 @@ export class InventoryComponent implements OnInit {
     this.searchingNutrition = true;
     this.nutritionError = '';
     try {
-      const selected = await this.inventory.selectFood(food.id);
-      this.form = { ...this.form, food_id: selected.id, food_description: selected.description };
+      if (this.nutritionOutcomeId) {
+        const selected = await this.inventory.confirmNutrition(this.nutritionOutcomeId, food.id);
+        this.form = { ...this.form, food_id: selected.id, food_description: selected.description };
+      }
       this.nutritionResults = [];
+      this.nutritionOutcomeId = '';
     } catch (error) {
       this.nutritionError = this.errorMessage(error);
     } finally {
@@ -382,19 +504,304 @@ export class InventoryComponent implements OnInit {
     }
   }
 
-  private async loadItems(): Promise<boolean> {
-    this.loading = true;
+  async lookupBarcode(): Promise<void> {
+    const barcode = this.barcodeManual.trim();
+    if (!/^\d{8,14}$/.test(barcode)) {
+      this.barcodeMessage = 'Mã vạch phải gồm 8-14 chữ số.';
+      return;
+    }
+    await this.resolveBarcode(barcode);
+  }
+
+  async toggleBarcodeScan(): Promise<void> {
+    if (this.scanningBarcode) {
+      this.stopBarcodeScan('Đã dừng quét mã vạch.');
+      return;
+    }
+    await this.startBarcodeScan();
+  }
+
+  private async startBarcodeScan(): Promise<void> {
+    const Detector = (window as Window & { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
+    if (!Detector || !navigator.mediaDevices?.getUserMedia) {
+      this.barcodeMessage = 'Trình duyệt chưa hỗ trợ quét mã vạch bằng camera. Bạn có thể nhập mã tay.';
+      return;
+    }
     try {
-      this.items = await this.inventory.list();
-      this.itemsChange.emit(this.items);
-      return true;
+      this.barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      this.scanningBarcode = true;
+      this.barcodeMessage = 'Đang mở camera... đưa mã vạch vào khung hình.';
+      this.changeDetector.markForCheck();
+      await new Promise((r) => setTimeout(r, 0));
+      const video = document.getElementById('barcodeVideo') as HTMLVideoElement | null;
+      if (!video) throw new Error('Không tìm thấy khung camera.');
+      video.srcObject = this.barcodeStream;
+      await video.play();
+      const detector = new Detector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'qr_code'] });
+      const scan = async () => {
+        if (!this.scanningBarcode) return;
+        try {
+          const barcodes = await detector.detect(video);
+          const value = barcodes?.[0]?.rawValue?.trim();
+          if (value && /^\d{8,14}$/.test(value)) {
+            this.barcodeManual = value;
+            this.stopBarcodeScan(`Đã nhận mã: ${value}. Đang tra cứu...`);
+            await this.resolveBarcode(value);
+            return;
+          }
+        } catch {
+          // keep scanning; some frames fail while camera warms up
+        }
+        this.barcodeScanTimer = window.setTimeout(scan, 350);
+      };
+      this.barcodeScanTimer = window.setTimeout(scan, 400);
     } catch (error) {
-      this.feedback.emit({ message: this.errorMessage(error), tone: 'error' });
-      return false;
+      this.stopBarcodeScan(error instanceof Error ? error.message : 'Không thể mở camera. Hãy nhập mã vạch thủ công.');
+    }
+  }
+
+  private stopBarcodeScan(message?: string): void {
+    this.scanningBarcode = false;
+    if (this.barcodeScanTimer !== null) {
+      window.clearTimeout(this.barcodeScanTimer);
+      this.barcodeScanTimer = null;
+    }
+    if (this.barcodeStream) {
+      for (const track of this.barcodeStream.getTracks()) track.stop();
+      this.barcodeStream = null;
+    }
+    const video = document.getElementById('barcodeVideo') as HTMLVideoElement | null;
+    if (video) video.srcObject = null;
+    if (message) this.barcodeMessage = message;
+    this.changeDetector.markForCheck();
+  }
+
+  private async resolveBarcode(barcode: string): Promise<void> {
+    this.searchingNutrition = true;
+    this.nutritionError = '';
+    this.nutritionResults = [];
+    try {
+      const result = await this.inventory.resolveNutrition({ barcode, query: this.form.name.trim() || undefined, allow_external: false });
+      this.nutritionOutcomeId = result.outcomeId;
+      if (result.status === 'auto_match' && result.candidates[0]) {
+        const selected = await this.inventory.confirmNutrition(result.outcomeId, result.candidates[0].id);
+        this.form = { ...this.form, food_id: selected.id, food_description: selected.description, name: this.form.name.trim() || selected.description };
+        this.barcodeMessage = `Đã đối chiếu mã vạch với: ${selected.description}. Vui lòng xác nhận trước khi lưu.`;
+      } else if (result.status === 'needs_confirmation' && result.candidates.length) {
+        this.nutritionResults = result.candidates;
+        this.barcodeMessage = 'Mã vạch khớp nhiều hồ sơ. Hãy chọn một hồ sơ bên dưới để xác nhận.';
+      } else {
+        this.nutritionResults = [];
+        this.barcodeMessage = 'Mã chưa có trong catalog local, hãy tra cứu theo tên';
+      }
+    } catch (error) {
+      this.nutritionError = this.errorMessage(error);
     } finally {
-      this.loading = false;
+      this.searchingNutrition = false;
       this.changeDetector.markForCheck();
     }
+  }
+
+  private applySpeechTranscript(transcript: string): void {
+    const parsed = this.parseSpeechInventory(transcript);
+    if (parsed.quantity !== null) {
+      this.form = {
+        ...this.form,
+        name: parsed.name,
+        quantity: parsed.quantity,
+        unit: parsed.unit ?? this.form.unit,
+      };
+      this.clearFieldError('name');
+      this.clearFieldError('quantity');
+      this.clearFieldError('unit');
+      const unitLabel = parsed.unit ?? this.form.unit;
+      this.speechMessage = `Đã nghe: "${transcript}". Đã điền ${parsed.quantity} ${unitLabel} - ${parsed.name}. Bấm "Dừng" nếu xong, rồi kiểm tra trước khi lưu.`;
+      return;
+    }
+
+    // No clear quantity detected: keep existing quantity/unit, only fill name.
+    this.form = { ...this.form, name: parsed.name };
+    this.clearFieldError('name');
+    this.speechMessage = `Đã nghe: "${transcript}". Đã điền tên. Chưa nhận rõ số lượng/đơn vị nên bạn vui lòng kiểm tra hoặc sửa tay trước khi lưu.`;
+  }
+
+  private parseSpeechInventory(transcript: string): { name: string; quantity: string | null; unit: string | null } {
+    const cleaned = this.normalizeSpeechText(transcript);
+    if (!cleaned) return { name: '', quantity: null, unit: null };
+
+    const tokens = cleaned.split(' ').filter(Boolean);
+    const fromStart = this.parseLeadingQuantity(tokens);
+    if (fromStart) return fromStart;
+    const fromEnd = this.parseTrailingQuantity(tokens);
+    if (fromEnd) return fromEnd;
+
+    // fallback: find one clear quantity token anywhere, but only if it's unambiguous
+    const matches: Array<{ index: number; nextIndex: number; quantity: string; unit: string | null }> = [];
+    for (let i = 0; i < tokens.length; i++) {
+      const quantity = this.parseSpokenNumber(tokens, i);
+      if (!quantity) continue;
+      let nextIndex = quantity.nextIndex;
+      let unit: string | null = null;
+      const maybeUnit = this.normalizeSpeechUnit(tokens[nextIndex] ?? '');
+      if (maybeUnit) { unit = maybeUnit; nextIndex += 1; }
+      matches.push({ index: i, nextIndex, quantity: quantity.value, unit });
+      i = nextIndex - 1;
+    }
+    if (matches.length === 1) {
+      const m = matches[0];
+      const name = [...tokens.slice(0, m.index), ...tokens.slice(m.nextIndex)].join(' ').trim().slice(0, 120);
+      if (name) return { name, quantity: m.quantity, unit: m.unit };
+    }
+
+    return { name: cleaned.slice(0, 120), quantity: null, unit: null };
+  }
+
+  private normalizeSpeechText(transcript: string): string {
+    return transcript
+      .toLowerCase()
+      .replace(/[.,:;!?()"]/g, ' ')
+      .replace(/\b(số lượng|so luong|số lượng|sl)\b/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  private parseLeadingQuantity(tokens: string[]): { name: string; quantity: string; unit: string | null } | null {
+    const quantity = this.parseSpokenNumber(tokens, 0);
+    if (!quantity) return null;
+    let index = quantity.nextIndex;
+    let unit: string | null = null;
+    if (index < tokens.length) {
+      const normalizedUnit = this.normalizeSpeechUnit(tokens[index]);
+      if (normalizedUnit) {
+        unit = normalizedUnit;
+        index += 1;
+      }
+    }
+    const name = tokens.slice(index).join(' ').trim().slice(0, 120);
+    if (!name || name.length < 1) return null;
+    return { name, quantity: quantity.value, unit };
+  }
+
+  private parseTrailingQuantity(tokens: string[]): { name: string; quantity: string; unit: string | null } | null {
+    // Find a numeric token from the right (supports "trứng gà 2 quả" / "thịt bò 500 g")
+    for (let i = tokens.length - 1; i >= 1; i--) {
+      const quantity = this.parseSpokenNumber(tokens, i);
+      if (!quantity) continue;
+      // Only accept if number is at end or followed only by a unit token
+      let unit: string | null = null;
+      let endIndex = quantity.nextIndex;
+      if (endIndex < tokens.length) {
+        const normalizedUnit = this.normalizeSpeechUnit(tokens[endIndex]);
+        if (normalizedUnit && endIndex === tokens.length - 1) {
+          unit = normalizedUnit;
+          endIndex += 1;
+        } else {
+          continue; // number appears in middle of name; ambiguous
+        }
+      }
+      if (endIndex !== tokens.length) continue;
+      const name = tokens.slice(0, i).join(' ').trim().slice(0, 120);
+      if (!name) continue;
+      // Avoid cases where the whole thing is just number/unit
+      return { name, quantity: quantity.value, unit };
+    }
+    return null;
+  }
+
+  private parseSpokenNumber(tokens: string[], index: number): { value: string; nextIndex: number } | null {
+    const raw = (tokens[index] ?? '').toLowerCase().trim();
+    if (!raw) return null;
+
+    const direct = this.normalizeNumericToken(raw);
+    if (direct) {
+      // support "1 phẩy 5" / "1 rưỡi"
+      const next = (tokens[index + 1] ?? '').toLowerCase().trim();
+      const next2 = (tokens[index + 2] ?? '').toLowerCase().trim();
+      if ((next === 'phẩy' || next === 'phay' || next === 'chấm' || next === 'cham') && /^\d$/.test(next2)) {
+        return { value: `${direct},${next2}`, nextIndex: index + 3 };
+      }
+      if (next === 'rưỡi' || next === 'ruoi') {
+        const base = Number(direct.replace(',', '.'));
+        if (Number.isFinite(base)) return { value: String(base + 0.5).replace('.', ','), nextIndex: index + 2 };
+      }
+      return { value: direct, nextIndex: index + 1 };
+    }
+
+    const numberWords: Record<string, number> = {
+      'không': 0, 'khong': 0, 'một': 1, 'mot': 1, 'mốt': 1, 'hai': 2, 'ba': 3, 'bốn': 4, 'bon': 4, 'tư': 4, 'tu': 4,
+      'năm': 5, 'nam': 5, 'lăm': 5, 'lam': 5, 'sáu': 6, 'sau': 6, 'bảy': 7, 'bay': 7, 'tám': 8, 'tam': 8, 'chín': 9, 'chin': 9,
+      'mười': 10, 'muoi': 10, 'chục': 10, 'chuc': 10, 'nửa': 0.5, 'nua': 0.5
+    };
+
+    const w1 = numberWords[raw];
+    if (w1 === undefined) return null;
+    if (w1 === 0.5) return { value: '0,5', nextIndex: index + 1 };
+
+    let value = w1;
+    let next = index + 1;
+    if (w1 === 10) {
+      const w2 = numberWords[(tokens[next] ?? '').toLowerCase().trim()];
+      if (w2 !== undefined && w2 >= 0 && w2 < 10) { value = 10 + w2; next += 1; }
+    } else if (w1 > 0) {
+      const w2raw = (tokens[next] ?? '').toLowerCase().trim();
+      const w2 = numberWords[w2raw];
+      if (w2raw === 'mươi' || w2raw === 'muoi') {
+        value = w1 * 10;
+        next += 1;
+        const w3 = numberWords[(tokens[next] ?? '').toLowerCase().trim()];
+        if (w3 !== undefined && w3 >= 0 && w3 < 10) { value += w3; next += 1; }
+      } else if (w2 === 10) {
+        value = w1 * 10;
+        next += 1;
+      }
+    }
+
+    const sep = (tokens[next] ?? '').toLowerCase().trim();
+    const decimalWord = numberWords[(tokens[next + 1] ?? '').toLowerCase().trim()];
+    if ((sep === 'phẩy' || sep === 'phay' || sep === 'chấm' || sep === 'cham') && decimalWord !== undefined && decimalWord >= 0 && decimalWord < 10) {
+      return { value: `${value},${decimalWord}`, nextIndex: next + 2 };
+    }
+    if (sep === 'rưỡi' || sep === 'ruoi') {
+      return { value: String(value + 0.5).replace('.', ','), nextIndex: next + 1 };
+    }
+
+    if (!Number.isFinite(value) || value < 0 || value > 99999999) return null;
+    return { value: String(value), nextIndex: next };
+  }
+
+  private normalizeNumericToken(raw: string): string | null {
+    const cleaned = raw.replace(/[.,]+$/g, '');
+    const match = cleaned.match(/^(\d+(?:[\.,]\d{1,2})?)$/);
+    if (!match) return null;
+    const value = Number(match[1].replace(',', '.'));
+    if (!Number.isFinite(value) || value < 0 || value > 99999999) return null;
+    return match[1].replace('.', ',');
+  }
+
+  private normalizeSpeechUnit(raw: string): string | null {
+    const token = raw.toLowerCase().normalize('NFC').trim().replace(/[.,!?:;]$/g, '');
+    const map: Record<string, string> = {
+      'g': 'g', 'gram': 'g', 'gam': 'g',
+      'kg': 'kg', 'ký': 'kg', 'ky': 'kg', 'kilo': 'kg', 'kilogram': 'kg',
+      'ml': 'ml', 'mililit': 'ml', 'milliliter': 'ml',
+      'l': 'lít', 'lít': 'lít', 'lit': 'lít',
+      'quả': 'quả', 'qua': 'quả', 'trái': 'quả', 'trai': 'quả', 'cái': 'quả', 'cai': 'quả', 'con': 'quả',
+      'hộp': 'hộp', 'hop': 'hộp',
+      'gói': 'gói', 'goi': 'gói',
+      'chai': 'chai',
+      'bó': 'bó', 'bo': 'bó',
+      'củ': 'củ', 'cu': 'củ',
+      'lon': 'lon',
+      'túi': 'túi', 'tui': 'túi',
+      'món': 'món', 'mon': 'món'
+    };
+    return map[token] ?? null;
+  }
+
+  private mergeSavedItem(saved: InventoryItem): InventoryItem[] {
+    const exists = this.items.some((item) => item.id === saved.id);
+    if (exists) return this.items.map((item) => item.id === saved.id ? saved : item);
+    return [saved, ...this.items];
   }
 
   private focusFoodName(): void {
