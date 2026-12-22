@@ -1,88 +1,94 @@
 <div class="modal-backdrop" (click)="dismiss()">
-  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="profile-title" (click)="$event.stopPropagation()">
+  <div #profileDialog tabindex="-1" class="modal-window" role="dialog" aria-modal="true" aria-labelledby="profile-title" (click)="$event.stopPropagation()" (keydown)="onModalKeydown($event)">
     <div class="modal-header">
       <h2 id="profile-title">Mục tiêu năng lượng</h2>
-      <button type="button" class="btn-close" (click)="dismiss()" [disabled]="saving" aria-label="Đóng mục tiêu">×</button>
+      <button type="button" class="btn-close" (click)="dismiss()" [disabled]="saving || estimating" aria-label="Đóng mục tiêu">×</button>
     </div>
 
     <form novalidate (submit)="save($event)" class="modal-body">
-      <div class="form-row">
-        <label for="calorieInput">Mục tiêu Calo mỗi ngày (kcal) *</label>
-        <input
-          id="calorieInput"
-          name="dailyCalorieTarget"
-          type="text"
-          inputmode="numeric"
-          [(ngModel)]="dailyCalorieTarget"
-          placeholder="Ví dụ: 1800"
-          required
-        />
-        <small class="field-hint">Mức tham chiếu thông thường cho người trưởng thành: 1.800 – 2.200 kcal/ngày.</small>
+      <div class="alert-banner warning" role="note">
+        <span><strong>Lưu ý:</strong> BMR/TDEE là ước tính tham khảo (Mifflin-St Jeor), không phải tư vấn y khoa. Bạn cần xác nhận trước khi lưu.</span>
       </div>
 
-      <div class="form-row">
-        <label for="activityFactor">Hệ số vận động</label>
-        <input
-          id="activityFactor"
-          name="activityFactor"
-          type="number"
-          min="1"
-          max="3"
-          step="0.25"
-          [(ngModel)]="activityFactor"
-          aria-describedby="activityFactor-help"
-        />
-        <small id="activityFactor-help" class="field-hint">Hệ số vận động tính chỉ số cơ bắp khởi đầu cho mục tiêu Calo (thường gặp: 1.2 – 1.725).</small>
-      </div>
+      <section class="form-section">
+        <h3>Thông tin cơ thể</h3>
 
-      <div class="form-row-grid">
-        <div class="form-row">
-          <label for="heightInput">Chiều cao (cm)</label>
-          <input
-            id="heightInput"
-            name="heightCm"
-            type="text"
-            inputmode="decimal"
-            [(ngModel)]="heightCm"
-            placeholder="Ví dụ: 168"
-          />
+        <div class="form-row-grid">
+          <div class="form-row">
+            <label for="heightInput">Chiều cao (cm)</label>
+            <input id="heightInput" name="heightCm" type="text" inputmode="decimal" [(ngModel)]="heightCm" placeholder="Ví dụ: 168" [attr.aria-invalid]="formError ? 'true' : null" />
+          </div>
+          <div class="form-row">
+            <label for="weightInput">Cân nặng (kg)</label>
+            <input id="weightInput" name="weightKg" type="text" inputmode="decimal" [(ngModel)]="weightKg" placeholder="Ví dụ: 62" [attr.aria-invalid]="formError ? 'true' : null" />
+          </div>
+        </div>
+
+        <div class="form-row-grid">
+          <div class="form-row">
+            <label for="ageInput">Tuổi (năm)</label>
+            <input id="ageInput" name="ageYears" type="text" inputmode="numeric" [(ngModel)]="ageYears" placeholder="Ví dụ: 22" [attr.aria-invalid]="formError ? 'true' : null" />
+          </div>
+          <div class="form-row">
+            <label for="sexSelect">Giới tính sinh học</label>
+            <select id="sexSelect" name="sexForEquation" [(ngModel)]="sexForEquation" [attr.aria-invalid]="formError ? 'true' : null">
+              <option value="">Chưa chọn</option>
+              <option value="male">Nam</option>
+              <option value="female">Nữ</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-row">
-          <label for="weightInput">Cân nặng (kg)</label>
-          <input
-            id="weightInput"
-            name="weightKg"
-            type="text"
-            inputmode="decimal"
-            [(ngModel)]="weightKg"
-            placeholder="Ví dụ: 62"
-          />
-        </div>
-      </div>
-
-      <div class="form-row-grid">
-        <div class="form-row">
-          <label for="ageInput">Tuổi (năm)</label>
-          <input
-            id="ageInput"
-            name="ageYears"
-            type="text"
-            inputmode="numeric"
-            [(ngModel)]="ageYears"
-            placeholder="Ví dụ: 22"
-          />
-        </div>
-
-        <div class="form-row">
-          <label for="sexSelect">Giới tính sinh học</label>
-          <select id="sexSelect" name="sexForEquation" [(ngModel)]="sexForEquation">
+          <label for="activityFactor">Hệ số vận động</label>
+          <select id="activityFactor" name="activityFactor" [(ngModel)]="activityFactor" [attr.aria-describedby]="'activityFactorHint'" [attr.aria-invalid]="formError ? 'true' : null">
             <option value="">Chưa chọn</option>
-            <option value="male">Nam</option>
-            <option value="female">Nữ</option>
+            <option value="1.2">1.2 - Ít vận động</option>
+            <option value="1.375">1.375 - Vận động nhẹ (1-3 ngày/tuần)</option>
+            <option value="1.55">1.55 - Vận động vừa (3-5 ngày/tuần)</option>
+            <option value="1.725">1.725 - Vận động nhiều (6-7 ngày/tuần)</option>
+            <option value="1.9">1.9 - Rất năng động</option>
           </select>
+          <small class="field-hint" id="activityFactorHint">Dùng để ước tính TDEE (năng lượng tiêu hao mỗi ngày) từ BMR.</small>
         </div>
-      </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Ước tính & mục tiêu</h3>
+
+        <div class="form-row">
+          <button type="button" class="btn btn-secondary" (click)="calculateEstimate()" [disabled]="estimating || saving" [attr.aria-describedby]="estimateError ? 'estimateError' : null">
+            {{ estimating ? 'Đang tính...' : 'Tính BMR/TDEE gợi ý' }}
+          </button>
+          @if (estimateError) {
+            <span id="estimateError" class="field-error-text" role="alert">{{ estimateError }}</span>
+          }
+          @if (estimate) {
+            <div class="nutrition-linking-card" role="status" aria-live="polite">
+              <div class="estimate-values">
+                <div class="estimate-value">
+                  <span>BMR ước tính</span>
+                  <strong>{{ estimate.bmr }}</strong>
+                  <small>kcal/ngày</small>
+                </div>
+                <div class="estimate-value">
+                  <span>TDEE ước tính</span>
+                  <strong>{{ estimate.tdee }}</strong>
+                  <small>kcal/ngày</small>
+                </div>
+              </div>
+              <small class="field-hint">{{ estimate.note }}</small>
+              <button type="button" class="btn btn-sm btn-primary" (click)="applyEstimate()">Dùng {{ estimate.suggested_daily_calorie_target }} kcal làm mục tiêu</button>
+            </div>
+          }
+        </div>
+
+        <div class="form-row">
+          <label for="calorieInput">Mục tiêu Calo mỗi ngày (kcal) *</label>
+          <input id="calorieInput" name="dailyCalorieTarget" type="text" inputmode="numeric" [(ngModel)]="dailyCalorieTarget" placeholder="Ví dụ: 1800" required [attr.aria-describedby]="'calorieTargetHint'" [attr.aria-invalid]="formError ? 'true' : null" />
+          <small class="field-hint" id="calorieTargetHint">Bạn có thể tự nhập hoặc dùng giá trị TDEE ước tính ở trên.</small>
+        </div>
+      </section>
 
       @if (formError) {
         <div class="alert-banner error" role="alert">
@@ -92,9 +98,9 @@
 
       <div class="modal-footer">
         @if (canSkip) {
-          <button type="button" class="btn btn-secondary" (click)="dismiss()" [disabled]="saving">Bỏ qua</button>
+          <button type="button" class="btn btn-secondary" (click)="dismiss()" [disabled]="saving || estimating">Bỏ qua</button>
         }
-        <button type="submit" class="btn btn-primary" [disabled]="saving">
+        <button type="submit" class="btn btn-primary" [disabled]="saving || estimating">
           {{ saving ? 'Đang lưu...' : 'Lưu mục tiêu' }}
         </button>
       </div>
