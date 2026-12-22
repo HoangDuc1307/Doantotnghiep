@@ -1,111 +1,109 @@
 <main class="auth-viewport">
-  <div class="auth-card">
-    <div class="auth-header">
-      <div class="brand-badge">
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 11-6 9-16Z" />
-          <path d="M5 21c2-5 6-8 11-11" />
-        </svg>
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand-badge">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 11-6 9-16Z" />
+            <path d="M5 21c2-5 6-8 11-11" />
+          </svg>
+        </div>
+        <h1 class="brand-title">Bếp Nhà</h1>
+        <p class="auth-subtitle">
+          {{ authMode === 'login' ? 'Đăng nhập vào tài khoản của bạn' : 'Tạo tài khoản quản lý căn bếp' }}
+        </p>
       </div>
-      <h1 class="brand-title">Bếp Nhà</h1>
-      <p class="auth-subtitle">
-        {{ authMode === 'login' ? 'Đăng nhập vào tài khoản của bạn' : 'Tạo tài khoản quản lý căn bếp' }}
-      </p>
-    </div>
 
-    <div class="auth-segment-nav" role="tablist">
-      <button
-        type="button"
-        class="segment-btn"
-        [class.active]="authMode === 'login'"
-        (click)="authMode !== 'login' && toggleMode()"
-        role="tab"
-        [attr.aria-selected]="authMode === 'login'"
-      >
-        Đăng nhập
-      </button>
-      <button
-        type="button"
-        class="segment-btn"
-        [class.active]="authMode === 'signup'"
-        (click)="authMode !== 'signup' && toggleMode()"
-        role="tab"
-        [attr.aria-selected]="authMode === 'signup'"
-      >
-        Đăng ký
-      </button>
-    </div>
+      <div class="auth-segment-nav" role="group" aria-label="Chọn chế độ đăng nhập hoặc đăng ký">
+        <button
+          type="button"
+          class="segment-btn"
+          [class.active]="authMode === 'login'"
+          (click)="authMode !== 'login' && toggleMode()"
+          [attr.aria-pressed]="authMode === 'login'"
+        >
+          Đăng nhập
+        </button>
+        <button
+          type="button"
+          class="segment-btn"
+          [class.active]="authMode === 'signup'"
+          (click)="authMode !== 'signup' && toggleMode()"
+          [attr.aria-pressed]="authMode === 'signup'"
+        >
+          Đăng ký
+        </button>
+      </div>
 
-    <form class="auth-form" (submit)="submit($event)">
-      @if (authMode === 'signup') {
+      <form class="auth-form" (submit)="submit($event)">
+        @if (authMode === 'signup') {
+          <div class="form-group">
+            <label for="nameInput">Họ và tên</label>
+            <input
+              id="nameInput"
+              name="name"
+              autocomplete="name"
+              placeholder="Ví dụ: Hoàng Minh Đức"
+              required
+            />
+          </div>
+        }
+
         <div class="form-group">
-          <label for="nameInput">Họ và tên</label>
+          <label for="emailInput">Địa chỉ Email</label>
           <input
-            id="nameInput"
-            name="name"
-            autocomplete="name"
-            placeholder="Ví dụ: Hoàng Minh Đức"
+            id="emailInput"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="email@example.com"
             required
           />
         </div>
-      }
 
-      <div class="form-group">
-        <label for="emailInput">Địa chỉ Email</label>
-        <input
-          id="emailInput"
-          name="email"
-          type="email"
-          autocomplete="email"
-          placeholder="ten@email.com"
-          required
-        />
-      </div>
-
-      <div class="form-group">
-        <div class="label-row">
-          <label for="passwordInput">Mật khẩu</label>
-          @if (authMode === 'login') {
-            <button type="button" class="link-btn" (click)="showResetMessage()">
-              Quên mật khẩu?
+        <div class="form-group">
+          <div class="label-row">
+            <label for="passwordInput">Mật khẩu</label>
+            @if (authMode === 'login') {
+              <button type="button" class="link-btn" (click)="showResetMessage()">
+                Quên mật khẩu?
+              </button>
+            }
+          </div>
+          <div class="input-password-wrap">
+            <input
+              id="passwordInput"
+              name="password"
+              [type]="showPassword ? 'text' : 'password'"
+              [attr.autocomplete]="authMode === 'login' ? 'current-password' : 'new-password'"
+              placeholder="Tối thiểu 8 ký tự"
+              minlength="8"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-pwd-btn"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
+            >
+              {{ showPassword ? 'Ẩn' : 'Hiện' }}
             </button>
-          }
+          </div>
         </div>
-        <div class="input-password-wrap">
-          <input
-            id="passwordInput"
-            name="password"
-            [type]="showPassword ? 'text' : 'password'"
-            [attr.autocomplete]="authMode === 'login' ? 'current-password' : 'new-password'"
-            placeholder="Tối thiểu 8 ký tự"
-            minlength="8"
-            required
-          />
-          <button
-            type="button"
-            class="toggle-pwd-btn"
-            (click)="showPassword = !showPassword"
-            [attr.aria-label]="showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
-          >
-            {{ showPassword ? 'Ẩn' : 'Hiện' }}
-          </button>
-        </div>
+
+        <button class="btn-submit" type="submit" [disabled]="busy">
+          {{ busy ? 'Đang xác thực...' : authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản' }}
+        </button>
+      </form>
+
+      <div class="auth-switch-footer">
+        <span>{{ authMode === 'login' ? 'Chưa có tài khoản?' : 'Đã có tài khoản?' }}</span>
+        <button type="button" class="link-btn bold" (click)="toggleMode()">
+          {{ authMode === 'login' ? 'Đăng ký ngay' : 'Đăng nhập' }}
+        </button>
       </div>
 
-      <button class="btn-submit" type="submit" [disabled]="busy">
-        {{ busy ? 'Đang xác thực...' : authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản' }}
-      </button>
-    </form>
-
-    <div class="auth-switch-footer">
-      <span>{{ authMode === 'login' ? 'Chưa có tài khoản?' : 'Đã có tài khoản?' }}</span>
-      <button type="button" class="link-btn bold" (click)="toggleMode()">
-        {{ authMode === 'login' ? 'Đăng ký ngay' : 'Đăng nhập' }}
-      </button>
-    </div>
-
-    <div class="auth-legal">
-      <span>PWA Quản lý thực phẩm & Đề xuất thực đơn theo nhu cầu năng lượng</span>
+      <p class="auth-legal">Quản lý thực phẩm và gợi ý thực đơn theo nhu cầu năng lượng.</p>
     </div>
   </div>
 </main>
