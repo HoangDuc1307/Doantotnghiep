@@ -160,6 +160,7 @@ export class InventoryService {
   private readonly apiUrl = (window as Window & { __API_URL__?: string }).__API_URL__
     ?? `${window.location.protocol}//${window.location.hostname}:4000/api`;
   private readonly tokenKey = 'pantry_auth_token';
+  private readonly scopeKey = 'pantry_user_scope';
   private readonly cachePrefix = 'pantry_inventory_cache_v1';
   private readonly queuePrefix = 'pantry_inventory_queue_v1';
   private userScope = 'anonymous';
@@ -169,13 +170,17 @@ export class InventoryService {
     const token = this.getToken();
     if (!token) return false;
     try {
-      const payloadPart = token.split('.')[0];
+      const parts = token.split('.');
+      if (parts.length !== 2 || !parts[0] || !parts[1]) return false;
+      const payloadPart = parts[0];
+      const storedScope = localStorage.getItem(this.scopeKey);
+      if (!storedScope) return false;
       const base64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/');
       const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
       const payload = JSON.parse(atob(padded)) as { sub?: unknown; exp?: unknown };
       const userId = typeof payload.sub === 'string' ? payload.sub : '';
       const exp = typeof payload.exp === 'number' ? payload.exp : 0;
-      if (!userId || exp <= Date.now()) {
+      if (!userId || exp <= Date.now() || userId !== storedScope) {
         this.setUserScope(null);
         return false;
       }
@@ -188,6 +193,8 @@ export class InventoryService {
   }
   setUserScope(userId: string | null | undefined): void {
     this.userScope = userId && userId.trim() ? userId : 'anonymous';
+    if (this.userScope === 'anonymous') localStorage.removeItem(this.scopeKey);
+    else localStorage.setItem(this.scopeKey, this.userScope);
   }
   private get cacheKey(): string { return `${this.cachePrefix}:${this.userScope}`; }
   private get queueKey(): string { return `${this.queuePrefix}:${this.userScope}`; }
@@ -219,6 +226,7 @@ export class InventoryService {
   }
   logout(): void {
     localStorage.removeItem(this.tokenKey);
+    localStorage.removeItem(this.scopeKey);
     // Prevent cross-account data leak on shared device.
     for (const key of this.collectKeys(`${this.cachePrefix}:`)) localStorage.removeItem(key);
     for (const key of this.collectKeys(`${this.queuePrefix}:`)) localStorage.removeItem(key);
