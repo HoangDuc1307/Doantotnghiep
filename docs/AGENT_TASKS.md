@@ -5,7 +5,7 @@ Tệp này là **nguồn trạng thái** cho chế độ “chạy tiếp”. `P
 ## Trạng thái chung
 
 - Cập nhật: 2026-12-22.
-- Tuần hiện tại: **10 / 15** (mốc tạm theo chỉ đạo bắt đầu hoàn tất các tuần trước; ngày bắt đầu trong `docs/Dự kiến kế hoạch CNTT Hoàng Minh Đức_Checked (1).docx` vẫn để trống, không tự suy diễn từ ngày).
+- Tuần hiện tại: **11 / 15** (Tuần 10 đã đóng và đạt DoD; ngày bắt đầu trong `docs/Dự kiến kế hoạch CNTT Hoàng Minh Đức_Checked (1).docx` vẫn để trống, không tự suy diễn từ ngày).
 - Chế độ: **xanh tự làm, vàng hỏi, đỏ cấm** (xem `AGENTS.md` mục 11).
 - Ma trận model: xem `AGENTS.md` mục 4.4. Không tự đổi model ngoài ma trận đã chốt.
 - Quy ước trạng thái: `ready` (sẵn sàng), `in_progress` (có lock), `blocked` (chờ phụ thuộc hoặc phê duyệt), `done` (có bằng chứng).
@@ -57,6 +57,6 @@ Tệp này là **nguồn trạng thái** cho chế độ “chạy tiếp”. `P
 - Bị chặn: T11 (30 skill nền + docx), T09 (ngày bắt đầu), T12/T16/T17 (quyết định Y1 + nguồn calo).
 - Rủi ro đã ghi nhận: M2/M3/M4 **đã verify xong ở T19** (op reject vẫn giữ, cache/queue scope user + logout clear, barcode-only 200). Còn mở: modal profile chưa focus trap; mic/camera/QR thật chưa kiểm chứng; `needs_confirmation` có candidate thật + visual regression `INCONCLUSIVE`; AI thật → lưu meal plan **đã xác minh ở T20**; migration `NUMERIC(4,3)` là việc vàng; DB account/item/plan test T20 đã dọn bằng script (`deletedUsers=1, remaining=0`) + xoá credential tạm; account/item test T19 vẫn còn. Chi tiết `PROGRESS.md` mốc 2026-12-14, 2026-12-20 và 2026-12-21. Ngoài ra: commit `f46b90c` gộp đợt đổi CSS/index.html có sẵn, báo cáo `.docx` tăng gấp đôi dung lượng — chưa review nội dung. Không `git add .`, không force push.
 - Lock cần thu hồi: không còn; FE/Reviewer/QA đều đã bàn giao, Team Lead giữ khâu hợp nhất.
-- Tuần hiện tại: **10/15**, mốc tạm theo chỉ đạo bắt đầu hoàn tất các tuần trước (ngày bắt đầu trong DOCX vẫn trống).
-- **Commit Tuần 10 đã tạo**: `e9f1b53` migration; `0a30369` profile backend; `485cb4a` meal-plan; `8ae5a34` nutrition; `327b86e` offline/app shell; `d5f8875` profile UI; `9137063` dashboard; `971c525` inventory; `df2d749` auth; `f918602` styling/PWA; `e20b446` reviewer fix cache/bootstrap/docs; `7ab1238` hardening scope cache.
-- Bước tiếp theo khi “chạy tiếp”: chốt T11 về skill/report `.docx`, hoàn thiện HTTP integration test cho `suggest/create/list`, xử lý các minor còn lại nếu được duyệt, rồi xét T03/T13/T17. T05 giọng nói/QR và T07 E2E vẫn cần browser/thiết bị thật. Tối đa 2 sub-agent và QA/Reviewer bắt buộc.
+- Tuần hiện tại: **11/15** — Tuần 10 đã đóng với migration, cleanup, atomic commits, browser QA và reviewer fix.
+- **Commit Tuần 10 đã tạo**: `e9f1b53` migration; `0a30369` profile backend; `485cb4a` meal-plan; `8ae5a34` nutrition; `327b86e` offline/app shell; `d5f8875` profile UI; `9137063` dashboard; `971c525` inventory; `df2d749` auth; `f918602` styling/PWA; `e20b446` reviewer fix cache/bootstrap/docs; `7ab1238` hardening scope cache; `feec8f4` evidence docs.
+- Bước tiếp theo khi “chạy tiếp”: Tuần 11 bắt đầu với T16 quyết định/hoàn thiện `/api/nutrition/*`, sau đó T17 hardening; bổ sung HTTP integration test cho `suggest/create/list`; E2E QR/giọng nói/thiết bị thật theo T05/T07. Tối đa 2 sub-agent và QA/Reviewer bắt buộc.
