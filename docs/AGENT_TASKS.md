@@ -4,6 +4,81 @@ Tệp này là **nguồn trạng thái** cho chế độ “chạy tiếp”. `P
 
 ## Trạng thái chung
 
+### GIT-HANDOFF — 2026-12-25
+
+- Người dùng yêu cầu đẩy các phần mới lên Git để bắt đầu sửa báo cáo; tạm hoãn AUTO-NORM. Không triển khai thêm chuẩn hóa hoặc thay đổi dữ liệu.
+- Mã giao diện đã commit `79d2972`; tài liệu/ảnh tách commit riêng, đích origin/main. Reviewer độc lập không có blocker; không còn lock. Đối chiếu push/remote cuối cùng được báo trực tiếp sau khi Git trả kết quả.
+- Phạm vi bàn giao: frontend giao diện web/mobile, regression tests, UI_DESIGN_RULES/UI_REDESIGN_PLAN, ảnh và audit tại screenshots/ui-redesign, PROGRESS và Task Board. Bộ skill local chưa theo dõi từ trước không thuộc bản bàn giao sản phẩm này.
+- Kiểm tra mới trước commit: frontend npm test65/65 pass, npm run build đạt lúc2026-12-24T19:53:13Z (main-QGYKMNQX.js/styles-DMX4HHBM.css). Nhánh main đã fetch origin và đồng bộ0ahead/0behind trước commit. Không đổi backend/schema/dependency.
+- Phần nhận diện khi nhập, cải thiện matching và bổ sung nguồn dưới AUTO-NORM đều là đề xuất tạm hoãn; không mô tả như chức năng đã hoàn thành trong báo cáo. Browser/responsive dùng bằng chứng đã ghi ở mốc UI trước; không chạy lại thiết bị thật/provider trong lượt bàn giao Git.
+
+### AUTO-NORM — Hướng xử lý tự chuẩn hóa thực phẩm, 2026-12-25
+
+> **Execution note (Bếp Nhà):** Team Lead điều phối theo AGENTS/RUNBOOK; tối đa 2 sub-agent, QA + Reviewer trước khi nghiệm thu. Đây là đề xuất sau điều tra, chưa triển khai logic hoặc ghi dữ liệu.
+
+**Goal:** Người dùng nhập tên và lưu kho thuận tiện trên cả web/mobile; tự liên kết khi đủ căn cứ, chỉ hỏi khi cần phân biệt thực phẩm.
+
+**Architecture:** Dùng lại resolve/confirm và bộ quyết định local hiện có. Tách rõ tên người dùng nhập, hồ sơ được liên kết, kcal đủ nguồn và quy đổi đơn vị; không coi bốn việc này là một trạng thái “đã chuẩn hóa”.
+
+**Tech Stack:** Angular 22, Express/PostgreSQL hiện có; không thêm dependency/API/schema trong hướng MVP này.
+
+**Spec/Context:** AGENTS.md, README.md, PROGRESS.md, quy tắc NORM-V2 và bộ nutrition hiện tại.
+
+**Bằng chứng hiện tại:**
+- Frontend `onFoodNameChange()` chỉ xóa kết quả cũ, chưa tự tra cứu; phải bấm Tra cứu theo tên. Backend đã thử auto khi tạo/lưu nhưng cần outcome auto_match.
+- READ ONLY DB: 127 foods, 99 nhãn validated và 28 reference_only; 97/99 validated thiếu ít nhất một trường nguồn bắt buộc. 11/127 đạt hasUsableNutrition, nhưng 0/127 đạt canAutoLinkNutrition theo chính tên hồ sơ (kiểm cả raw row và toCandidate). Nhãn validated cũ không đồng nghĩa dữ liệu đã đủ tin cậy.
+- Bộ lookup trộn exact và fuzzy vào cùng danh sách rồi yêu cầu chỉ một ứng viên toàn tập. Một exact hợp lệ cộng fuzzy cũng bị yêu cầu xác nhận; chưa đo tần suất tình huống này trên dữ liệu người dùng.
+- Probe mẫu: Cà rốt/Cá chép/Rau cải no_match; Trứng gà có 2 ứng viên nhưng cả hai chưa dùng được dinh dưỡng; Muối ăn cần xác nhận. Đây là mẫu tự chọn để điều tra, không phải ví dụ người dùng xác nhận.
+
+**Global Constraints:** Không tự sửa nhãn validated/flags để vượt điều kiện; không dùng lại năng lượng SMILING đang cách ly; không gán thịt heo thành thịt nạc hoặc trứng thành trứng gà. Giữ tên nhập, explicit none, phân quyền outcome và lưu offline. Chỉ quy đổi quả/bó/ml sang gram khi có hệ số đủ nguồn; chưa đủ vẫn được lưu kho.
+
+**Review Focus:** race khi đổi tên/state/session; chậm/mất mạng khi lưu; tên exact còn nhiều biến thể; debounce/blur tạo outcome trùng; preview và save quyết định khác nhau.
+
+| Task | Trạng thái / lock_owner | Phạm vi và tiêu chí |
+| --- | --- | --- |
+| AUTO-NORM-DATA | Đề xuất; không lock | Rà provenance của danh mục phổ biến và nguồn đang có trước; tạo đề xuất dữ liệu/alias an toàn kèm nguồn và case mong đợi. Không import, sửa foods/food_aliases hoặc migration trong bước này. Dữ liệu đủ chuẩn là điều kiện bắt buộc để nghiệm thu auto thực tế; sửa UI/matching riêng không khắc phục được con số 0 hiện tại. Mọi ghi dữ liệu thật phải có bước duyệt riêng. |
+| AUTO-NORM-MATCH | Đề xuất; không lock | `backend/src/services/nutrition/nutrition-lookup.service.js`, `nutrition-match.service.js` và test tương ứng; đối chiếu `food.controller.js`/`inventory.controller.js`. Xét exact/synonym an toàn trước fuzzy, giữ toàn bộ điều kiện nguồn/state/tên mơ hồ; nhiều exact xung đột vẫn hỏi. Preview và save phải cùng chính sách; không thêm foodState contract chỉ để lách khác biệt (save hiện resolve theo name). Giữ proof cho selected và preserve none khi sửa lượng. |
+| AUTO-NORM-FORM | Đề xuất; không lock | `frontend/src/app/features/inventory/inventory.component.ts/.html`, `inventory.nutrition.test.cjs`; dùng style hiện có. Tự tra sau ngừng gõ khoảng 500ms hoặc rời ô, distinct/reuse theo query+state trong phiên form để blur không gọi trùng; chỉ một lượt hoạt động, giữ generation/name/token guard. Trạng thái cạnh tên, không giấu trong chi tiết: đang tìm/đã liên kết/cần chọn/chưa có dữ liệu. Không hứa đã nhận diện từ catalog-only; không gán food_id hay kcal cho mục chưa đủ điều kiện. |
+| AUTO-NORM-SAVE | Đề xuất; cùng owner FORM để tránh ghi trùng file | Tách đang tra cứu khỏi đang xác nhận: tra cứu chậm/lỗi không chặn lưu tự do. Vô hiệu hóa lượt đang tra ngay khi bắt đầu lưu, đóng/đổi form; không chờ lưu thành công mới invalidate. Confirmation đang chạy phải giải quyết rõ trước khi gửi selected proof; không attach kết quả muộn. API lỗi giữ form; offline dùng queue hiện có, không làm mất lựa chọn none hoặc proof/session guard. |
+| AUTO-NORM-QA | Cổng nghiệm thu; không lock | RED/GREEN cho exact+fuzzy, exact xung đột, synonym an toàn, state, thiếu nguồn; frontend debounce/blur không trùng, rename/close/save/session race, chậm/lỗi/offline, none và sửa lượng. Chạy test phù hợp + build; browser 360×640/768/1440 với cùng luồng nhập/lưu. Fixture tin cậy chỉ nằm trong test, không seed thành nguồn thật. Reviewer độc lập và dữ liệu có nguồn trước khi tuyên bố auto đã giải quyết trên môi trường thật. |
+
+**Kiểm tra mới của lượt điều tra:** backend `node --test src/services/nutrition/nutrition-match.service.test.js src/controllers/inventory.normalization.test.js` 23/23 pass; frontend `node --test src/app/features/inventory/inventory.nutrition.test.cjs` 27/27 pass. DB chỉ SELECT trong BEGIN READ ONLY/ROLLBACK, không đọc inventory/user hoặc ghi dữ liệu. Review độc lập đã chỉ ra dependency dữ liệu, distinct lookup, invalidate lúc bắt đầu save và đồng nhất preview/save; đã đưa vào hướng trên.
+
+**Bàn giao:** Ưu tiên AUTO-NORM theo yêu cầu mới; phần UI trước giữ nguyên. Chưa sửa code, chưa import/cập nhật DB, chưa chạy browser/build cho hướng mới vì chưa triển khai. Không còn lock của agent điều tra; không tự chạy task dữ liệu vàng.
+
+### HOOK-TOAST — 2026-12-25
+
+- Done trong phạm vi3khai báo CSS toast: bỏ side-tab, không suppression, không đổi menu hoặc logic thông báo. Attribution unknown giữ đúng nghĩa, không gắn là regression.
+- Build đạt styles-DMX4HHBM.css; detector file trả0finding; preview fixture1440/390 viền đều1px đã xem/kiểm, fixture dọn sạch. Không có lock, chưa commit/deploy.
+
+### Hoàn tất phần responsive bị dừng — 2026-12-25 (Asia/Saigon)
+
+- `RESPONSIVE-WEB-MOBILE`: hoàn tất sửa trong phạm vi UI đã yêu cầu; desktop là cổng ngang mobile. Source styles.css + inventory template, không backend/schema/dependency mới. Minor input tìm kiếm14px đã thống nhất16px.
+- QA runtime root đo Kho8viewport360/390/768/840/900/1024/1280/1440, bảng/header căn cột và không cắt thao tác; kiểm tra search/sort, dialog720px/keyboard desktop, Bữa ăn1280 + mobile390. Reviewer independent full65/build/source review đạt; không lock agent còn giữ.
+- Bằng chứng mới:65/65 test; build2026-12-24T19:36:04Z main-QGYKMNQX.js/styles-LL5DDTGI.css; ảnh responsive-*.jpg, responsive-matrix.json và audit Kho34/0 ở docs/screenshots/ui-redesign. Kết quả gợi ý AI thật/Safari/iPhone/full E2E chưa kiểm lại.
+- Dọn account QA của phần bị dừng và7item, còn0; browser đã logout. API4000 và Angular4200 polling giữ chạy; chưa commit/deploy. `UI-VISUAL-FEEDBACK` vẫn chờ người dùng nhận xét ở cả desktop/mobile, không tự coi test xanh là đã duyệt thẩm mỹ.
+
+### Bàn giao UX-UNIFIED — 2026-12-24, sau phản hồi thiếu đồng nhất
+
+- Người dùng chọn Kho và Bữa ăn thuận tiện ngang nhau. Đã sửa nguồn style/control trùng ở auth.css, tổ chức lại hai luồng, làm toolbar Kho gọn và tách footer modal khỏi vùng cuộn. Quy tắc thực tế tại UI_DESIGN_RULES.md; không tạo framework/dependency mới.
+- UX-AUTH-UNIFY hoàn tất; consistency_audit/QA độc lập không blocker/major. Tất cả lock đã nhả. Test cuối65/65 + build main-EAUKPVIR.js lúc14:55:23Z; regression availableCount RED/GREEN; browser đo CTA/item/footer như PROGRESS.
+- Ảnh đúng bản cuối: screenshots/ui-redesign/unified-*.jpg. Các ảnh cũ giữ làm lịch sử. Đã đăng xuất/dọn tài khoản QA và3item; lượt cuối xác minh user/item còn0. Local4000/4200 giữ chạy; chưa commit/deploy.
+- UI-VISUAL-FEEDBACK vẫn chờ nhận xét của người dùng; không đánh dấu trải nghiệm đã được người dùng duyệt chỉ vì test/audit xanh. Kiểm thử thiết bị/provider/full browser offline vẫn ngoài phạm vi đã xác minh.
+
+### Bàn giao giao diện mới — 2026-12-24
+
+- Người dùng đã yêu cầu triển khai. `UI-INVENTORY`, `UI-FORMS` và phần shell/dashboard tích hợp xong trong phạm vi frontend; QA/Reviewer độc lập chấp thuận, các lock đã nhả. Không có agent đang giữ file.
+- Test mới cuối: frontend65/65, production build exit0 main-FRE5ZP5Z.js/styles-TIZYMB37.css lúc14:38:17Z, diff check đạt. Browser smoke và Lighthouse snapshot 360/768/1440 có bằng chứng tại `docs/screenshots/ui-redesign/`, chi tiết giới hạn trong plan/PROGRESS. Không coi test unit là full browser offline hoặc provider thật.
+- Đã sửa filter render bằng markForCheck sau repro browser, và accessible name nút số lượng sau audit. Đã dọn 1 account/4 item QA, còn0; không commit/deploy. API4000 và Angular4200 polling giữ chạy để người dùng thử.
+- `UI-VISUAL-FEEDBACK`: chờ phản hồi của người dùng về bản chạy; các trạng thái “chưa triển khai/chờ baseline” ngay bên dưới là lịch sử lượt lập kế hoạch. Safari/iPhone/QR/mic, provider AI thật và full browser offline E2E chưa nghiệm thu lại trong đợt này. Không tự mở task vàng về backend/schema/dependency.
+
+### Kế hoạch thay đổi giao diện — 2026-12-24
+
+- `UI-PLAN`: đã lập bản đề xuất `docs/UI_REDESIGN_PLAN.md`, có rà source độc lập; chưa triển khai hoặc nghiệm thu UI. Team Lead giữ docs; agent ui_plan_review chỉ đọc, không giữ lock ghi.
+- `UI-DESIGN-BASELINE`: chờ review hướng thiết kế. Bước kế tiếp là mở lại local, chụp baseline và làm mockup Tổng quan/Kho mobile + desktop. Localhost:4200 hiện trả ERR_CONNECTION_REFUSED; không coi screenshot/test cũ là bằng chứng lượt này.
+- Các task triển khai dự kiến và file scope/tiêu chí QA nằm trong plan. Chỉ kích hoạt và cấp lock sau khi chốt hướng; tối đa 2 agent, CSS/app/dashboard chỉ một owner ghi cùng lúc. Không có task UI production đang chạy.
+- Giữ nguyên API/schema/auth/offline, không dependency mới, QR/mic tiếp tục hoãn. Không có commit/deploy trong lượt lập kế hoạch.
+
 ### Đồng bộ Git phục vụ báo cáo — 2026-12-24
 
 - Người dùng yêu cầu đẩy Git. Mã ứng dụng/test/tài liệu đã commit `7a60d94`; các skill chưa theo dõi giữ local. Bàn giao NORM-V2 bên dưới vẫn là nguồn kết quả nghiệp vụ; dòng “chưa commit” ở lịch sử đã được thay thế bởi mốc này.

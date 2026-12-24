@@ -1,0 +1,113 @@
+{
+  "testedDateLocal": "2026-12-25",
+  "timezone": "Asia/Saigon",
+  "route": "/inventory",
+  "fixture": "QA-only inventory, seven items including a long name",
+  "measurements": [
+    {
+      "viewport": 840,
+      "pageScrollWidth": 840,
+      "tableWidth": 590,
+      "tableScrollWidth": 590,
+      "actionsRight": 799,
+      "tableRight": 816,
+      "headCols": "182px 112px 132px 96px",
+      "rowCols": "182px 112px 132px 96px",
+      "headPosition": "static",
+      "searchFont": "16px",
+      "rows": 7
+    },
+    {
+      "viewport": 900,
+      "pageScrollWidth": 900,
+      "tableWidth": 650,
+      "tableScrollWidth": 650,
+      "actionsRight": 859,
+      "tableRight": 876,
+      "headCols": "242px 112px 132px 96px",
+      "rowCols": "242px 112px 132px 96px",
+      "headPosition": "static",
+      "searchFont": "16px",
+      "rows": 7
+    },
+    {
+      "viewport": 1024,
+      "pageScrollWidth": 1024,
+      "tableWidth": 702,
+      "tableScrollWidth": 702,
+      "actionsRight": 959,
+      "tableRight": 976,
+      "headCols": "294px 112px 132px 96px",
+      "rowCols": "294px 112px 132px 96px",
+      "headPosition": "static",
+      "searchFont": "16px",
+      "rows": 7
+    },
+    {
+      "viewport": 1280,
+      "pageScrollWidth": 1280,
+      "tableWidth": 958,
+      "tableScrollWidth": 958,
+      "actionsRight": 1215,
+      "tableRight": 1232,
+      "headCols": "550px 112px 132px 96px",
+      "rowCols": "550px 112px 132px 96px",
+      "headPosition": "static",
+      "searchFont": "16px",
+      "rows": 7
+    },
+    {
+      "viewport": 1440,
+      "pageScrollWidth": 1440,
+      "tableWidth": 1118,
+      "tableScrollWidth": 1118,
+      "actionsRight": 1375,
+      "tableRight": 1392,
+      "headCols": "710px 112px 132px 96px",
+      "rowCols": "710px 112px 132px 96px",
+      "headPosition": "static",
+      "searchFont": "16px",
+      "rows": 7
+    },
+    {
+      "viewport": 768,
+      "pageScrollWidth": 753,
+      "tableWidth": 719,
+      "tableScrollWidth": 719,
+      "actionsRight": 724,
+      "tableRight": 737,
+      "headCols": "160px 112px 132px 96px",
+      "rowCols": "591px 92px",
+      "headPosition": "absolute",
+      "searchFont": "16px",
+      "rows": 7
+    },
+    {
+      "viewport": 390,
+      "pageScrollWidth": 390,
+      "tableWidth": 356,
+      "tableScrollWidth": 356,
+      "actionsRight": 361,
+      "tableRight": 374,
+      "headCols": "160px 112px 132px 96px",
+      "rowCols": "228px 92px",
+      "headPosition": "absolute",
+      "searchFont": "16px",
+      "rows": 7
+    },
+    {
+      "viewport": 360,
+      "pageScrollWidth": 360,
+      "tableWidth": 326,
+      "tableScrollWidth": 326,
+      "actionsRight": 331,
+      "tableRight": 344,
+      "headCols": "160px 112px 132px 96px",
+      "rowCols": "198px 92px",
+      "headPosition": "absolute",
+      "searchFont": "16px",
+      "rows": 7
+    }
+  ],
+  "note": "Runtime widths and column alignment; not a claim of complete end-to-end or device testing."
+}

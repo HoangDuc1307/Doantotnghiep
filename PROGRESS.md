@@ -1,5 +1,61 @@
 # Tiến độ đồ án
 
+### 2026-12-25 — Bàn giao Git để cập nhật báo cáo
+
+- Theo yêu cầu mới, tạm hoãn AUTO-NORM và bàn giao phần giao diện web/mobile, tests, quy tắc/kế hoạch UI cùng ảnh/audit. Không triển khai thêm chuẩn hóa hoặc cập nhật dữ liệu; nội dung điều tra bên dưới giữ làm bàn giao cho lần sau.
+- Commit mã giao diện: `79d2972` (18 file, gồm helper hạn dùng và hai bộ test mới). Review độc lập không có blocker publication; 12 ảnh dùng fixture QA, 10 JSON hợp lệ và kiểm tra diff đạt. Tài liệu/ảnh được tách thành commit bàn giao riêng; remote đích origin/main.
+- Kiểm tra mới trước commit/push: frontend npm test65/65 pass, production build exit0 tại2026-12-24T19:53:13Z, main-QGYKMNQX.js/styles-DMX4HHBM.css. Origin/main đã fetch, trùng HEAD trước commit. Backend không đổi trong đợt giao diện; không chạy lại full backend hoặc browser/thiết bị thật trong lượt chỉ bàn giao Git.
+- Khi sửa báo cáo: dùng UI_DESIGN_RULES.md và ảnh responsive-*/unified-* trong docs/screenshots/ui-redesign cho giao diện hiện tại; đọc giới hạn nghiệm thu trong các mốc bên dưới. Tự tra lúc nhập/cải thiện exact-fuzzy/bổ sung nguồn AUTO-NORM chưa triển khai, không đưa vào kết quả đã hoàn thành. Bộ skill local chưa theo dõi từ trước không thuộc mã sản phẩm bàn giao.
+
+### 2026-12-25 — Ưu tiên điều tra tự chuẩn hóa thực phẩm, lập hướng xử lý trước
+
+- Người dùng yêu cầu giải quyết việc còn phải tự chuẩn hóa trước phần UI và không nhớ ví dụ cụ thể. Đã kiểm tra source frontend/backend, quy tắc NORM-V2, test và mẫu tên phổ biến tự chọn; không yêu cầu người dùng nhớ lại. Frontend chưa tự tra khi đổi tên; backend đã thử auto khi lưu nhưng matching trộn exact/fuzzy và điều kiện dữ liệu chưa đạt.
+- Kiểm tra DB local bằng SELECT trong transaction READ ONLY rồi ROLLBACK: 127 foods (99 validated,28 reference_only), 11 có dinh dưỡng usable,0 đủ auto theo chính tên (đối chiếu raw và toCandidate). 97/99 nhãn validated thiếu trường nguồn bắt buộc. Đây là thống kê hồ sơ local, không phải đo dữ liệu kho của người dùng hay đảm bảo nguồn bên ngoài. Không đọc user/inventory, không ghi DB.
+- Hướng đề xuất ghi tại mục AUTO-NORM trong docs/AGENT_TASKS.md: rà nguồn/dữ liệu trước, exact/synonym an toàn trước fuzzy, tự tra khi nhập với trạng thái cạnh tên, chỉ hỏi khi mơ hồ, lưu tự do khi chưa đủ kcal. Giữ provenance, cách ly SMILING, explicit none, proof/session guard, offline và đơn vị chưa có hệ số. Cả web/mobile cùng luồng; không thêm schema/dependency/API trong MVP đề xuất.
+- Review độc lập backend bổ sung: dữ liệu đủ chuẩn là dependency nghiệm thu (UI riêng không sửa được 0 auto), debounce/blur phải distinct vì resolve có ghi outcome, invalidate ngay lúc bắt đầu save và preview/save cùng chính sách state. Đã phản ánh trong Task Board.
+- Bằng chứng mới: backend nutrition-match + inventory.normalization 23/23 pass; frontend inventory.nutrition27/27 pass. Chỉ điều tra/lập hướng và cập nhật hai file bàn giao; chưa sửa logic, chưa nâng trust/import nguồn, chưa chạy browser/build cho thay đổi chưa triển khai. Agent điều tra không giữ lock. Phần UI và kết quả hook trước giữ nguyên.
+
+### 2026-12-25 — Triage hook side-tab của toast
+
+- Finding tại styles.css:174 có attribution unknown; không coi là hồi quy. Bỏ viền trái3px của toast cùng hai khai báo border-left-color success/error, giữ viền1px đều, nội dung/màu trạng thái và role status/alert. Không đụng dấu chọn menu hoặc phạm vi UI khác; không thêm suppression/ignore.
+- Xác minh mới: production build exit0 tại2026-12-24T19:41:21Z, styles-DMX4HHBM.css; `impeccable detect --json frontend/src/styles.css` trả `[]`; diffcheck đạt. Fixture tạm dùng đúng CSS build kiểm tra success/error ở1440 và390: cả4viền1px, không tràn; đã xem ảnh và dọn fixture. Không sửa dữ liệu ứng dụng, chưa kiểm thiết bị thật.
+
+### 2026-12-25 (Asia/Saigon) — Tiếp tục và chốt phạm vi web desktop + mobile
+
+- Khôi phục phần bị dừng sau yêu cầu phải chăm cả web và mobile. Giữ các sửa responsive đã có: bảng Kho4cột bỏ icon lặp, ngữ nghĩa table/row/columnheader/cell; desktop hẹp padding24; desktop>=1024 search tối đa520px, hiện nhãn sort, nút Thêm đầy đủ, dialog Kho720px, CTA bữa ăn gọn. Grid món tự chia cột theo không gian; mobile giữ một cột. Chỉnh ô tìm kiếm dùng token input16px còn sót.
+- Bằng chứng mới trong lượt tiếp tục: frontend `npm.cmd test`65/65 pass,0skip/fail; build production cuối exit0 lúc2026-12-24T19:36:04Z (giờ VN ngày25), main-QGYKMNQX.js/styles-LL5DDTGI.css. Reviewer độc lập chạy full65/build và duyệt source, không blocker/major; minor input14px đã sửa và browser đo16px. Backend không đổi.
+- Browser Kho với7fixture (có tên dài):360/390/768/840/900/1024/1280/1440 đều không tràn ngang trang hoặc bảng; header/body cùng cột trên desktop, nút sửa/xóa nằm trong biên. Tại840 bảng590px/scroll590;900 bảng650/scroll650;1440 bảng1118/scroll1118. Trước sửa ở900 đo602/scroll620 và nút sát mép (lượt trước bị dừng). Số đo mới ở docs/screenshots/ui-redesign/responsive-matrix.json.
+- Browser desktop1440: search520px, nhãn sort hiện; form Kho720px, footer thấy đủ. Shift+Tab từ tên -> Đóng -> Lưu; Tab quay lại Đóng, Escape đóng/trả focus về nút Thêm. Tìm “ngũ cốc” ra đúng1dòng, xóa tìm/sắp Tên A-Z trả7dòng đúng thứ tự. Bữa ăn1280 hai vùng, CTA180px; mobile390 một vùng/CTA324px, không tràn. Chọn bữa trưa đổi đúng CTA và bật nút.
+- Lighthouse snapshot mới Kho desktop1440 và mobile390:34pass/0fail, Accessibility100. Ảnh mới responsive-inventory-1440.jpg, responsive-inventory-360.jpg, responsive-form-1440.jpg, responsive-meals-1280.jpg và auditJSON trong docs/screenshots/ui-redesign. Không dùng số đo/audit thay cho nghiệm thu screen reader hay cảm nhận thẩm mỹ.
+- Đã đăng xuất và dọn đúng account QA mang theo từ phiên bị dừng cùng7item; xác minh users/items còn0. Dev4000/4200 giữ chạy, không commit/deploy. Quy tắc web/mobile ngang nhau đã ghi UI_DESIGN_RULES.md, không đổi API/schema/dependency/auth/offline.
+- Chưa kiểm: Safari/iPhone và thiết bị thật; kết quả món từ provider AI thật và mọi trạng thái E2E trong lượt này. Quy tắc chia cột món đã qua build/source review nhưng chưa có snapshot kết quả AI mới. Source review lưu ý focus sau điều hướng SPA là điểm có sẵn, chưa sửa trong phạm vi CSS/table này. Chờ người dùng đánh giá bản chạy ở cả web và mobile.
+
+### 2026-12-24 — Sửa tính đồng nhất và khả năng thao tác sau phản hồi người dùng
+
+- Người dùng nhận xét bản trước vẫn thiếu đồng nhất/hơi AI; xác nhận ưu tiên Kho và chọn bữa ngang nhau. Rà source/ảnh độc lập xác định auth.css có token/reset/control toàn cục riêng, header/toolbar Kho mobile quá cao, modal trừ lề hai lần và cuộn cả nút Lưu. Không lấy điểm audit của lượt trước làm bằng chứng thiết kế đã tốt.
+- Thống nhất control tại styles.css; auth.css chỉ còn layout, Auth dùng form-row/btn/choice-tabs chung, bỏ footer/chế độ lặp và chữ quảng bá. Dùng font hệ thống, một scale chữ/control/bề mặt; tên điều hướng Bữa ăn/Kho thực phẩm/Mục tiêu thống nhất. Bữa ăn đưa composer trước; hạn dùng hỗ trợ bên cạnh desktop/phía dưới mobile. Header và toolbar Kho gọn, nhãn liên kết dinh dưỡng trung tính.
+- Tách vùng cuộn và footer trong cùng form cho thêm/sửa kho, số lượng và mục tiêu; modal mobile dùng đủ chiều rộng còn lại. Bổ sung availableCount qua RED/GREEN để không mời gợi ý khi chỉ còn mục hết lượng/hết hạn; bỏ avatar mobile mở Mục tiêu trùng bottom nav. Không đổi API/schema/dependency/auth/offline service.
+- Kiểm chứng mới: frontend65/65 pass, build exit0 lúc2026-12-24T14:55:23Z main-EAUKPVIR.js/styles-ZQCIHDS3.css; diffcheck đạt (CRLF warnings). QA độc lập full65/build đạt; Reviewer không blocker/major, kiểm tra riêng Dashboard5/5 sau nhánh cuối.
+- Browser Chrome360×640: CTA gợi ý top372.5/bottom416.5; item đầu Kho top281.5 thay khoảng440 của ảnh vòng trước, hai item đầu kết thúc507.5; modal rộng328 thay296, footer bottom623 khi mở nội dung dài vẫn trong640. Escape/trả focus hoạt động; input16px, không tràn ngang. Kiểm tra768/1440; Lighthouse snapshot Kho mobile32/0, form mở33/0, Kho tablet32/0, Auth mobile31/0, Bữa ăn desktop31/0 (pass/fail). Không suy ra kiểm thử toàn WCAG hay thiết bị thật.
+- Quy tắc bàn giao tại docs/UI_DESIGN_RULES.md; ảnh cuối unified-*.jpg và auditJSON trong docs/screenshots/ui-redesign. Giữ ảnh/lịch sử cũ. Fixture QA đã dọn sau mỗi vòng chụp, lượt cuối users/items còn0. Browser QA đăng xuất; app/API local còn chạy. Chưa commit/deploy.
+- Còn mở: cảm nhận thẩm mỹ cần người dùng nhận xét bản chạy; Safari/iPhone/QR/mic, provider thật và full browser offline E2E chưa kiểm lại trong lượt này. Không tự coi phản hồi visual là đã chốt.
+
+### 2026-12-24 — Triển khai giao diện hướng người dùng
+
+- Theo yêu cầu bắt đầu thực hiện plan: cập nhật frontend app/dashboard/inventory/auth/profile và CSS; giữ API/schema/auth/offline. Tổng quan bỏ metric/calo lặp, hiển thị thực phẩm cần dùng trước và nhóm chọn bữa/CTA; Kho có lọc all/soon/expired, sort hạn gần nhất, helper ngày lịch dùng chung, nhãn liên kết không khẳng định kcal verified. Dinh dưỡng và ước tính cơ thể chuyển phần mở rộng tùy chọn; Auth có lỗi tại trường, lỗi credential tại form, chặn submit lặp.
+- Hai sub-agent triển khai phạm vi riêng và rà chéo QA/Reviewer; không có ghi đè file chung. Browser phát hiện sibling imperative filter chưa render: thêm markForCheck và regression RED/GREEN. Lighthouse phát hiện label số lượng không khớp visible text; đã sửa cùng DecimalPipe/khoảng trắng, chạy lại 0 finding. Reviewer cuối APPROVE, không blocker/major trong phạm vi.
+- Kiểm tra cuối mới: frontend `npm.cmd test` 65/65 pass, 0 fail/skip; production build exit 0 lúc 2026-12-24T14:38:17Z, main-FRE5ZP5Z.js/styles-TIZYMB37.css. `git diff --check` exit 0, cảnh báo LF/CRLF. Backend không đổi, không chạy lại backend suite.
+- Browser local Chrome: đăng ký/khôi phục phiên, thêm thực phẩm không liên kết, lọc đúng/reopen filter clear query, mục tiêu trực tiếp/details/Escape/trả focus, chọn bữa đổi CTA. 360/768/1440 không tràn ngang; Lighthouse snapshot Tổng quan desktop31/0, Kho mobile32/0, tablet32/0, mục tiêu mobile34/0, Auth validation31/0 (pass/fail). Console cuối rỗng; lỗi kết nối ban đầu do API watch restart đã xử lý bằng chạy API không watch. Không gọi provider thật trong lượt UI, không dùng snapshot thay cho nghiệm thu thiết bị/screen reader.
+- Ảnh và audit JSON tại `docs/screenshots/ui-redesign/`; kế hoạch/kết quả tại `docs/UI_REDESIGN_PLAN.md`. Đã dọn đúng 1 account QA và 4 item do lượt này tạo, xác nhận users/items còn 0. Không đụng dữ liệu người dùng thật.
+- Chưa commit/deploy. API localhost4000 chạy npm start; frontend4200 chạy dev polling để nhận file thay đổi ổn định. Còn mở: phản hồi thẩm mỹ của người dùng; Safari/iPhone/QR/mic thật, full browser offline và provider thật chưa kiểm lại trong đợt UI. Mốc tuần11/15 giữ nguyên, chưa có ngày bắt đầu chính thức.
+
+### 2026-12-24 — Lập lại kế hoạch giao diện hướng người dùng
+
+- Theo yêu cầu người dùng, đọc AGENTS, các mốc mới nhất PROGRESS/Task Board, README và source app/dashboard/inventory/profile/auth/CSS. Dùng writing-plans, no-slop-ui, antislop-design, frontend-design, accessibility và browser-testing-with-devtools; chưa cần cài skill mới.
+- Kế hoạch đề xuất tại `docs/UI_REDESIGN_PLAN.md`: ưu tiên việc dùng thực phẩm trước hạn và chọn bữa; gom CTA với bộ chọn bữa; giảm lặp mục tiêu kcal; lọc hạn dùng đúng ngữ cảnh; đơn giản form nhưng giữ nguồn/cảnh báo và trạng thái offline. Chưa sửa mã ứng dụng, chưa duyệt mockup.
+- Review source độc lập bởi agent ui_plan_review: xác nhận nhãn “Chuẩn hóa” dựa food_id dễ nâng mức tin cậy sai, card cần dùng sớm chưa lọc và còn đếm hết hạn, copy gợi ý chưa khớp partial; đã đưa vào phạm vi kế hoạch. Runtime không có các model provider OpenCode nên agent dùng model hiện có, không tuyên bố đã hiệu chỉnh ma trận.
+- Bằng chứng lượt lập kế hoạch: đọc/rà bằng rg và xác minh file kế hoạch đã lưu; thử browser localhost:4200 trả ERR_CONNECTION_REFUSED. Không chạy test/build vì chưa đổi mã ứng dụng; không dùng kết quả cũ để nghiệm thu UI. Bước tiếp theo: baseline runtime và mockup Tổng quan/Kho trước khi triển khai. QR/mic và dữ liệu nguồn kcal vẫn ngoài phạm vi.
+
 ### 2026-12-24 — Đóng gói mã để đồng bộ Git và sửa báo cáo
 
 - Theo yêu cầu đẩy Git: commit `7a60d94` chứa ứng dụng, test, catalog tham chiếu và tài liệu NORM-V2/offline/hardening. Các thư mục skill chưa theo dõi được giữ local, không gom vào commit.
