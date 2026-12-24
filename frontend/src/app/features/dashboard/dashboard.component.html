@@ -1,141 +1,90 @@
-<div class="page-container">
-  <!-- Top Page Header -->
+<div class="page-container dashboard-page">
   <header class="page-header">
     <div class="header-main">
-      <h1>Tổng quan căn bếp</h1>
-      <span class="header-date">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
-        {{ todayLabel() }}
-      </span>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="btn btn-secondary" (click)="inventoryRequested.emit($event)">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10H3Z" /><path d="m8 10 4-7 4 7" /></svg>
-        <span>Mở kho thực phẩm</span>
-      </button>
-      <button
-        type="button"
-        class="btn btn-primary"
-        [disabled]="generatingSuggestion || !selectedMealSlot || !items.length || calorieTarget === null"
-        (click)="generateSuggestion()"
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M7 3v7a2 2 0 0 0 4 0V3" />
-          <path d="M9 12v9" />
-          <path d="M17 3c1.5 1.5 2 4 2 7h-4c0-3 .5-5.5 2-7Z" />
-          <path d="M17 10v11" />
-        </svg>
-        <span>{{ generatingSuggestion ? 'Đang tạo gợi ý...' : 'Tạo gợi ý' }}</span>
-      </button>
+      <h1>Bữa ăn</h1>
+      <span class="header-date">{{ todayLabel() }}</span>
     </div>
   </header>
 
-  @if (showProfileReminder) {
-    <div class="alert-banner warning" role="status">
-      <div class="alert-content">
-        <strong>Chưa có mục tiêu năng lượng hằng ngày</strong>
-        <span>Thiết lập mục tiêu để gợi ý bữa ăn theo đúng nhu cầu của bạn.</span>
+  <div class="dashboard-workspace">
+    <section class="meal-composer" aria-labelledby="meal-composer-title">
+      <h2 id="meal-composer-title">Gợi ý món từ kho</h2>
+      <p class="panel-desc">Bạn muốn chuẩn bị bữa nào?</p>
+      <div class="meal-slot-group" role="radiogroup" aria-label="Chọn bữa ăn">
+        <label class="meal-slot-option" [class.meal-slot-option-active]="selectedMealSlot === 'breakfast'">
+          <input type="radio" name="meal-slot" value="breakfast" (change)="selectMealSlot('breakfast')" [checked]="selectedMealSlot === 'breakfast'">
+          <span>Bữa sáng</span>
+        </label>
+        <label class="meal-slot-option" [class.meal-slot-option-active]="selectedMealSlot === 'lunch'">
+          <input type="radio" name="meal-slot" value="lunch" (change)="selectMealSlot('lunch')" [checked]="selectedMealSlot === 'lunch'">
+          <span>Bữa trưa</span>
+        </label>
+        <label class="meal-slot-option" [class.meal-slot-option-active]="selectedMealSlot === 'dinner'">
+          <input type="radio" name="meal-slot" value="dinner" (change)="selectMealSlot('dinner')" [checked]="selectedMealSlot === 'dinner'">
+          <span>Bữa tối</span>
+        </label>
       </div>
-      <div class="alert-actions">
-        <button type="button" class="btn-text" (click)="reminderDeferred.emit()">Để sau</button>
-        <button type="button" class="btn btn-sm btn-primary" (click)="profileRequested.emit()">Thiết lập mục tiêu</button>
+      <div class="composer-target">
+        <span>Mục tiêu <strong>{{ calorieTarget === null ? 'Chưa thiết lập' : (calorieTarget | number: '1.0-0') + ' kcal/ngày' }}</strong></span>
+        <button type="button" class="btn btn-text" (click)="profileRequested.emit()">{{ calorieTarget === null ? 'Thiết lập' : 'Điều chỉnh' }}</button>
       </div>
-    </div>
-  }
+      @if (!availableCount) {
+        <div class="composer-empty">
+          <p>{{ items.length ? 'Kiểm tra hạn dùng và số lượng trong kho trước khi chọn món.' : 'Thêm thực phẩm có sẵn để nhận gợi ý món.' }}</p>
+          <button type="button" class="btn btn-primary" (click)="openInventory()">Mở kho thực phẩm</button>
+        </div>
+      } @else {
+        <button type="button" class="btn btn-primary composer-submit"
+          [disabled]="generatingSuggestion || !selectedMealSlot || calorieTarget === null"
+          aria-describedby="suggestion-help" (click)="generateSuggestion()">
+          {{ generatingSuggestion ? 'Đang gợi ý món...' : selectedMealSlot ? 'Gợi ý ' + mealSlotPhrase(selectedMealSlot) : 'Gợi ý món' }}
+        </button>
+      }
+      <p id="suggestion-help" class="composer-help" role="status">
+        @if (availableCount && calorieTarget === null) {
+          Thiết lập mục tiêu năng lượng để tiếp tục.
+        } @else if (availableCount && !selectedMealSlot) {
+          Chọn một bữa để bắt đầu.
+        } @else if (availableCount) {
+          Gợi ý dùng lượng thực phẩm hiện có trong kho.
+        }
+      </p>
+      @if (showProfileReminder) {
+        <button type="button" class="btn btn-text" (click)="reminderDeferred.emit()">Nhắc thiết lập mục tiêu sau</button>
+      }
+    </section>
 
-  <section class="overview-cards-grid" aria-label="Thống kê căn bếp">
-    <button type="button" class="metric-card" (click)="openInventory()">
-      <span class="card-label">Kho thực phẩm</span>
-      <div class="card-metric">
-        <strong class="number-display">{{ items.length }}</strong>
-        <span class="unit-text">món</span>
-      </div>
-      <span class="card-link">Mở kho</span>
-    </button>
-
-    <button type="button" class="metric-card" [class.urgent-card]="urgentCount > 0" (click)="openInventory()">
-      <span class="card-label" [class.label-urgent]="urgentCount > 0">Cần dùng sớm</span>
-      <div class="card-metric">
-        <strong class="number-display" [class.text-urgent]="urgentCount > 0">{{ urgentCount }}</strong>
-        <span class="unit-text">món ≤ 3 ngày</span>
-      </div>
-      <span class="card-link" [class.link-urgent]="urgentCount > 0">Xem danh sách</span>
-    </button>
-
-    <div class="metric-card metric-card-static">
-      <span class="card-label">Mục tiêu năng lượng</span>
-      <div class="card-metric">
-        @if (calorieTarget !== null) {
-          <strong class="number-display">{{ calorieTarget | number: '1.0-0' }}</strong>
-          <span class="unit-text">kcal/ngày</span>
-        } @else {
-          <strong class="number-display muted">—</strong>
-          <span class="unit-text">chưa thiết lập</span>
+    <section class="pantry-priorities" aria-labelledby="pantry-priorities-title">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2 id="pantry-priorities-title">Cần dùng sớm</h2>
+          <p class="panel-desc">Đến hạn trong 3 ngày tới.</p>
+        </div>
+        @if (urgentCount > 0) {
+          <button type="button" class="btn btn-text" (click)="openInventory('soon')">Xem ({{ urgentCount }})</button>
         }
       </div>
-      <button type="button" class="card-link-btn" (click)="profileRequested.emit()">
-        {{ calorieTarget === null ? 'Thiết lập mục tiêu' : 'Chỉnh mục tiêu' }}
-      </button>
-    </div>
-  </section>
-
-  <!-- Trạng thái mục tiêu: chỉ phản ánh dữ liệu đã lưu, không tạo ra số liệu giả. -->
-  <section class="energy-status" [class.is-unset]="calorieTarget === null" aria-label="Trạng thái mục tiêu năng lượng">
-    <div class="energy-status-main">
-      <span class="energy-status-label">Mục tiêu năng lượng hằng ngày</span>
-      @if (calorieTarget !== null) {
-        <strong class="energy-status-value">{{ calorieTarget | number: '1.0-0' }} <small>kcal</small></strong>
-      } @else {
-        <strong class="energy-status-value muted">Chưa thiết lập</strong>
-      }
-    </div>
-    <button type="button" class="btn btn-sm btn-text energy-status-action" (click)="profileRequested.emit()">
-      {{ calorieTarget === null ? 'Thiết lập' : 'Điều chỉnh' }}
-    </button>
-    <p class="energy-status-note">
-      @if (calorieTarget === null) {
-        Đặt mục tiêu để gợi ý bữa ăn theo nhu cầu năng lượng. Gợi ý chỉ dùng nguyên liệu có dữ liệu dinh dưỡng chuẩn.
-      } @else {
-        Mục tiêu đã sẵn sàng cho gợi ý thực đơn. Số Calo chỉ được tính từ nguyên liệu có dữ liệu dinh dưỡng chuẩn.
-      }
-    </p>
-  </section>
-
-  <!-- Chọn bữa: bắt buộc người dùng chọn trước khi tạo gợi ý -->
-  <section class="content-panel" aria-label="Chọn bữa cho gợi ý">
-    <div class="panel-header">
-      <div class="panel-title-wrap">
-        <h2>Chọn bữa</h2>
-        <p class="panel-desc">Chọn một bữa sáng, trưa hoặc tối; AI sẽ gợi ý một bữa hoàn chỉnh từ kho cho bữa đã chọn.</p>
-      </div>
-    </div>
-    <div class="meal-slot-group" role="radiogroup" aria-label="Bữa">
-      <label class="meal-slot-option" [class.meal-slot-option-active]="selectedMealSlot === 'breakfast'">
-        <input type="radio" name="meal-slot" value="breakfast" (change)="selectMealSlot('breakfast')" [checked]="selectedMealSlot === 'breakfast'">
-        <span>Bữa sáng</span>
-      </label>
-      <label class="meal-slot-option" [class.meal-slot-option-active]="selectedMealSlot === 'lunch'">
-        <input type="radio" name="meal-slot" value="lunch" (change)="selectMealSlot('lunch')" [checked]="selectedMealSlot === 'lunch'">
-        <span>Bữa trưa</span>
-      </label>
-      <label class="meal-slot-option" [class.meal-slot-option-active]="selectedMealSlot === 'dinner'">
-        <input type="radio" name="meal-slot" value="dinner" (change)="selectMealSlot('dinner')" [checked]="selectedMealSlot === 'dinner'">
-        <span>Bữa tối</span>
-      </label>
-    </div>
-  </section>
-
-  @if (!items.length) {
-    <section class="content-panel" aria-label="Kho thực phẩm trống">
-      <div class="empty-inline">
-        <div>
-          <h2>Chưa có thực phẩm trong kho</h2>
-          <p class="panel-desc">Thêm thực phẩm để theo dõi hạn dùng và nhận gợi ý bữa ăn.</p>
+      @if (urgentCount > 0) {
+        <div class="priority-list">
+          @for (item of urgentItems.slice(0, 3); track item.id) {
+            <div class="priority-row">
+              <span class="priority-food"><strong>{{ item.name }}</strong><span>{{ item.quantity | number: '1.0-2' }} {{ item.unit }}</span></span>
+              <span class="priority-expiry">{{ expiryLabel(item) }}</span>
+            </div>
+          }
         </div>
-        <button type="button" class="btn btn-secondary" (click)="openInventory()">Mở kho để thêm</button>
-      </div>
+      } @else {
+        <p class="quiet-note">{{ items.length ? 'Không có thực phẩm sắp đến hạn.' : 'Thực phẩm sắp đến hạn sẽ hiện tại đây.' }}</p>
+      }
+      @if (expiredCount > 0) {
+        <div class="expired-notice">
+          <span>{{ expiredCount }} thực phẩm đã hết hạn.</span>
+          <button type="button" class="btn btn-text" (click)="openInventory('expired')">Kiểm tra</button>
+        </div>
+      }
+      <button type="button" class="btn btn-text pantry-link" (click)="openInventory()">Xem kho thực phẩm ({{ items.length }})</button>
     </section>
-  }
+  </div>
 
   <!-- Error Alert -->
   @if (suggestionError) {
@@ -152,7 +101,7 @@
     <div class="panel-loading">
       <div class="spinner"></div>
       <strong>Đang tạo gợi ý {{ mealSlotPhrase(selectedMealSlot) }}...</strong>
-      <p>Đang tính khẩu phần theo kho hiện có và mục tiêu {{ calorieTarget | number: '1.0-0' }} kcal.</p>
+      <p>Đang chọn món và đối chiếu lượng nguyên liệu với kho của bạn.</p>
     </div>
   }
 
@@ -198,7 +147,7 @@
             </div>
 
             <div class="recipe-ingredients-block">
-              <span class="block-label">Nguyên liệu định lượng:</span>
+              <span class="block-label">Nguyên liệu</span>
               <div class="ing-tags-wrap">
                 @for (ingredient of meal.ingredients; track ingredient.inventoryId) {
                   <span class="ing-chip">
@@ -224,9 +173,13 @@
         }
       </div>
 
-      @if (unverifiedItems.length) {
-        <div class="alert-banner warning" style="margin-top: 18px;">
-          <span>Lưu ý: Chưa đối chiếu được dữ liệu dinh dưỡng cho <strong>{{ unverifiedNames }}</strong>. Thực đơn có thể nấu nhưng chưa có tổng Calo chính thức.</span>
+      @if (!canSaveSuggestion) {
+        <div class="alert-banner warning" role="status">
+          <div class="alert-content">
+            <strong>Chưa đủ dữ liệu tính tổng calo</strong>
+            <span>{{ unverifiedItems.length ? 'Cần bổ sung dữ liệu cho: ' + unverifiedNames + '.' : 'Kết quả này chưa đủ điều kiện để lưu.' }} Kiểm tra dữ liệu trong kho rồi tạo lại gợi ý.</span>
+          </div>
+          <button type="button" class="btn btn-secondary" (click)="openInventory()">Kiểm tra trong kho</button>
         </div>
       }
     </section>
@@ -250,7 +203,9 @@
               <strong>{{ planDateLabel(plan.plan_date) }}</strong>
             </div>
             <div class="plan-info-text">
-              <span class="slot-pill">{{ mealSlotLabel(plan.meal_slots[0]) }}</span>
+              @for (slot of plan.meal_slots; track slot) {
+                <span class="slot-pill">{{ mealSlotLabel(slot) }}</span>
+              }
               <span class="plan-kcal-pill">{{ plan.total_kcal | number: '1.0-0' }} kcal</span>
               <span class="dishes-names">{{ plan.meal_names.join(' • ') }}</span>
             </div>
@@ -269,6 +224,9 @@
       </div>
 
       <!-- Plan Detail Box -->
+      @if (planDetailError) {
+        <p class="alert-banner error" role="alert">{{ planDetailError }}</p>
+      }
       @if (planDetail) {
         <div class="plan-detail-overlay">
           <div class="detail-header-row">

@@ -2,6 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InventoryInput, InventoryItem, InventoryService, NutritionFood, NutritionLinkMode, NutritionResolveResult } from '../../core/services/inventory.service';
+import { ExpiryFilter, expiryDays } from '../../core/services/inventory-expiry';
 
 interface FoodForm {
   name: string;
@@ -18,7 +19,7 @@ interface ExpiryState {
 }
 
 type FoodField = 'name' | 'quantity' | 'unit' | 'expiry_date';
-type SortOrder = 'newest' | 'name';
+type SortOrder = 'expiry' | 'newest' | 'name';
 interface Feedback { message: string; tone: 'error' | 'success'; }
 
 interface SpeechRecognitionAlternativeLike { transcript: string; }
@@ -58,7 +59,8 @@ export class InventoryComponent {
   @Output() itemsChange = new EventEmitter<InventoryItem[]>();
   @Output() feedback = new EventEmitter<Feedback>();
   query = '';
-  sortOrder: SortOrder = 'newest';
+  sortOrder: SortOrder = 'expiry';
+  expiryFilter: ExpiryFilter = 'all';
   dialogOpen = false;
   editing: InventoryItem | null = null;
   saving = false;
@@ -106,17 +108,43 @@ export class InventoryComponent {
   get visibleItems(): InventoryItem[] {
     const query = this.query.trim().toLocaleLowerCase('vi');
     return this.items
-      .filter((item) => item.name.toLocaleLowerCase('vi').includes(query))
-      .sort((left, right) => this.sortOrder === 'name'
-        ? left.name.localeCompare(right.name, 'vi')
-        : new Date(right.created_at).getTime() - new Date(left.created_at).getTime());
+      .filter((item) => item.name.toLocaleLowerCase('vi').includes(query) && this.matchesExpiry(item, this.expiryFilter))
+      .sort((left, right) => {
+        if (this.sortOrder === 'name') return left.name.localeCompare(right.name, 'vi');
+        if (this.sortOrder === 'expiry') return (expiryDays(left.expiry_date) ?? Infinity) - (expiryDays(right.expiry_date) ?? Infinity)
+          || left.name.localeCompare(right.name, 'vi');
+        return new Date(right.created_at).getTime() - new Date(left.created_at).getTime();
+      });
   }
 
   get urgentCount(): number {
-    return this.items.filter((item) => {
-      const { tone } = this.expiryState(item.expiry_date);
-      return tone === 'warning' || tone === 'danger';
-    }).length;
+    return this.items.filter((item) => this.matchesExpiry(item, 'soon')).length;
+  }
+
+  get expiredCount(): number {
+    return this.items.filter((item) => this.matchesExpiry(item, 'expired')).length;
+  }
+
+  applyExpiryFilter(filter: ExpiryFilter): void {
+    this.expiryFilter = filter;
+    this.query = '';
+    this.changeDetector.markForCheck();
+  }
+
+  private matchesExpiry(item: InventoryItem, filter: ExpiryFilter): boolean {
+    if (filter === 'all') return true;
+    const days = expiryDays(item.expiry_date);
+    return item.quantity > 0 && days !== null && (filter === 'expired' ? days < 0 : days >= 0 && days <= 3);
+  }
+
+  nutritionLinkLabel(item: InventoryItem): string {
+    if (!item.food_id) return '';
+    if (!['auto', 'selected'].includes(item.nutrition_link_status || '')
+      || item.food_link_status === 'needs_confirmation') return 'Cần kiểm tra liên kết';
+    if (item.food_validation_status !== 'validated' || item.food_energy_kcal_per_100g == null
+      || !Number.isFinite(item.food_energy_kcal_per_100g) || item.food_energy_kcal_per_100g < 0 || item.food_energy_unit_unresolved
+      || item.food_quality_flags?.length) return 'Chưa đủ dữ liệu calo';
+    return 'Đã liên kết';
   }
 
   openCreate(): void {
@@ -467,18 +495,12 @@ export class InventoryComponent {
 
   expiryState(value: string | null): ExpiryState {
     if (!value) return { label: 'Chưa có ngày', tone: 'muted' };
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
-    const expiry = match
-      ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
-      : new Date(value);
-    if (Number.isNaN(expiry.getTime())) return { label: 'Ngày không hợp lệ', tone: 'muted' };
-    expiry.setHours(0, 0, 0, 0);
-    const days = Math.ceil((expiry.getTime() - today.getTime()) / 86400000);
+    const days = expiryDays(value);
+    if (days === null) return { label: 'Ngày không hợp lệ', tone: 'muted' };
     if (days < 0) return { label: 'Đã hết hạn', tone: 'danger' };
     if (days <= 3) return { label: days === 0 ? 'Hết hạn hôm nay' : `Còn ${days} ngày`, tone: 'warning' };
-    return { label: `HSD ${expiry.toLocaleDateString('vi-VN')}`, tone: 'fresh' };
+    const [year, month, day] = value.slice(0, 10).split('-');
+    return { label: `HSD ${day}/${month}/${year}`, tone: 'fresh' };
   }
 
   onFoodNameChange(): void {

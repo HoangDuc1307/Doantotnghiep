@@ -8,7 +8,7 @@ function setup() {
   const exports = {};
   const source = fs.readFileSync(__dirname + '/app.component.ts', 'utf8');
   vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, experimentalDecorators: true } }).outputText, {
-    exports, require: () => ({ Component: () => (target) => target, HostListener: () => () => {} }),
+    exports, require: () => ({ Component: () => (target) => target, HostListener: () => () => {}, ViewChild: () => () => {} }),
     window: { location: { pathname: '/' }, confirm: () => true, scrollTo() {} }, requestAnimationFrame: (callback) => callback(),
   });
   let synced = 0;

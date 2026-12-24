@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InventoryItem, InventoryService, Meal, MealSlot, MealSuggestion, SavedMealPlan, SavedMealPlanDetail, UnverifiedItem } from '../../core/services/inventory.service';
+import { expiryDays, ExpiryFilter } from '../../core/services/inventory-expiry';
 
 @Component({
   selector: 'app-dashboard',
@@ -12,7 +13,7 @@ export class DashboardComponent implements OnInit {
   @Input({ required: true }) items: InventoryItem[] = [];
   @Input() calorieTarget: number | null = null;
   @Input() showProfileReminder = false;
-  @Output() inventoryRequested = new EventEmitter<MouseEvent>();
+  @Output() inventoryRequested = new EventEmitter<{ event: MouseEvent; filter: ExpiryFilter }>();
   @Output() profileRequested = new EventEmitter<void>();
   @Output() reminderDeferred = new EventEmitter<void>();
   generatingSuggestion = false;
@@ -42,13 +43,31 @@ export class DashboardComponent implements OnInit {
   }
 
   get urgentCount(): number {
+    return this.urgentItems.length;
+  }
+
+  get availableCount(): number {
+    return this.items.filter((item) => item.quantity > 0
+      && (item.expiry_date === null || (expiryDays(item.expiry_date) ?? -1) >= 0)).length;
+  }
+
+  get urgentItems(): InventoryItem[] {
     return this.items.filter((item) => {
-      const expiry = new Date(`${item.expiry_date}T00:00:00`);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const days = Math.ceil((expiry.getTime() - today.getTime()) / 86400000);
-      return item.expiry_date !== null && days <= 3;
+      const days = expiryDays(item.expiry_date);
+      return item.quantity > 0 && days !== null && days >= 0 && days <= 3;
+    }).sort((left, right) => left.expiry_date!.localeCompare(right.expiry_date!));
+  }
+
+  get expiredCount(): number {
+    return this.items.filter((item) => {
+      const days = expiryDays(item.expiry_date);
+      return item.quantity > 0 && days !== null && days < 0;
     }).length;
+  }
+
+  expiryLabel(item: InventoryItem): string {
+    const days = expiryDays(item.expiry_date);
+    return days === 0 ? 'Hạn hôm nay' : `Còn ${days} ngày`;
   }
 
   get unverifiedNames(): string {
@@ -60,8 +79,8 @@ export class DashboardComponent implements OnInit {
       && this.suggestionKcal !== null && Number.isFinite(this.suggestionKcal) && this.suggestionKcal >= 0;
   }
 
-  openInventory(): void {
-    this.inventoryRequested.emit(new MouseEvent('click'));
+  openInventory(filter: ExpiryFilter = 'all'): void {
+    this.inventoryRequested.emit({ event: new MouseEvent('click'), filter });
   }
 
   todayLabel(): string {
@@ -123,10 +142,10 @@ export class DashboardComponent implements OnInit {
       : 'ngân sách bữa';
     const head = `${slotLabel} — hướng tới ${budgetText} kcal (từ mục tiêu ${targetText} kcal/ngày).`;
     if (result.confidence === 'estimated') {
-      return `${head} Ước tính ${result.totalKcal?.toLocaleString('vi-VN')} kcal, chênh ${result.differenceKcal?.toLocaleString('vi-VN')} kcal so với ${budgetCompare}. Máy chỉ tính từ lượng g hoặc kg AI đề xuất trong giới hạn kho.`;
+      return `${head} Ước tính ${result.totalKcal?.toLocaleString('vi-VN')} kcal, chênh ${result.differenceKcal?.toLocaleString('vi-VN')} kcal so với ${budgetCompare}. Khẩu phần nằm trong lượng thực phẩm hiện có.`;
     }
     if (result.knownKcal === null) {
-      return `${head} Chưa có phần kcal nào đủ căn cứ. Cần thiếu dữ liệu cho: ${result.unverifiedItems.map((item) => item.name).join(', ')}. Không đối chiếu gợi ý này với mục tiêu kcal.`;
+      return `${head} Chưa có phần kcal nào đủ căn cứ. Cần bổ sung dữ liệu cho: ${result.unverifiedItems.map((item) => item.name).join(', ')}. Chưa thể so sánh với mục tiêu năng lượng.`;
     }
     return `${head} Đã tính được ${result.knownKcal.toLocaleString('vi-VN')} kcal từ nguyên liệu có dữ liệu; còn thiếu: ${result.unverifiedItems.map((item) => item.name).join(', ')}. Không đối chiếu gợi ý này với mục tiêu kcal.`;
   }

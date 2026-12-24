@@ -42,7 +42,7 @@
             <rect x="14" y="14" width="7" height="7" rx="1.5" />
             <rect x="3" y="14" width="7" height="7" rx="1.5" />
           </svg>
-          <span>Tổng quan</span>
+          <span>Bữa ăn</span>
         </a>
 
         <a
@@ -64,7 +64,7 @@
           <svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M12 22a6 6 0 0 0 6-6c0-4-3-6-4-9-1 2-2 3-3 3-1 0-2-1-2-3-2 2-3 5-3 9a6 6 0 0 0 6 6Z" />
           </svg>
-          <span>Mục tiêu Calo</span>
+          <span>Mục tiêu</span>
           @if (account?.daily_calorie_target) {
             <span class="menu-sub-tag">{{ account.daily_calorie_target }} kcal</span>
           }
@@ -101,9 +101,6 @@
         <span class="logo-text">Bếp Nhà</span>
       </a>
       <div class="mobile-header-right">
-        <button type="button" class="btn-icon" (click)="openProfile()" title="Hồ sơ" aria-label="Mở mục tiêu Calo">
-          <span class="avatar-sm">{{ account?.name?.charAt(0) || 'U' }}</span>
-        </button>
         <button type="button" class="btn-icon" (click)="logout()" title="Đăng xuất" aria-label="Đăng xuất">
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -144,7 +141,7 @@
           [items]="items"
           [calorieTarget]="account?.daily_calorie_target ?? null"
           [showProfileReminder]="showProfileReminder"
-          (inventoryRequested)="navigate($event, '/inventory')"
+          (inventoryRequested)="openInventory($event)"
           (profileRequested)="openProfile()"
           (reminderDeferred)="deferProfileReminder()"
         />
@@ -174,7 +171,7 @@
           <rect x="14" y="14" width="7" height="7" rx="1.5" />
           <rect x="3" y="14" width="7" height="7" rx="1.5" />
         </svg>
-        <span>Tổng quan</span>
+        <span>Bữa ăn</span>
       </a>
 
       <a
@@ -191,7 +188,7 @@
           </svg>
           <span class="tab-badge">{{ items.length }}</span>
         </div>
-        <span>Kho bếp</span>
+        <span>Kho thực phẩm</span>
       </a>
 
       <button type="button" class="mobile-nav-tab" (click)="openProfile()">

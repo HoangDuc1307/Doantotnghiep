@@ -5,13 +5,21 @@
       <button type="button" class="btn-close" (click)="dismiss()" [disabled]="saving || estimating" aria-label="Đóng mục tiêu">×</button>
     </div>
 
-    <form novalidate (submit)="save($event)" class="modal-body">
-      <div class="alert-banner warning" role="note">
-        <span><strong>Lưu ý:</strong> BMR/TDEE là ước tính tham khảo (Mifflin-St Jeor), không phải tư vấn y khoa. Bạn cần xác nhận trước khi lưu.</span>
-      </div>
-
+    <form novalidate (submit)="save($event)" class="modal-form">
+      <div class="modal-body">
       <section class="form-section">
-        <h3>Thông tin cơ thể</h3>
+        <h3>Mục tiêu mỗi ngày</h3>
+        <div class="form-row">
+          <label for="calorieInput">Năng lượng (kcal) *</label>
+          <input id="calorieInput" name="dailyCalorieTarget" type="text" inputmode="numeric" [(ngModel)]="dailyCalorieTarget" placeholder="Ví dụ: 1800" required [attr.aria-describedby]="'calorieTargetHint'" [attr.aria-invalid]="formError ? 'true' : null" />
+          <small class="field-hint" id="calorieTargetHint">Nhập mục tiêu của bạn, hoặc mở phần ước tính bên dưới để tham khảo.</small>
+        </div>
+      </section>
+
+      <details class="profile-estimate-details">
+        <summary>Ước tính từ thông tin cơ thể (tùy chọn)</summary>
+        <section class="form-section">
+          <p class="field-hint">Thông tin này chỉ cần thiết khi bạn muốn ước tính nhu cầu năng lượng.</p>
 
         <div class="form-row-grid">
           <div class="form-row">
@@ -51,10 +59,13 @@
           </select>
           <small class="field-hint" id="activityFactorHint">Dùng để ước tính TDEE (năng lượng tiêu hao mỗi ngày) từ BMR.</small>
         </div>
-      </section>
+        </section>
 
-      <section class="form-section">
-        <h3>Ước tính & mục tiêu</h3>
+        <section class="form-section">
+          <h3>Ước tính tham khảo</h3>
+          <div class="alert-banner warning" role="note">
+            <span>BMR/TDEE theo công thức Mifflin-St Jeor là ước tính, không phải tư vấn y khoa. Bạn cần xác nhận trước khi lưu.</span>
+          </div>
 
         <div class="form-row">
           <button type="button" class="btn btn-secondary" (click)="calculateEstimate()" [disabled]="estimating || saving" [attr.aria-describedby]="estimateError ? 'estimateError' : null">
@@ -83,12 +94,8 @@
           }
         </div>
 
-        <div class="form-row">
-          <label for="calorieInput">Mục tiêu Calo mỗi ngày (kcal) *</label>
-          <input id="calorieInput" name="dailyCalorieTarget" type="text" inputmode="numeric" [(ngModel)]="dailyCalorieTarget" placeholder="Ví dụ: 1800" required [attr.aria-describedby]="'calorieTargetHint'" [attr.aria-invalid]="formError ? 'true' : null" />
-          <small class="field-hint" id="calorieTargetHint">Bạn có thể tự nhập hoặc dùng giá trị TDEE ước tính ở trên.</small>
-        </div>
-      </section>
+        </section>
+      </details>
 
       @if (formError) {
         <div class="alert-banner error" role="alert">
@@ -96,6 +103,7 @@
         </div>
       }
 
+      </div>
       <div class="modal-footer">
         @if (canSkip) {
           <button type="button" class="btn btn-secondary" (click)="dismiss()" [disabled]="saving || estimating">Bỏ qua</button>

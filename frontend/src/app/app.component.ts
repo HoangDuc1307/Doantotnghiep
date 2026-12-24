@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ExpiryFilter } from './core/services/inventory-expiry';
 import { Account, InventoryItem, InventoryService, PendingOp } from './core/services/inventory.service';
 import { AuthComponent, AuthenticationResult } from './features/auth/auth.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
@@ -15,6 +16,7 @@ type FeedbackTone = 'error' | 'success';
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnInit, OnDestroy {
+  @ViewChild(InventoryComponent) inventoryComponent?: InventoryComponent;
   currentPath: AppPath = this.pathFor(window.location.pathname);
   authenticated = false;
   account: Account | null = null;
@@ -86,6 +88,11 @@ export class AppComponent implements OnInit, OnDestroy {
     if (window.location.pathname !== path) window.history.pushState({}, '', path);
     this.currentPath = path;
     this.scrollToPath('smooth');
+  }
+
+  openInventory(request: { event: MouseEvent; filter: ExpiryFilter }): void {
+    this.inventoryComponent?.applyExpiryFilter(request.filter);
+    this.navigate(request.event, '/inventory');
   }
 
   get showProfileReminder(): boolean {

@@ -3,16 +3,18 @@
   <header class="page-header">
     <div class="header-main">
       <h1>Kho thực phẩm</h1>
-      <span class="header-sub">Quản lý nguyên liệu, hạn sử dụng và đối chiếu dữ liệu dinh dưỡng</span>
+      <span class="header-sub">{{ items.length }} thực phẩm trong kho</span>
     </div>
     <div class="header-actions">
-      <button #addItemButton type="button" class="btn btn-primary" (click)="openCreate()">
+      <button #addItemButton type="button" class="btn btn-primary" (click)="openCreate()" aria-label="Thêm thực phẩm">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
-        <span>Thêm thực phẩm</span>
+        <span class="desktop-copy">Thêm thực phẩm</span>
+        <span class="mobile-copy">Thêm</span>
       </button>
     </div>
   </header>
 
+  <div class="inventory-toolbar">
   <!-- Filter & Search Bar -->
   <div class="inventory-controls-bar">
     <div class="search-field-wrap">
@@ -22,7 +24,7 @@
       </svg>
       <input
         [(ngModel)]="query"
-        placeholder="Tìm kiếm nguyên liệu trong kho..."
+        placeholder="Tìm thực phẩm..."
         aria-label="Tìm thực phẩm trong kho"
       />
       @if (query) {
@@ -34,13 +36,25 @@
       <div class="sort-select-box">
         <label for="sortSelect">Sắp xếp:</label>
         <select id="sortSelect" [(ngModel)]="sortOrder">
+          <option value="expiry">Hạn gần nhất</option>
           <option value="newest">Mới thêm gần nhất</option>
           <option value="name">Tên A-Z</option>
         </select>
       </div>
-      <span class="total-badge">{{ visibleItems.length }} thực phẩm</span>
     </div>
   </div>
+
+  <div class="choice-tabs" role="group" aria-label="Lọc theo hạn dùng">
+    <button type="button" [class.active]="expiryFilter === 'all'" [attr.aria-pressed]="expiryFilter === 'all'" (click)="applyExpiryFilter('all')">Tất cả <span>{{ items.length }}</span></button>
+    <button type="button" [class.active]="expiryFilter === 'soon'" [attr.aria-pressed]="expiryFilter === 'soon'" (click)="applyExpiryFilter('soon')">Cần dùng sớm <span>{{ urgentCount }}</span></button>
+    <button type="button" [class.active]="expiryFilter === 'expired'" [attr.aria-pressed]="expiryFilter === 'expired'" (click)="applyExpiryFilter('expired')">Hết hạn <span>{{ expiredCount }}</span></button>
+  </div>
+  </div>
+  @if (expiryFilter === 'soon') {
+    <p class="field-hint">Thực phẩm còn lượng, có hạn dùng từ hôm nay đến 3 ngày tới.</p>
+  } @else if (expiryFilter === 'expired') {
+    <p class="field-hint">Kiểm tra và loại bỏ thực phẩm đã quá hạn. Các mục này không được dùng để gợi ý bữa ăn.</p>
+  }
 
   <!-- Loading State -->
   @if (loading) {
@@ -54,41 +68,34 @@
       <div class="empty-icon-avatar">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 2 10h14l2-10H3Z" /><path d="m8 10 4-7 4 7" /></svg>
       </div>
-      <p class="empty-title">{{ query ? 'Không tìm thấy nguyên liệu phù hợp' : 'Kho thực phẩm đang chờ bạn' }}</p>
-      <p class="empty-desc">{{ query ? 'Thử tìm với tên thông dụng khác' : 'Thêm các thực phẩm có sẵn trong tủ lạnh để theo dõi hạn dùng và nhận gợi ý bữa ăn.' }}</p>
-      @if (!query) {
+      <p class="empty-title">{{ query ? 'Không tìm thấy thực phẩm phù hợp' : (expiryFilter === 'soon' ? 'Chưa có thực phẩm cần dùng sớm' : (expiryFilter === 'expired' ? 'Không có thực phẩm hết hạn' : 'Kho chưa có thực phẩm')) }}</p>
+      <p class="empty-desc">{{ query ? 'Thử tên khác hoặc xóa tìm kiếm.' : (expiryFilter === 'all' ? 'Thêm thực phẩm có sẵn để theo dõi hạn dùng và chọn bữa ăn.' : 'Bạn có thể xem lại toàn bộ thực phẩm trong kho.') }}</p>
+      @if (!items.length) {
         <button type="button" class="btn btn-primary btn-sm" (click)="openCreate()">
           + Thêm thực phẩm đầu tiên
         </button>
+      } @else {
+        <button type="button" class="btn btn-secondary btn-sm" (click)="applyExpiryFilter('all')">Xem toàn bộ kho</button>
       }
     </div>
   } @else {
     <!-- Food Items Cards List -->
-    <div class="inventory-table-scroll">
-      <div class="inventory-table-head" aria-hidden="true">
-        <span></span>
-        <span>Thực phẩm</span>
-        <span>Số lượng</span>
-        <span>Hạn dùng</span>
-        <span>Thao tác</span>
+    <div class="inventory-table-scroll" role="table" aria-label="Danh sách thực phẩm trong kho">
+      <div class="inventory-table-head" role="row">
+        <span role="columnheader">Thực phẩm</span>
+        <span role="columnheader">Số lượng</span>
+        <span role="columnheader">Hạn dùng</span>
+        <span role="columnheader">Thao tác</span>
       </div>
-      <div class="food-items-stack">
+      <div class="food-items-stack" role="rowgroup">
       @for (item of visibleItems; track item.id) {
-        <article class="food-item-row">
-          <div class="food-avatar" [class.avatar-verified]="!!item.food_id">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 11-6 9-16Z" />
-              <path d="M5 21c2-5 6-8 11-11" />
-            </svg>
-          </div>
-
-          <div class="food-info-col">
+        <div class="food-item-row" role="row">
+          <div class="food-info-col" role="cell">
             <div class="name-badge-row">
               <strong class="item-name">{{ item.name }}</strong>
-              @if (item.food_id) {
-                <span class="tag-verified-pill" title="Đã liên kết dữ liệu dinh dưỡng chuẩn">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
-                  <span>Chuẩn hóa</span>
+              @if (nutritionLinkLabel(item); as linkLabel) {
+                <span class="nutrition-link-label">
+                  <span>{{ linkLabel }}</span>
                 </span>
               }
               @if (item.pendingSync) {
@@ -97,31 +104,32 @@
                 </span>
               }
             </div>
-            <span class="item-desc">{{ item.food_description || 'Thực phẩm gia đình' }}</span>
+            @if (item.food_description && item.food_description !== item.name) {
+              <span class="item-desc">{{ item.food_description }}</span>
+            }
           </div>
 
-          <div class="food-qty-col">
+          <div class="food-qty-col" role="cell">
             <button
               type="button"
               class="btn-qty-chip"
               (click)="openQuantityDialog(item)"
-              [attr.aria-label]="'Cập nhật số lượng ' + item.name"
+              [attr.aria-label]="(item.quantity | number: '1.0-2') + ' ' + item.unit + ' — Cập nhật số lượng ' + item.name"
               title="Chạm để đổi số lượng"
             >
-              <strong class="qty-num">{{ item.quantity }}</strong>
+              <strong class="qty-num">{{ item.quantity | number: '1.0-2' }}</strong>{{ ' ' }}
               <span class="qty-unit">{{ item.unit }}</span>
               <svg class="qty-edit-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 11-3 3-3-3" /></svg>
             </button>
           </div>
 
-          <div class="food-expiry-col">
+          <div class="food-expiry-col" role="cell">
             <span [class]="'expiry-badge tone-' + expiryState(item.expiry_date).tone">
-              <span class="dot"></span>
               <span>{{ expiryState(item.expiry_date).label }}</span>
             </span>
           </div>
 
-          <div class="food-actions-col">
+          <div class="food-actions-col" role="cell">
             <button
               type="button"
               class="action-btn btn-edit"
@@ -146,7 +154,7 @@
               </svg>
             </button>
           </div>
-        </article>
+        </div>
       }
       </div>
     </div>
@@ -156,13 +164,14 @@
 <!-- Add / Edit Modal -->
 @if (dialogOpen) {
   <div class="modal-backdrop" (mousedown)="$event.target === $event.currentTarget && closeDialog()">
-    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="dialog-title" [attr.aria-busy]="saving" (keydown)="onModalKeydown($event)">
+    <div class="modal-window inventory-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" [attr.aria-busy]="saving" (keydown)="onModalKeydown($event)">
       <div class="modal-header">
         <h2 id="dialog-title">{{ editing ? 'Chỉnh sửa thực phẩm' : 'Thêm thực phẩm vào kho' }}</h2>
         <button type="button" class="btn-close" (click)="closeDialog()" [disabled]="saving" aria-label="Đóng">×</button>
       </div>
 
-      <form novalidate (submit)="saveItem($event)" (pointerdown)="focusFormControl($event)" class="modal-body">
+      <form novalidate (submit)="saveItem($event)" (pointerdown)="focusFormControl($event)" class="modal-form">
+        <div class="modal-body">
         @if (formError) {
           <div class="alert-banner error" role="alert">
             <span>{{ formError }}</span>
@@ -261,10 +270,17 @@
           <input id="modalExpiry" type="date" [(ngModel)]="form.expiry_date" name="expiryDate" />
         </div>
 
+        <p class="field-hint">Chỉ cần tên, số lượng và đơn vị để lưu kho. Dinh dưỡng là thông tin bổ sung.</p>
+        @if (editing?.food_id) {
+          <p class="field-hint" role="status">{{ nutritionLinkLabel(editing!) }}. Mở phần dinh dưỡng để xem nguồn hoặc thay đổi liên kết.</p>
+        }
+
         <!-- Nutrition matching section -->
-        <div class="nutrition-linking-card">
+        <details class="nutrition-disclosure" [open]="!!editing?.food_id">
+          <summary>Dữ liệu dinh dưỡng <span>(tùy chọn)</span></summary>
+          <div class="nutrition-linking-card">
           <div class="linking-top">
-            <span class="linking-title">Hồ sơ dinh dưỡng (không bắt buộc):</span>
+            <span class="linking-title">Tìm hồ sơ phù hợp</span>
             <button
               type="button"
               class="btn btn-sm btn-secondary"
@@ -336,11 +352,11 @@
               }
             }
           } @else {
-            <p class="field-hint">Đối chiếu tên thực phẩm để tính năng lượng chính xác hơn khi gợi ý bữa ăn. Không bắt buộc.</p>
+            <p class="field-hint">Chọn dữ liệu phù hợp để hỗ trợ tính calo khi gợi ý bữa ăn. Không tìm thấy vẫn có thể lưu kho.</p>
           }
 
           <button type="button" class="btn btn-sm btn-secondary" (click)="clearNutrition()" [disabled]="saving">
-            Lưu không liên kết dinh dưỡng
+            Không liên kết dinh dưỡng
           </button>
           @if (nutritionLinkMode === 'none') {
             <p class="field-hint" role="status">Khi lưu, thực phẩm này sẽ không được tự liên kết hồ sơ dinh dưỡng.</p>
@@ -395,8 +411,10 @@
               }
             </div>
           }
-        </div>
+          </div>
+        </details>
 
+        </div>
         <div class="modal-footer">
           @if (editing) {
             <button type="button" class="btn btn-text" (click)="duplicateItem()" [disabled]="saving">Nhân bản</button>
@@ -422,7 +440,8 @@
         <button type="button" class="btn-close" (click)="closeQuantityDialog()" [disabled]="savingQuantity" aria-label="Đóng">×</button>
       </div>
 
-      <form novalidate (submit)="saveQuickQuantity($event)" (pointerdown)="focusFormControl($event)" class="modal-body">
+      <form novalidate (submit)="saveQuickQuantity($event)" (pointerdown)="focusFormControl($event)" class="modal-form">
+        <div class="modal-body">
         @if (quickQuantityError) {
           <div class="alert-banner error" role="alert">
             <span id="quickQuantityError">{{ quickQuantityError }}</span>
@@ -450,7 +469,8 @@
           />
         </div>
 
-        <div class="modal-footer" style="margin-top: 24px; padding-top: 16px;">
+        </div>
+        <div class="modal-footer">
           <div class="modal-footer-right">
             <button type="button" class="btn btn-secondary" (click)="closeQuantityDialog()" [disabled]="savingQuantity">Hủy</button>
             <button type="submit" class="btn btn-primary" [disabled]="savingQuantity">

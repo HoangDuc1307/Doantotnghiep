@@ -1,75 +1,83 @@
 <main class="auth-viewport">
   <div class="auth-shell">
-    <div class="auth-card">
-      <div class="auth-header">
-        <div class="brand-badge">
+    <div class="auth-panel">
+      <div class="auth-brand">
+        <span class="logo-icon">
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 11-6 9-16Z" />
             <path d="M5 21c2-5 6-8 11-11" />
           </svg>
-        </div>
-        <h1 class="brand-title">Bếp Nhà</h1>
-        <p class="auth-subtitle">
-          {{ authMode === 'login' ? 'Đăng nhập vào tài khoản của bạn' : 'Tạo tài khoản quản lý căn bếp' }}
-        </p>
+        </span>
+        <strong>Bếp Nhà</strong>
       </div>
 
-      <div class="auth-segment-nav" role="group" aria-label="Chọn chế độ đăng nhập hoặc đăng ký">
+      <header class="header-main auth-heading">
+        <h1>{{ authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản' }}</h1>
+      </header>
+
+      <div class="choice-tabs auth-modes" role="group" aria-label="Chọn chế độ đăng nhập hoặc đăng ký">
         <button
           type="button"
-          class="segment-btn"
           [class.active]="authMode === 'login'"
           (click)="authMode !== 'login' && toggleMode()"
+          [disabled]="busy"
           [attr.aria-pressed]="authMode === 'login'"
         >
           Đăng nhập
         </button>
         <button
           type="button"
-          class="segment-btn"
           [class.active]="authMode === 'signup'"
           (click)="authMode !== 'signup' && toggleMode()"
+          [disabled]="busy"
           [attr.aria-pressed]="authMode === 'signup'"
         >
           Đăng ký
         </button>
       </div>
 
-      <form class="auth-form" (submit)="submit($event)">
+      <form class="auth-form" novalidate (submit)="submit($event)" [attr.aria-busy]="busy">
         @if (authMode === 'signup') {
-          <div class="form-group">
+          <div class="form-row">
             <label for="nameInput">Họ và tên</label>
             <input
               id="nameInput"
               name="name"
               autocomplete="name"
               placeholder="Ví dụ: Hoàng Minh Đức"
+              maxlength="80"
+              [attr.aria-invalid]="fieldErrors.name ? 'true' : null"
+              [attr.aria-describedby]="fieldErrors.name ? 'authNameError' : null"
+              (input)="fieldErrors.name = ''; formError = ''"
               required
             />
+            @if (fieldErrors.name) {
+              <span id="authNameError" class="field-error-text" role="alert">{{ fieldErrors.name }}</span>
+            }
           </div>
         }
 
-        <div class="form-group">
-          <label for="emailInput">Địa chỉ Email</label>
+        <div class="form-row">
+          <label for="emailInput">Email</label>
           <input
             id="emailInput"
             name="email"
             type="email"
             autocomplete="email"
             placeholder="email@example.com"
+            maxlength="254"
+            [attr.aria-invalid]="fieldErrors.email ? 'true' : null"
+            [attr.aria-describedby]="fieldErrors.email ? 'authEmailError' : null"
+            (input)="fieldErrors.email = ''; formError = ''"
             required
           />
+          @if (fieldErrors.email) {
+            <span id="authEmailError" class="field-error-text" role="alert">{{ fieldErrors.email }}</span>
+          }
         </div>
 
-        <div class="form-group">
-          <div class="label-row">
-            <label for="passwordInput">Mật khẩu</label>
-            @if (authMode === 'login') {
-              <button type="button" class="link-btn" (click)="showResetMessage()">
-                Quên mật khẩu?
-              </button>
-            }
-          </div>
+        <div class="form-row">
+          <label for="passwordInput">Mật khẩu</label>
           <div class="input-password-wrap">
             <input
               id="passwordInput"
@@ -78,32 +86,35 @@
               [attr.autocomplete]="authMode === 'login' ? 'current-password' : 'new-password'"
               placeholder="Tối thiểu 8 ký tự"
               minlength="8"
+              maxlength="128"
+              [attr.aria-invalid]="fieldErrors.password ? 'true' : null"
+              [attr.aria-describedby]="fieldErrors.password ? 'authPasswordError' : null"
+              (input)="fieldErrors.password = ''; formError = ''"
               required
             />
             <button
               type="button"
-              class="toggle-pwd-btn"
+              class="btn btn-text toggle-pwd-btn"
               (click)="showPassword = !showPassword"
               [attr.aria-label]="showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
             >
               {{ showPassword ? 'Ẩn' : 'Hiện' }}
             </button>
           </div>
+          @if (fieldErrors.password) {
+            <span id="authPasswordError" class="field-error-text" role="alert">{{ fieldErrors.password }}</span>
+          }
         </div>
 
-        <button class="btn-submit" type="submit" [disabled]="busy">
+        @if (formError) {
+          <div class="alert-banner error" role="alert"><span>{{ formError }}</span></div>
+        }
+
+        <button class="btn btn-primary auth-submit" type="submit" [disabled]="busy">
           {{ busy ? 'Đang xác thực...' : authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản' }}
         </button>
       </form>
 
-      <div class="auth-switch-footer">
-        <span>{{ authMode === 'login' ? 'Chưa có tài khoản?' : 'Đã có tài khoản?' }}</span>
-        <button type="button" class="link-btn bold" (click)="toggleMode()">
-          {{ authMode === 'login' ? 'Đăng ký ngay' : 'Đăng nhập' }}
-        </button>
-      </div>
-
-      <p class="auth-legal">Quản lý thực phẩm và gợi ý thực đơn theo nhu cầu năng lượng.</p>
     </div>
   </div>
 </main>

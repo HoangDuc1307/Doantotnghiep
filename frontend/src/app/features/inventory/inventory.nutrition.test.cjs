@@ -41,6 +41,22 @@ test('unique validated match auto-confirms, retains proof and user name when sav
   assert.equal(saved[0].food_id, food.id);
 });
 
+test('inventory labels describe link state without claiming verified kcal from food_id', () => {
+  const { component } = setup();
+  const linked = { food_id: 'food', nutrition_link_status: 'selected', food_validation_status: 'validated', food_energy_kcal_per_100g: 0 };
+  assert.equal(component.nutritionLinkLabel(linked), 'Đã liên kết');
+  for (const status of ['needs_confirmation', 'unusable', undefined]) {
+    assert.equal(component.nutritionLinkLabel({ ...linked, nutrition_link_status: status }), 'Cần kiểm tra liên kết');
+  }
+  assert.equal(component.nutritionLinkLabel({ ...linked, food_energy_kcal_per_100g: null }), 'Chưa đủ dữ liệu calo');
+  assert.equal(component.nutritionLinkLabel({ ...linked, food_energy_kcal_per_100g: -1 }), 'Chưa đủ dữ liệu calo');
+  assert.equal(component.nutritionLinkLabel({ ...linked, food_energy_unit_unresolved: true }), 'Chưa đủ dữ liệu calo');
+  assert.equal(component.nutritionLinkLabel({ ...linked, food_validation_status: 'reference' }), 'Chưa đủ dữ liệu calo');
+  assert.equal(component.nutritionLinkLabel({ ...linked, food_quality_flags: ['energy_unit_unresolved'] }), 'Chưa đủ dữ liệu calo');
+  assert.equal(component.nutritionLinkLabel({ ...linked, unit: 'quả' }), 'Đã liên kết');
+  assert.equal(component.nutritionLinkLabel({ food_id: null }), '');
+});
+
 test('reference, flagged, missing-energy and multiple matches require explicit choice', async () => {
   for (const candidates of [[{ ...food, validation_status: 'reference' }], [{ ...food, requires_inventory_confirmation: true }], [{ ...food, energy_kcal_per_100g: null }], [{ ...food, energy_unit_unresolved: true }], [{ ...food, quality_flags: ['energy_unit_unresolved'] }], [{ ...food, source_version: null }], [{ ...food, quality_flags: ['source_needs_review'] }], [food, { ...food, id: 'second' }]]) {
     const { component, inventory, confirmed } = setup();

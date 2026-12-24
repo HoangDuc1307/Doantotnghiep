@@ -56,7 +56,7 @@ export class ProfileComponent implements OnChanges, AfterViewInit {
     const modal = this.profileDialog?.nativeElement;
     if (!modal) return;
     const focusables = Array.from(modal.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], summary',
     )).filter((el) => el.getClientRects().length > 0);
     if (focusables.length === 0) return;
     const first = focusables[0];
