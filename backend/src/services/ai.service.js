@@ -149,12 +149,14 @@ export function verifyMealPlan(plan, items, calorieTarget, options = {}) {
   const requiredQuantities = new Map();
   let caloriesComplete = true;
   let knownEnergyIngredientCount = 0;
+  let knownEnergyKcal = 0;
   const unverifiedItems = new Map();
   const meals = plan.meals.map((meal) => {
     if (typeof meal?.name !== 'string' || !meal.name.trim() || !Array.isArray(meal.ingredients) || !Array.isArray(meal.steps)) {
       throw new AiProviderError('Dịch vụ AI trả về món ăn thiếu dữ liệu.', { code: 'AI_BAD_MEAL', repairable: true });
     }
     let mealKcal = 0;
+    let mealComplete = true;
     const ingredients = meal.ingredients.map((ingredient) => {
       const item = available.get(ingredient?.inventoryId);
       const quantity = Number(ingredient?.quantity);
@@ -173,9 +175,11 @@ export function verifyMealPlan(plan, items, calorieTarget, options = {}) {
       if (item.energyKcalPer100g !== null && grams !== null) {
         kcal = item.energyKcalPer100g * grams / 100;
         mealKcal += kcal;
+        knownEnergyKcal += kcal;
         knownEnergyIngredientCount += 1;
       } else {
         caloriesComplete = false;
+        mealComplete = false;
         unverifiedItems.set(item.id, { id: item.id, name: item.name });
       }
       return { inventoryId: item.id, name: item.name, quantity, unit: item.unit, kcal };
@@ -184,9 +188,9 @@ export function verifyMealPlan(plan, items, calorieTarget, options = {}) {
     if (!ingredients.length || !steps.length) {
       throw new AiProviderError('Dịch vụ AI trả về cách nấu không hợp lệ.', { code: 'AI_BAD_STEPS', repairable: true });
     }
-    return { name: meal.name.trim().slice(0, 120), mealSlot, ingredients, steps, energySnapshot: storedKcal(mealKcal) };
+    return { name: meal.name.trim().slice(0, 120), mealSlot, ingredients, steps, energySnapshot: mealComplete ? storedKcal(mealKcal) : null };
   });
-  const knownKcal = storedKcal(meals.reduce((sum, meal) => sum + meal.energySnapshot, 0));
+  const knownKcal = storedKcal(knownEnergyKcal);
   const totalKcal = caloriesComplete ? knownKcal : null;
   const suggestion = meals.map((meal) => `${meal.name}\nNguyên liệu: ${meal.ingredients.map((item) => `${item.name} ${item.quantity} ${item.unit}`).join(', ')}\nCách nấu: ${meal.steps.map((step, index) => `${index + 1}. ${step}`).join(' ')}`).join('\n\n');
   return { suggestion, meals, totalKcal, knownKcal: caloriesComplete || knownEnergyIngredientCount === 0 ? null : knownKcal, targetKcal: calorieTarget, budgetKcal, mealSlot, differenceKcal: totalKcal === null ? null : Math.abs(totalKcal - budgetKcal), unverifiedItems: [...unverifiedItems.values()], confidence: caloriesComplete ? 'estimated' : 'partial' };
@@ -298,14 +302,13 @@ export async function generateMealSuggestion(input, options = {}) {
   const config = { ...aiConfig(), ...options };
   if (!config.apiKey) throw new AiConfigurationError('Chưa cấu hình MOTAPIS_API_KEY trên máy chủ.');
 
-  const verifiableItems = getVerifiableSuggestionItems(input.items);
-  if (!verifiableItems.length) {
-    throw new AiProviderError('Chưa có nguyên liệu nào trong kho đủ dữ liệu để tạo gợi ý có thể lưu (cần món có dữ liệu năng lượng và đơn vị quy đổi được g/kg). Hãy kiểm tra lại đơn vị hoặc tra cứu hồ sơ dinh dưỡng.', { code: 'AI_NO_VERIFIABLE_ITEMS' });
+  const suggestionItems = normalizeSuggestionItems(input.items);
+  if (!suggestionItems.length) {
+    throw new AiProviderError('Chưa có nguyên liệu nào trong kho để tạo gợi ý.', { code: 'AI_NO_VERIFIABLE_ITEMS' });
   }
 
-  // Verify only against verifiable items so AI cannot pick an existing-but-unverifiable item (would be unsavable under rule 1).
-  const verifyInput = { ...input, items: verifiableItems };
-  const prompt = buildMealPrompt({ ...input, items: verifiableItems });
+  const verifyInput = { ...input, items: suggestionItems };
+  const prompt = buildMealPrompt(verifyInput);
   const first = await requestCompletion({ config, prompt });
 
   try {
@@ -316,7 +319,7 @@ export async function generateMealSuggestion(input, options = {}) {
 
     console.warn('[ai.suggest] repairing invalid AI output', { code: error.code, model: first.model });
     const repairPrompt = buildRepairPrompt({
-      items: verifiableItems,
+      items: suggestionItems,
       calorieTarget: input.calorieTarget,
       previousContent: first.content,
       validationError: error.message,

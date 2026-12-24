@@ -1,0 +1,2954 @@
+[
+  {
+    "id": "SMILING2013:1001",
+    "description": "Gạo nếp cái",
+    "name_en": "Glutinous rice, milled, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A3:Y3",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1002",
+    "description": "Gạo nếp máy",
+    "name_en": "Glutinous rice, milled, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A4:Y4",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1003",
+    "description": "Gạo tẻ giã",
+    "name_en": "Under milled, home-pounded rice, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A5:Y5",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1004",
+    "description": "Gạo tẻ máy",
+    "name_en": "Ordinary polished rice, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A6:Y6",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1005",
+    "description": "Gạo lứt",
+    "name_en": "Rice, brown or hulled, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A7:Y7",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1006",
+    "description": "Kê",
+    "name_en": "Foxtail millet, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A8:Y8",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1008",
+    "description": "Ngô vàng hạt khô",
+    "name_en": "Yellow maize, dried seeds, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A9:Y9",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1009",
+    "description": "Bánh bao",
+    "name_en": "Dumplings, steamed",
+    "food_state": "cooked",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A10:Y10",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1010",
+    "description": "Bánh đa nem",
+    "name_en": "Rice paper for rollers, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A11:Y11",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1011",
+    "description": "Bánh đúc",
+    "name_en": "Rice pudding",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A12:Y12",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1012",
+    "description": "Bánh mỳ",
+    "name_en": "Bread, French style",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A13:Y13",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1013",
+    "description": "Bánh phở",
+    "name_en": "Rice - soup noodles, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A14:Y14",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1016",
+    "description": "Bột gạo nếp",
+    "name_en": "Glutinous rice flour, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A15:Y15",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1017",
+    "description": "Bột gạo tẻ",
+    "name_en": "Rice ordinary flour, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A16:Y16",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1019",
+    "description": "Bột ngô vàng",
+    "name_en": "Yellow maize flour, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A17:Y17",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1020",
+    "description": "Bún",
+    "name_en": "Rice noodles, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A18:Y18",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1021",
+    "description": "Cốm",
+    "name_en": "Rice, sticky, all variety, young seed, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A19:Y19",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:1022",
+    "description": "Mỳ sợi",
+    "name_en": "Wheat noodles, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A20:Y20",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:2008",
+    "description": "Khoai lang",
+    "name_en": "Sweet potato pale, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A21:Y21",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:2013",
+    "description": "Khoai sọ",
+    "name_en": "Taro tuber, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A22:Y22",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:2014",
+    "description": "Khoai tây",
+    "name_en": "Potato, white, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A23:Y23",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:2015",
+    "description": "Miến dong",
+    "name_en": "Vermicelli from Bermuda tuber, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A24:Y24",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3004",
+    "description": "Đậu đen (hạt)",
+    "name_en": "Black bean seed, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A25:Y25",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3006",
+    "description": "Đậu Hà lan (hạt)",
+    "name_en": "Peas garden and field, seed, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A26:Y26",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3007",
+    "description": "Đậu tương (đậu nành)",
+    "name_en": "Soybean seed, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A27:Y27",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3008",
+    "description": "Đậu trắng hạt (Đậu Tây)",
+    "name_en": "Kidney bean seeds, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A28:Y28",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3010",
+    "description": "Đậu xanh (đậu tắt)",
+    "name_en": "Mungo bean, seed, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A29:Y29",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3017",
+    "description": "Lạc hạt",
+    "name_en": "Peanut, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A30:Y30",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3020",
+    "description": "Vừng (đen, trắng)",
+    "name_en": "Sesame seeds, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A31:Y31",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3021",
+    "description": "Bột đậu tương đã loại béo (đậu nành)",
+    "name_en": "Soybeans flour",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A32:Y32",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3023",
+    "description": "Bột đậu xanh",
+    "name_en": "Mungo bean flour",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A33:Y33",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3025",
+    "description": "Đậu phụ",
+    "name_en": "Tofu, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A34:Y34",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:3032",
+    "description": "Sữa đậu nành",
+    "name_en": "Soybean milk",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A35:Y35",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4002",
+    "description": "Bí đao (bí xanh)",
+    "name_en": "Asgourd Waxgoured, Winter melon, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A36:Y36",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4003",
+    "description": "Bí ngô",
+    "name_en": "Pumpkin squash, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A37:Y37",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4005",
+    "description": "Cà chua",
+    "name_en": "Tomato, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A38:Y38",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4007",
+    "description": "Cà rốt (củ đỏ, vàng)",
+    "name_en": "Carrots, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A39:Y39",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4009",
+    "description": "Cà tím",
+    "name_en": "Aubergine, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A40:Y40",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4010",
+    "description": "Cải bắp",
+    "name_en": "Cabbage, common, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A41:Y41",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4013",
+    "description": "Cải cúc",
+    "name_en": "Chrysanthemum. crown-daisy, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A42:Y42",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4016",
+    "description": "Cải xanh",
+    "name_en": "Mustard greens, India, leaves and stems, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A43:Y43",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4017",
+    "description": "Cần ta",
+    "name_en": "Water drop-wort; Celery water, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A44:Y44",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4018",
+    "description": "Cần tây",
+    "name_en": "Celery, Chinese, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A45:Y45",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4019",
+    "description": "Chuối xanh",
+    "name_en": "Banana, dwarf, young fruit, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A46:Y46",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4020",
+    "description": "Củ cải đỏ",
+    "name_en": "Red radish oriental, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A47:Y47",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4023",
+    "description": "Củ đậu",
+    "name_en": "Pachyrrhizus, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A48:Y48",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4029",
+    "description": "Đậu cô ve",
+    "name_en": "Beans, kidney, in pod, French bean; Navy been, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A49:Y49",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4030",
+    "description": "Đậu đũa",
+    "name_en": "Cow-peas, yard long, Chinese long bean, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A50:Y50",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4034",
+    "description": "Gấc",
+    "name_en": "Gac fruit, whole, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A51:Y51",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4036",
+    "description": "Giá đậu xanh",
+    "name_en": "Mungobean sprouts, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A52:Y52",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4038",
+    "description": "Hành lá (hành hoa)",
+    "name_en": "Onion, Welsh, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A53:Y53",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4040",
+    "description": "Hạt sen tươi",
+    "name_en": "Lotus seed, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A54:Y54",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4041",
+    "description": "Hạt sen khô",
+    "name_en": "Lotus seed, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A55:Y55",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4042",
+    "description": "Hẹ lá",
+    "name_en": "Onion, fragrant, Chinese leek, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A56:Y56",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4044",
+    "description": "Hoa lý",
+    "name_en": "Daylily, lemon flowers, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A57:Y57",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4045",
+    "description": "Khế",
+    "name_en": "Carambola; Star fruit, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A58:Y58",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4055",
+    "description": "Mướp đắng",
+    "name_en": "Bitter gourd, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A59:Y59",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4066",
+    "description": "Rau bí",
+    "name_en": "Pumpkin leaves, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A60:Y60",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4070",
+    "description": "Rau đay",
+    "name_en": "Jute potherb, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A61:Y61",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4072",
+    "description": "Rau giền cơm",
+    "name_en": "Amaranth, spineless, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A62:Y62",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4073",
+    "description": "Rau giền đỏ",
+    "name_en": "Amaranth, Red, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A63:Y63",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4074",
+    "description": "Rau giền trắng",
+    "name_en": "Amaranth, White, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A64:Y64",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4076",
+    "description": "Rau khoai lang",
+    "name_en": "Sweet potato leaves, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A65:Y65",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4080",
+    "description": "Rau mồng tơi",
+    "name_en": "Ceylon spinach, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A66:Y66",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4082",
+    "description": "Rau mùi tàu",
+    "name_en": "Parsley, curley, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A67:Y67",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4083",
+    "description": "Rau muống",
+    "name_en": "Water spinach, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A68:Y68",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4085",
+    "description": "Rau ngổ",
+    "name_en": "Rice paddy herb, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A69:Y69",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4086",
+    "description": "Rau ngót",
+    "name_en": "Sauropus, Leaves, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A70:Y70",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4096",
+    "description": "Su hào",
+    "name_en": "Kohlrabi, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A71:Y71",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4099",
+    "description": "Súp lơ trắng",
+    "name_en": "Cauliflower, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A72:Y72",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4102",
+    "description": "Tía tô",
+    "name_en": "Balm-mint, garden- balm, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A73:Y73",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4103",
+    "description": "Tỏi ta",
+    "name_en": "Garlic bulbs, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A74:Y74",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4113",
+    "description": "Dưa cải sen",
+    "name_en": "Rape bird salted, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A75:Y75",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:4121",
+    "description": "Mộc nhĩ",
+    "name_en": "Jew's ear, dried, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A76:Y76",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5002",
+    "description": "Cam",
+    "name_en": "Orange",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A77:Y77",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5006",
+    "description": "Chuối tây",
+    "name_en": "Banana, common varieties, ripe",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A78:Y78",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5007",
+    "description": "Chuối tiêu",
+    "name_en": "Banana, dwarf cavendish, ripe",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A79:Y79",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5011",
+    "description": "Dưa hấu",
+    "name_en": "Watermelon",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A80:Y80",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5017",
+    "description": "Đu đủ chín",
+    "name_en": "Papaya ripe",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A81:Y81",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5034",
+    "description": "Na",
+    "name_en": "Sugarapple, sweetsop",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A82:Y82",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5037",
+    "description": "Nho ngọt",
+    "name_en": "Grape, European, sweet",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A83:Y83",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5040",
+    "description": "ổi",
+    "name_en": "Guava, common",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A84:Y84",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5047",
+    "description": "Quít",
+    "name_en": "Tangerine; Mandarin",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A85:Y85",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5051",
+    "description": "Táo tây",
+    "name_en": "Apple, common, domestic",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A86:Y86",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5053",
+    "description": "Vải khô",
+    "name_en": "Litchi, dried with shells",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A87:Y87",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:5055",
+    "description": "Xoài chín",
+    "name_en": "Mango, common; India mango (ripe)",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A88:Y88",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:6002",
+    "description": "Dầu thảo mộc (Lạc, cám...)",
+    "name_en": "Vegetable oil, all type",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A89:Y89",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:6004",
+    "description": "Mỡ lợn nước",
+    "name_en": "Lard, Liquid",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A90:Y90",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:6012",
+    "description": "Dầu mè",
+    "name_en": "Sesame oil",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A91:Y91",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7003",
+    "description": "Thịt bò loại I",
+    "name_en": "Beef meat grade I",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A92:Y92",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7004",
+    "description": "Thịt bò loại II",
+    "name_en": "Beef meat grade II",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A93:Y93",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7007",
+    "description": "Thịt bồ câu ra ràng",
+    "name_en": "Pigeon, young bird, flesh, skin and giblets, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A94:Y94",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7008",
+    "description": "Thịt chó sấn",
+    "name_en": "Dog meat, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A95:Y95",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7013",
+    "description": "Thịt gà ta",
+    "name_en": "Chicken meat, average",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A96:Y96",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7014",
+    "description": "Thịt gà tây",
+    "name_en": "Turkey, flesh and skin giblets, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A97:Y97",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7017",
+    "description": "Thịt lợn nạc",
+    "name_en": "Pork meat, lean, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A98:Y98",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7018",
+    "description": "Thịt lợn nửa nạc, nửa mỡ",
+    "name_en": "Pork meat, medium fat, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A99:Y99",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7028",
+    "description": "Thịt vịt",
+    "name_en": "Duck meat, average, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A100:Y100",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7030",
+    "description": "Bầu dục lợn",
+    "name_en": "Pork, kidney, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A101:Y101",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7032",
+    "description": "Chân giò lợn (bỏ xương)",
+    "name_en": "Pork, leg without bone, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A102:Y102",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7038",
+    "description": "Đuôi lợn",
+    "name_en": "Pig, tail, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A103:Y103",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7040",
+    "description": "Gan gà",
+    "name_en": "Chicken liver, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A104:Y104",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7041",
+    "description": "Gan lợn",
+    "name_en": "Pork liver, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A105:Y105",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7042",
+    "description": "Gan vịt",
+    "name_en": "Duck liver, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A106:Y106",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7045",
+    "description": "Lưỡi lợn",
+    "name_en": "Pig, tongue, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A107:Y107",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7047",
+    "description": "Lòng lợn (ruột non)",
+    "name_en": "Pig intestine, small, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A108:Y108",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7053",
+    "description": "Sườn lợn",
+    "name_en": "Pork, ribs without bone, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A109:Y109",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7056",
+    "description": "Tim gà",
+    "name_en": "Chicken heart, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A110:Y110",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7057",
+    "description": "Tim lợn",
+    "name_en": "Pig heart, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A111:Y111",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7060",
+    "description": "Tiết lợn sống",
+    "name_en": "Pig blood, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A112:Y112",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7062",
+    "description": "Tủy xương lợn",
+    "name_en": "Pig, bone marrow, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A113:Y113",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7063",
+    "description": "Ba tê",
+    "name_en": "Pate",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A114:Y114",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7064",
+    "description": "Chả lợn",
+    "name_en": "Pork, mince fat meat, grilled",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A115:Y115",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7069",
+    "description": "Giò lụa",
+    "name_en": "Pork, mince lean meat, steamed",
+    "food_state": "cooked",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A116:Y116",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7070",
+    "description": "Giò thủ lợn",
+    "name_en": "Pork head meat, steamed",
+    "food_state": "cooked",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A117:Y117",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7071",
+    "description": "Lạp xường",
+    "name_en": "Chinese sausage, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A118:Y118",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7074",
+    "description": "Ruốc thịt lợn",
+    "name_en": "Pork, shredded and salted",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A119:Y119",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7077",
+    "description": "Xúc xích",
+    "name_en": "Pork sausage, grilled",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A120:Y120",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:7078",
+    "description": "Bột cóc",
+    "name_en": "Toad meat powder",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A121:Y121",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8001",
+    "description": "Cá bống",
+    "name_en": "Goby, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A122:Y122",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8003",
+    "description": "Cá chép",
+    "name_en": "Carp, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A123:Y123",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8012",
+    "description": "Cá khô(chim, thu, nụ, đé)",
+    "name_en": "Dried fish, all type",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A124:Y124",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8014",
+    "description": "Cá mè",
+    "name_en": "Carp, bighead, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A125:Y125",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8016",
+    "description": "Cá mỡ",
+    "name_en": "Fish, fat, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A126:Y126",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8018",
+    "description": "Cá nạc",
+    "name_en": "Fish, lean, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A127:Y127",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8019",
+    "description": "Cá ngừ",
+    "name_en": "Flying fish, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A128:Y128",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8020",
+    "description": "Cá nục",
+    "name_en": "Scad, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A129:Y129",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8022",
+    "description": "Cá quả",
+    "name_en": "Fish, snake head, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A130:Y130",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8023",
+    "description": "Cá rô đồng",
+    "name_en": "Perch, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A131:Y131",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8024",
+    "description": "Cá rô phi",
+    "name_en": "Tilapia, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A132:Y132",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8029",
+    "description": "Cá trắm cỏ",
+    "name_en": "Grass carp, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A133:Y133",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8030",
+    "description": "Cá trê",
+    "name_en": "Sheat fish, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A134:Y134",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8032",
+    "description": "Cá trôi",
+    "name_en": "Mud carp, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A135:Y135",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8033",
+    "description": "Cua bể",
+    "name_en": "Crab, sea water, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A136:Y136",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8034",
+    "description": "Cua đồng",
+    "name_en": "Crab, fresh water, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A137:Y137",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8038",
+    "description": "Lươn",
+    "name_en": "Eel, silver - pike, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A138:Y138",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8043",
+    "description": "ốc nhồi",
+    "name_en": "Snail, large, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A139:Y139",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8044",
+    "description": "ốc vặn",
+    "name_en": "Helix, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A140:Y140",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8050",
+    "description": "Tép khô",
+    "name_en": "Shrimp, little spicies, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A141:Y141",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8051",
+    "description": "Tôm biển",
+    "name_en": "Shrimp, sea water, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A142:Y142",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8052",
+    "description": "Tôm đồng",
+    "name_en": "Shrimp, fields river, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A143:Y143",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8053",
+    "description": "Tôm khô",
+    "name_en": "Shrimp, sea water, dried",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A144:Y144",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8054",
+    "description": "Trai",
+    "name_en": "Mussel, fresh water, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A145:Y145",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8055",
+    "description": "Bánh phồng tôm rán",
+    "name_en": "Dried shrimp chips, oil fried",
+    "food_state": "cooked",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A146:Y146",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:8059",
+    "description": "Ruốc tôm",
+    "name_en": "Shrimp dried flour with fish sauce",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A147:Y147",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:9001",
+    "description": "Trứng gà",
+    "name_en": "Chicken egg, whole, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A148:Y148",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:9002",
+    "description": "Lòng đỏ trứng gà",
+    "name_en": "Chicken egg, york, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A149:Y149",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:9004",
+    "description": "Trứng vịt",
+    "name_en": "Duck egg, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A150:Y150",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:9005",
+    "description": "Lòng đỏ trứng vịt",
+    "name_en": "Duck egg, yolk, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A151:Y151",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:9007",
+    "description": "Trứng chim cút",
+    "name_en": "Quail egg, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A152:Y152",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:9010",
+    "description": "Trứng vịt lộn",
+    "name_en": "Duck embryonated egg, raw",
+    "food_state": "raw",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A153:Y153",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:10001",
+    "description": "Sữa bò tươi",
+    "name_en": "Cow milk, fresh",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A154:Y154",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:10003",
+    "description": "Sữa mẹ (sữa người)",
+    "name_en": "Human milk",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A155:Y155",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:10004",
+    "description": "Sữa chua",
+    "name_en": "Yogurt, full fat",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A156:Y156",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:10006",
+    "description": "Sữa bột toàn phần",
+    "name_en": "Milk, dried, whole powder",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A157:Y157",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:10007",
+    "description": "Sữa bột tách béo",
+    "name_en": "Skimmed milk powder",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A158:Y158",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:10008",
+    "description": "Sữa đặc có đường Việt Nam",
+    "name_en": "Milk, condensed",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A159:Y159",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:10009",
+    "description": "Phó mát",
+    "name_en": "Cheese, cheddar",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A160:Y160",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:11004",
+    "description": "Lạc chao dầu",
+    "name_en": "Peanut, oil fried",
+    "food_state": "cooked",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A161:Y161",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:12002",
+    "description": "Bánh bích quy",
+    "name_en": "Biscuits, all type",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A162:Y162",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:12006",
+    "description": "Bánh kem xốp",
+    "name_en": "Wafers filled",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A163:Y163",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:12011",
+    "description": "Bánh trứng nhện",
+    "name_en": "Small biscuit",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A164:Y164",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:12013",
+    "description": "Đường cát",
+    "name_en": "Sugar crude, brown",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A165:Y165",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  },
+  {
+    "id": "SMILING2013:12014",
+    "description": "Đường kính",
+    "name_en": "Granulated sugar",
+    "food_state": "unknown",
+    "source": "SMILING Vietnam",
+    "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+    "source_locator": "WP3 FCT!A166:Y166",
+    "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+    "validation_status": "reference_only",
+    "requires_inventory_confirmation": true,
+    "quality_flags": [
+      "energy_unit_unresolved",
+      "carbohydrate_definition_inconsistent"
+    ],
+    "energy_kcal_per_100g": null,
+    "catalog_only": true
+  }
+]

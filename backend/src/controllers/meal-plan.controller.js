@@ -1,5 +1,6 @@
 import { pool } from '../db/pool.js';
-import { findLocalExactNutritionFood, readEnergyKcal } from './food.controller.js';
+import { inventoryNutritionMetadata, readNutritionEnergy } from '../services/nutrition/nutrition-match.service.js';
+import { inventoryNutritionColumns } from '../services/nutrition/nutrition-lookup.service.js';
 import { AiConfigurationError, AiProviderError, generateMealSuggestion, mealBudgetKcal, normalizeMealSlot, verifyMealPlan } from '../services/ai.service.js';
 
 export async function readDailyCalorieTarget(db, userId) {
@@ -14,58 +15,14 @@ export async function readDailyCalorieTarget(db, userId) {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
 }
 
-async function linkNutritionForItems(items, userId, { limit = 4, onlyIds = null } = {}) {
-  const selectedIds = onlyIds instanceof Set ? onlyIds : null;
-  const candidates = items.filter((item) => {
-    if (selectedIds && !selectedIds.has(item.id)) return false;
-    return !item.foodId || item.energyKcalPer100g === null;
-  }).slice(0, limit);
-
-  for (const item of candidates) {
-    if (item.foodId && item.energyKcalPer100g !== null) continue;
-    try {
-      // Fast path: local DB only during suggestion (no external DLPL call to avoid latency/rate-limit).
-      const food = await findLocalExactNutritionFood(item.name);
-      if (!food?.id) continue;
-      const linked = await pool.query(
-        `UPDATE inventory_items SET food_id = $1, updated_at = NOW()
-         WHERE id = $2 AND user_id = $3 AND (food_id IS NULL OR food_id <> $1)
-         RETURNING food_id`,
-        [food.id, item.id, userId],
-      );
-      if (linked.rowCount || item.foodId !== food.id) {
-        item.foodId = food.id;
-        item.energyKcalPer100g = readEnergyKcal(food.energy_kcal_per_100g);
-      }
-    } catch (error) {
-      // Nutrition lookup is best-effort; suggestion should still work with partial data.
-      console.warn('[meal-plan.suggest] nutrition lookup skipped', { itemId: item.id, reason: error?.message });
-    }
-  }
-}
-
-const suggestHits = new Map();
-function assertSuggestRateLimit(userId) {
-  const now = Date.now();
-  const windowMs = readPositiveIntEnv(process.env.AI_SUGGEST_RATE_WINDOW_MS, 60_000);
-  const max = readPositiveIntEnv(process.env.AI_SUGGEST_RATE_MAX, 8);
-  const hits = (suggestHits.get(userId) || []).filter((t) => now - t < windowMs);
-  if (hits.length >= max) {
-    const error = new Error('Bạn đang tạo gợi ý quá nhanh. Vui lòng thử lại sau ít phút.');
-    error.status = 429;
-    throw error;
-  }
-  hits.push(now);
-  suggestHits.set(userId, hits);
-  if (suggestHits.size > 500) {
-    for (const [key, value] of suggestHits) {
-      if (!value.length || now - value[value.length - 1] >= windowMs) suggestHits.delete(key);
-    }
-  }
-}
-function readPositiveIntEnv(value, fallback) {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;
+export function toMealInventoryItem(item) {
+  const status = inventoryNutritionMetadata(item).nutrition_link_status;
+  const usable = status === 'selected' || status === 'auto';
+  return {
+    id: item.id, name: usable ? item.nutrition_food.description : item.name,
+    unit: item.unit, availableQuantity: Number(item.quantity), foodId: item.food_id,
+    energyKcalPer100g: usable ? readNutritionEnergy(item.nutrition_food.energy_kcal_per_100g) : null,
+  };
 }
 
 export async function suggest(request, response, next) {
@@ -75,10 +32,9 @@ export async function suggest(request, response, next) {
     if (!mealSlot) {
       return response.status(400).json({ message: 'Vui lòng chọn bữa ăn cụ thể: bữa sáng, bữa trưa hoặc bữa tối.' });
     }
-    assertSuggestRateLimit(request.user.id);
     const [itemsResult, calorieTarget] = await Promise.all([
       pool.query(
-        `SELECT i.id, i.name, i.quantity, i.unit, i.food_id, f.energy_kcal_per_100g
+        `SELECT i.id, i.name, i.quantity, i.unit, i.food_id, ${inventoryNutritionColumns}
          FROM inventory_items i LEFT JOIN foods f ON f.id = i.food_id
          WHERE i.user_id = $1 AND i.quantity > 0
            AND (i.expiry_date IS NULL OR i.expiry_date >= CURRENT_DATE)
@@ -88,31 +44,16 @@ export async function suggest(request, response, next) {
       readDailyCalorieTarget(pool, request.user.id),
     ]);
     if (!itemsResult.rowCount) return response.status(400).json({ message: 'Hãy thêm thực phẩm vào kho trước khi tạo gợi ý.' });
-    const items = itemsResult.rows.map((item) => {
-      return {
-        id: item.id, name: item.name, unit: item.unit, availableQuantity: Number(item.quantity), foodId: item.food_id,
-        energyKcalPer100g: readEnergyKcal(item.energy_kcal_per_100g),
-      };
-    });
+    const items = itemsResult.rows.map(toMealInventoryItem);
     if (!calorieTarget) return response.status(400).json({ message: 'Hãy thiết lập mục tiêu năng lượng trước khi tạo gợi ý.' });
     const budgetKcal = mealBudgetKcal(calorieTarget, mealSlot);
-
-    // Best-effort local nutrition link before AI (fast; no external API call).
-    await linkNutritionForItems(items, request.user.id, { limit: 4 });
 
     const result = await generateMealSuggestion({
       items,
       calorieTarget,
       mealSlot,
       budgetKcal,
-      enrichPlan: (plan) => linkSelectedIngredients(plan, items, request.user.id),
     });
-    if (result.totalKcal === null) {
-      return response.status(422).json({
-        message: 'Gợi ý chưa đủ dữ liệu năng lượng để lưu. Hãy đổi món sang đơn vị g/kg hoặc tra cứu hồ sơ dinh dưỡng cho nguyên liệu thiếu.',
-        ...result,
-      });
-    }
     response.json(result);
   } catch (error) {
     if (error?.status === 429) return response.status(429).json({ message: error.message });
@@ -123,15 +64,6 @@ export async function suggest(request, response, next) {
     }
     next(error);
   }
-}
-
-async function linkSelectedIngredients(plan, items, userId) {
-  const selectedIds = new Set(
-    Array.isArray(plan?.meals)
-      ? plan.meals.flatMap((meal) => Array.isArray(meal?.ingredients) ? meal.ingredients.map((ingredient) => ingredient?.inventoryId) : [])
-      : [],
-  );
-  await linkNutritionForItems(items, userId, { limit: 4, onlyIds: selectedIds });
 }
 
 export async function list(request, response, next) {
@@ -204,7 +136,7 @@ export async function create(request, response, next) {
     await client.query('BEGIN');
     const [itemsResult, calorieTarget] = await Promise.all([
       client.query(
-        `SELECT i.id, i.name, i.quantity, i.unit, i.food_id, f.energy_kcal_per_100g
+        `SELECT i.id, i.name, i.quantity, i.unit, i.food_id, ${inventoryNutritionColumns}
          FROM inventory_items i LEFT JOIN foods f ON f.id = i.food_id
          WHERE i.user_id = $1 AND i.quantity > 0
            AND (i.expiry_date IS NULL OR i.expiry_date >= CURRENT_DATE)
@@ -221,10 +153,7 @@ export async function create(request, response, next) {
       await client.query('ROLLBACK');
       return response.status(400).json({ message: 'Kho không còn thực phẩm có thể dùng để lưu thực đơn.' });
     }
-    const inventory = itemsResult.rows.map((item) => ({
-      id: item.id, name: item.name, unit: item.unit, availableQuantity: Number(item.quantity), foodId: item.food_id,
-      energyKcalPer100g: readEnergyKcal(item.energy_kcal_per_100g),
-    }));
+    const inventory = itemsResult.rows.map(toMealInventoryItem);
     const checked = verifyMealPlan({ meals: request.body.meals }, inventory, calorieTarget, {
       mealSlot: planMealSlot,
       budgetKcal: mealBudgetKcal(calorieTarget, planMealSlot),

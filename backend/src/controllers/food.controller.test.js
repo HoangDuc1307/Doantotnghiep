@@ -23,15 +23,17 @@ test('readEnergyKcal giữ giá trị 0 và loại giá trị thiếu/không h�
 });
 
 test('khớp chính xác tên thực phẩm và alias phổ biến', () => {
+  const trust = { food_state: 'raw', validation_status: 'validated', requires_inventory_confirmation: false,
+    source: 'TEST', source_id: 'verified-test', source_version: '1', source_url: 'https://example.test/nutrition', source_locator: 'fixture row', base_quantity: 100, base_unit: 'g' };
   const foods = [
-    { id: 'lean-pork', description: 'Thịt lợn nạc', energy_kcal_per_100g: 139 },
-    { id: 'egg', description: 'Trứng gà', energy_kcal_per_100g: 166 },
+    { ...trust, id: 'lean-pork', description: 'Thịt lợn nạc', energy_kcal_per_100g: 139 },
+    { ...trust, id: 'egg', description: 'Trứng gà', energy_kcal_per_100g: 166 },
   ];
   assert.deepEqual(findSingleExactFood(foods, '  THỊT  LỢN NẠC '), foods[0]);
-  assert.deepEqual(findSingleExactFood(foods, 'thịt heo'), foods[0]);
-  assert.deepEqual(findSingleExactFood(foods, 'thịt ba chỉ'), foods[0]);
+  assert.equal(findSingleExactFood(foods, 'thịt heo'), null);
+  assert.equal(findSingleExactFood(foods, 'thịt ba chỉ'), null);
   assert.deepEqual(findSingleExactFood(foods, 'hột gà'), foods[1]);
-  assert.deepEqual(findSingleExactFood(foods, 'trứng'), foods[1]);
+  assert.equal(findSingleExactFood(foods, 'trứng'), null);
   assert.equal(findSingleExactFood(foods, 'thịt đã điều chế'), null);
 });
 

@@ -1,7 +1,9 @@
 const baseUrl = 'https://world.openfoodfacts.org/api/v2';
 
 export function mapOpenFoodFactsProduct(product) {
-  const energyKcal = Number(product?.nutriments?.['energy-kcal_100g']);
+  const rawEnergy = product?.nutriments?.['energy-kcal_100g'];
+  const energyKcal = typeof rawEnergy === 'number' || (typeof rawEnergy === 'string' && rawEnergy.trim())
+    ? Number(rawEnergy) : NaN;
   return typeof product?.code === 'string' && typeof product?.product_name === 'string'
     ? {
       externalId: product.code, description: product.product_name.trim(), brand: product.brands || null, barcode: product.code,

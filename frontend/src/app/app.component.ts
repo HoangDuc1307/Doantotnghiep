@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
-import { Account, InventoryItem, InventoryService } from './core/services/inventory.service';
+import { Account, InventoryItem, InventoryService, PendingOp } from './core/services/inventory.service';
 import { AuthComponent, AuthenticationResult } from './features/auth/auth.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { InventoryComponent } from './features/inventory/inventory.component';
@@ -24,6 +24,9 @@ export class AppComponent implements OnInit, OnDestroy {
   feedbackTone: FeedbackTone = 'error';
   profileDialogOpen = false;
   syncingInventory = false;
+  reconciliationItems: InventoryItem[] = [];
+  reconciliationSelection: Record<string, string> = {};
+  reconciliationLoading = false;
 
   private profileOpener: HTMLElement | null = null;
   private readonly onUnhandledRejection = (event: PromiseRejectionEvent): void => this.showError(event.reason);
@@ -56,7 +59,25 @@ export class AppComponent implements OnInit, OnDestroy {
   @HostListener('window:online')
   async onOnline(): Promise<void> {
     if (!this.authenticated) return;
+    if (!this.account) {
+      await this.restoreSession();
+      return;
+    }
     await this.syncInventoryChanges(true);
+  }
+
+  @HostListener('window:storage', ['$event'])
+  onStorage(event: StorageEvent): void {
+    if (event.key !== null && event.key !== 'pantry_auth_token' && event.key !== 'pantry_user_scope') return;
+    // Another tab owns the new session; only clear this tab's private view.
+    this.authenticated = false;
+    this.account = null;
+    this.items = [];
+    this.reconciliationItems = [];
+    this.reconciliationSelection = {};
+    this.profileDialogOpen = false;
+    this.profileOpener = null;
+    this.showError('Phiên đăng nhập đã thay đổi ở tab khác. Vui lòng tải lại trang.');
   }
 
   navigate(event: MouseEvent, path: AppPath): void {
@@ -79,18 +100,61 @@ export class AppComponent implements OnInit, OnDestroy {
     this.profileOpener = null;
     this.profileDialogOpen = result.isNewAccount && result.account.daily_calorie_target === null;
     this.changeDetector.markForCheck();
-    void this.loadInventory();
+    void this.syncInventoryChanges(true).then(() => this.loadInventory());
     this.scrollToPath('auto');
   }
 
   logout(): void {
+    const pending = this.inventory.hasPendingChanges();
     this.inventory.logout();
     this.authenticated = false;
     this.account = null;
     this.items = [];
-    this.feedbackMessage = '';
+    this.feedbackTone = 'error';
+    this.feedbackMessage = pending ? 'Thay đổi chưa đồng bộ còn lưu trên thiết bị này. Đăng nhập lại tài khoản để kiểm tra; lưu ý khi dùng máy chung.' : '';
+    this.reconciliationItems = [];
+    this.reconciliationSelection = {};
     this.profileDialogOpen = false;
     this.profileOpener = null;
+  }
+
+  get uncertainChanges(): PendingOp[] { return this.inventory.getUncertainChanges(); }
+
+  async loadServerItems(): Promise<void> {
+    const accountId = this.account?.id;
+    const token = this.inventory.getToken();
+    this.reconciliationItems = [];
+    this.reconciliationSelection = {};
+    this.reconciliationLoading = true;
+    try {
+      const items = await this.inventory.listServerInventory();
+      if (this.account?.id === accountId && this.authenticated && this.inventory.getToken() === token) this.reconciliationItems = items;
+    } catch (error) { if (this.inventory.getToken() === token) this.showError(error); }
+    finally { this.reconciliationLoading = false; this.changeDetector.markForCheck(); }
+  }
+
+  async reconcile(change: PendingOp, action: 'applied' | 'retry'): Promise<void> {
+    if (this.reconciliationLoading) return;
+    const accountId = this.account?.id;
+    const token = this.inventory.getToken();
+    const selected = this.reconciliationSelection[change.id];
+    if (action === 'applied' && change.type === 'create' && !selected) {
+      this.showError('Hãy tải kho máy chủ và chọn đúng thực phẩm đã được lưu.');
+      return;
+    }
+    const message = action === 'retry'
+      ? 'Bạn đã kiểm tra kho máy chủ và chắc chắn muốn thử lại? Thao tác có thể bị lặp nếu đã được lưu.'
+      : 'Bạn xác nhận thay đổi này đã được áp dụng trên máy chủ?';
+    if (!window.confirm(message)) return;
+    this.reconciliationLoading = true;
+    try {
+      await this.inventory.resolveUncertain(change.id, action, selected);
+      if (this.authenticated && this.account?.id === accountId && this.inventory.getToken() === token) {
+        await this.syncInventoryChanges(true);
+        if (this.authenticated && this.account?.id === accountId && this.inventory.getToken() === token) await this.loadInventory();
+      }
+    } catch (error) { if (this.account?.id === accountId && this.inventory.getToken() === token) this.showError(error); }
+    finally { this.reconciliationLoading = false; this.changeDetector.markForCheck(); }
   }
 
   handleAuthFeedback(message: string): void {
@@ -138,8 +202,11 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private async restoreSession(): Promise<void> {
+    const token = this.inventory.getToken();
     try {
-      this.account = await this.inventory.me();
+      const account = await this.inventory.me();
+      if (token !== this.inventory.getToken()) return;
+      this.account = account;
       this.inventory.setUserScope(this.account.id);
       this.authenticated = true;
       await this.syncInventoryChanges(false);
@@ -147,6 +214,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.changeDetector.markForCheck();
       this.scrollToPath('auto');
     } catch (error) {
+      if (token !== this.inventory.getToken()) return;
       // Mất mạng khi reload: giữ phiên và hiển thị kho đã cache, không xóa token.
       if (this.inventory.isNetworkError(error)) {
         const recoveredScope = this.inventory.restoreUserScopeFromToken();
@@ -163,12 +231,15 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private async loadInventory(): Promise<void> {
+    const token = this.inventory.getToken();
+    const accountId = this.account?.id;
     this.inventoryLoading = true;
     this.changeDetector.markForCheck();
     try {
-      this.items = await this.inventory.list();
+      const items = await this.inventory.list();
+      if (this.authenticated && this.account?.id === accountId && this.inventory.getToken() === token) this.items = items;
     } catch (error) {
-      this.showError(error);
+      if (this.inventory.getToken() === token) this.showError(error);
     } finally {
       this.inventoryLoading = false;
       this.changeDetector.markForCheck();
@@ -177,20 +248,23 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private async syncInventoryChanges(notify: boolean): Promise<void> {
     if (this.syncingInventory || !this.inventory.hasPendingChanges()) return;
+    const token = this.inventory.getToken();
+    const accountId = this.account?.id;
     this.syncingInventory = true;
     try {
       const result = await this.inventory.syncPending();
+      if (!this.authenticated || this.account?.id !== accountId || this.inventory.getToken() !== token) return;
       if (result.synced > 0) {
-        this.items = await this.inventory.list();
+        await this.loadInventory();
       }
       if (notify && result.synced > 0) {
         this.feedbackTone = 'success';
         this.feedbackMessage = result.failed > 0
-          ? `Đã đồng bộ ${result.synced} thay đổi. ${result.failed} thay đổi bị từ chối, cần kiểm tra lại.`
+          ? `Đã đồng bộ ${result.synced} thay đổi. ${result.failed} thay đổi cần kiểm tra lại.`
           : `Đã đồng bộ ${result.synced} thay đổi kho khi có mạng trở lại.`;
       } else if (notify && result.failed > 0) {
         this.feedbackTone = 'error';
-        this.feedbackMessage = `${result.failed} thay đổi kho chưa đồng bộ được do bị máy chủ từ chối. Vui lòng kiểm tra lại dữ liệu.`;
+        this.feedbackMessage = `${result.failed} thay đổi kho chưa đồng bộ được. Vui lòng kiểm tra lại dữ liệu.`;
       }
     } catch (error) {
       if (notify) this.showError(error);

@@ -264,7 +264,7 @@
         <!-- Nutrition matching section -->
         <div class="nutrition-linking-card">
           <div class="linking-top">
-            <span class="linking-title">Dữ liệu dinh dưỡng chuẩn:</span>
+            <span class="linking-title">Hồ sơ dinh dưỡng (không bắt buộc):</span>
             <button
               type="button"
               class="btn btn-sm btn-secondary"
@@ -274,6 +274,17 @@
               {{ searchingNutrition ? 'Đang tra cứu...' : 'Tra cứu theo tên' }}
             </button>
           </div>
+
+          <div class="form-row">
+            <label for="nutritionFoodState">Trạng thái thực phẩm (tùy chọn)</label>
+            <select id="nutritionFoodState" name="nutritionFoodState"
+              [(ngModel)]="nutritionFoodState" (ngModelChange)="onNutritionStateChange()" [disabled]="saving">
+              <option value="">Không lọc trạng thái</option>
+              <option value="raw">Sống</option>
+              <option value="cooked">Đã nấu</option>
+            </select>
+          </div>
+          <p class="field-hint">Vẫn có thể lưu theo quả, bát, bó, ml. Chưa có quy đổi đã kiểm chứng; dùng g/kg để đối chiếu năng lượng khi hồ sơ có dữ liệu phù hợp.</p>
 
           <div class="form-row" style="margin-top:10px;">
             <label for="barcodeInput">Mã vạch (tùy chọn)</label>
@@ -303,23 +314,84 @@
           @if (form.food_id) {
             <div class="selected-nutrition-row">
               <span class="linked-text">Đã chọn: <strong>{{ form.food_description }}</strong></span>
-              <button type="button" class="btn-unlink" (click)="clearNutrition()">Bỏ chọn</button>
+              <button type="button" class="btn-unlink" (click)="clearNutrition()" [disabled]="saving">Bỏ chọn</button>
             </div>
+            @if (selectedNutrition; as food) {
+              <p class="field-hint">Trạng thái: {{ nutritionStateLabel(food.food_state) }} · Nguồn: {{ food.source || 'Chưa có thông tin' }}</p>
+              <p class="field-hint">Mã nguồn: {{ food.source_id || food.source_code || 'Chưa có' }} · Phiên bản: {{ food.source_version || 'Chưa có' }} · Vị trí: {{ food.source_locator || 'Chưa có' }}</p>
+              @if (nutritionSourceUrl(food); as sourceUrl) {
+                <a class="field-hint" [href]="sourceUrl" target="_blank" rel="noopener noreferrer">Xem tài liệu nguồn</a>
+              }
+              @if (food.quality_flags?.length) {
+                <p class="field-hint">Lưu ý chất lượng nguồn: {{ nutritionQualityLabel(food) }}</p>
+              }
+              <p class="field-hint">{{ food.validation_status === 'validated' ? 'Hồ sơ đã kiểm chứng' : 'Hồ sơ tham chiếu / chưa kiểm chứng' }}. Chọn hồ sơ không đồng nghĩa đã kiểm chứng năng lượng.</p>
+              @if (nutritionEnergyAvailable(food)) {
+                <p class="field-hint">{{ food.energy_kcal_per_100g | number: '1.0-2' }} kcal / 100 g</p>
+              } @else {
+                <p class="field-hint">Chưa xác minh được kcal trên 100 g; không dùng số liệu này để đối chiếu năng lượng.</p>
+              }
+              @if (nutritionNeedsReview(food) || editing?.food_link_status === 'needs_confirmation' || editing?.nutrition_link_status === 'needs_confirmation' || editing?.nutrition_link_status === 'unusable') {
+                <p class="field-hint" role="status">Cần kiểm tra trạng thái và nguồn của hồ sơ này. Liên kết cũ có thể cần chọn lại; bạn vẫn được lưu kho.</p>
+              }
+            }
           } @else {
             <p class="field-hint">Đối chiếu tên thực phẩm để tính năng lượng chính xác hơn khi gợi ý bữa ăn. Không bắt buộc.</p>
+          }
+
+          <button type="button" class="btn btn-sm btn-secondary" (click)="clearNutrition()" [disabled]="saving">
+            Lưu không liên kết dinh dưỡng
+          </button>
+          @if (nutritionLinkMode === 'none') {
+            <p class="field-hint" role="status">Khi lưu, thực phẩm này sẽ không được tự liên kết hồ sơ dinh dưỡng.</p>
           }
 
           @if (nutritionError) {
             <span class="field-error-text" role="alert">{{ nutritionError }}</span>
           }
 
+          @if (nutritionCatalogResults.length > 0) {
+            <div role="status" aria-live="polite">
+              <p class="field-hint">Nguồn chưa xác minh đơn vị năng lượng; có thể lưu không liên kết.</p>
+              @for (food of nutritionCatalogResults; track food.id) {
+                <p class="field-hint"><strong>{{ food.description }}</strong> · Trạng thái: {{ nutritionStateLabel(food.food_state) }} · Nguồn: {{ food.source || 'Chưa có thông tin' }}. Chưa thể chọn liên kết hoặc đối chiếu kcal.</p>
+                <p class="field-hint">Mã nguồn: {{ food.source_id || food.source_code || 'Chưa có' }} · Phiên bản: {{ food.source_version || 'Chưa có' }} · Vị trí: {{ food.source_locator || 'Chưa có' }}</p>
+                @if (nutritionSourceUrl(food); as sourceUrl) {
+                  <a class="field-hint" [href]="sourceUrl" target="_blank" rel="noopener noreferrer">Xem tài liệu nguồn</a>
+                }
+                @if (food.quality_flags?.length) {
+                  <p class="field-hint">Lưu ý chất lượng nguồn: {{ nutritionQualityLabel(food) }}</p>
+                }
+              }
+            </div>
+          }
+
           @if (nutritionResults.length > 0) {
             <div class="nutrition-picker-grid">
               @for (food of nutritionResults; track food.id) {
-                <button type="button" class="picker-result-btn" (click)="selectNutrition(food)" [disabled]="searchingNutrition">
-                  <span class="food-label">{{ food.description }}</span>
-                  <span class="food-energy">{{ food.energy_kcal_per_100g | number: '1.0-0' }} kcal / 100g</span>
-                </button>
+                <div>
+                  <button type="button" class="picker-result-btn" (click)="selectNutrition(food)" [disabled]="searchingNutrition">
+                    <span class="food-label">{{ food.description }}</span>
+                    <span class="food-label">Trạng thái: {{ nutritionStateLabel(food.food_state) }} · Nguồn: {{ food.source || 'Chưa có thông tin' }}</span>
+                    <span class="food-label">{{ food.validation_status === 'validated' ? 'Hồ sơ đã kiểm chứng' : 'Hồ sơ tham chiếu / chưa kiểm chứng' }}</span>
+                    @if (nutritionNeedsReview(food)) {
+                      <span class="food-label">Cần bạn xác nhận hồ sơ phù hợp; việc chọn không xác minh lại dữ liệu nguồn.</span>
+                    }
+                    @if (nutritionEnergyAvailable(food)) {
+                      <span class="food-energy">{{ food.energy_kcal_per_100g | number: '1.0-2' }} kcal / 100 g</span>
+                    } @else {
+                      <span class="food-energy">Chưa xác minh được kcal trên 100 g</span>
+                    }
+                    <span class="food-label">Chọn hồ sơ này</span>
+                  </button>
+                  @if (nutritionSourceUrl(food); as sourceUrl) {
+                    <a class="field-hint" [href]="sourceUrl" target="_blank" rel="noopener noreferrer">Xem tài liệu nguồn: {{ food.description }}</a>
+                  }
+                  <p class="field-hint">Mã nguồn: {{ food.source_id || food.source_code || 'Chưa có' }} · Phiên bản: {{ food.source_version || 'Chưa có' }} · Vị trí: {{ food.source_locator || 'Chưa có' }}</p>
+                  @if (food.quality_flags?.length) {
+                    <p class="field-hint">Lưu ý chất lượng nguồn: {{ nutritionQualityLabel(food) }}</p>
+                  }
+                </div>
               }
             </div>
           }
@@ -331,7 +403,7 @@
           }
           <div class="modal-footer-right">
             <button type="button" class="btn btn-secondary" (click)="closeDialog()" [disabled]="saving">Hủy</button>
-            <button type="submit" class="btn btn-primary" [disabled]="saving">
+            <button type="submit" class="btn btn-primary" [disabled]="saving || searchingNutrition">
               {{ saving ? 'Đang lưu...' : (editing ? 'Lưu thay đổi' : 'Lưu thực phẩm') }}
             </button>
           </div>

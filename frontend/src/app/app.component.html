@@ -116,6 +116,29 @@
 
     <!-- Main Content -->
     <main class="main-body">
+      @if (uncertainChanges.length) {
+        <section class="nutrition-linking-card" aria-labelledby="reconciliation-title">
+          <h2 id="reconciliation-title">Thay đổi cần đối chiếu</h2>
+          <p>Không rõ máy chủ đã lưu các thay đổi này hay chưa. Hãy kiểm tra kho máy chủ trước khi quyết định; thử lại có thể tạo dữ liệu trùng.</p>
+          <button type="button" class="btn btn-secondary" (click)="loadServerItems()" [disabled]="reconciliationLoading">{{ reconciliationLoading ? 'Đang tải...' : 'Tải kho máy chủ' }}</button>
+          @for (change of uncertainChanges; track change.id) {
+            <div class="nutrition-linking-card">
+              <p>{{ change.type === 'create' ? 'Thêm' : change.type === 'update' ? 'Sửa' : 'Xóa' }}: {{ change.type === 'delete' ? change.itemId : change.payload.name }}</p>
+              @if (change.type === 'create') {
+                <label [attr.for]="'reconcile-' + change.id">Chọn thực phẩm đã lưu trên máy chủ</label>
+                <select [id]="'reconcile-' + change.id" (change)="reconciliationSelection[change.id] = $any($event.target).value">
+                  <option value="">Chưa chọn</option>
+                  @for (item of reconciliationItems; track item.id) {
+                    <option [value]="item.id">{{ item.name }} — {{ item.quantity }} {{ item.unit }}</option>
+                  }
+                </select>
+              }
+              <button type="button" class="btn btn-secondary" (click)="reconcile(change, 'applied')" [disabled]="reconciliationLoading">Đã áp dụng trên máy chủ</button>
+              <button type="button" class="btn btn-secondary" (click)="reconcile(change, 'retry')" [disabled]="reconciliationLoading">Thử lại sau khi kiểm tra</button>
+            </div>
+          }
+        </section>
+      }
       @if (currentPath === '/') {
         <app-dashboard
           [items]="items"

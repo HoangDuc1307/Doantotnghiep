@@ -21,13 +21,13 @@ test('G5 integration: findLocalExactNutritionFood khop alias/ten chuan hoa va bo
   try {
     await client.query('BEGIN');
     await client.query(
-      `INSERT INTO foods (id, description, energy_kcal_per_100g, source, source_version)
-       VALUES ($1, $2, 111, 'TEST_G5', 'test'), ($3, $4, 222, 'TEST_G5', 'test')`,
+      `INSERT INTO foods (id, description, energy_kcal_per_100g, source, source_version, source_id, source_url, source_locator, food_state, validation_status, requires_inventory_confirmation)
+       VALUES ($1::uuid, $2, 111, 'TEST_G5', 'test', $1::text, 'https://example.test/nutrition', 'fixture row', 'raw', 'validated', FALSE), ($3::uuid, $4, 222, 'TEST_G5', 'test', $3::text, 'https://example.test/nutrition', 'fixture row', 'raw', 'validated', FALSE)`,
       [foodId, name, otherId, otherName],
     );
     await client.query(
-      `INSERT INTO food_aliases (id, food_id, alias, normalized_alias)
-       VALUES ($1, $2, $3, $4)`,
+      `INSERT INTO food_aliases (id, food_id, alias, normalized_alias, alias_kind)
+       VALUES ($1, $2, $3, $4, 'synonym')`,
       [aliasId, foodId, 'Thit nac heo', 'thit nac heo'],
     );
 

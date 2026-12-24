@@ -47,7 +47,7 @@ test('verifyMealPlan từ chối vượt kho và giữ món chưa xác minh khi 
   assert.deepEqual(partial.unverifiedItems, [{ id: 'snack', name: 'Bánh quy' }]);
 });
 
-test('verifyMealPlan quy đổi đơn vị gia dụng và tính kcal đã xác minh', () => {
+test('verifyMealPlan giữ partial khi đơn vị gia dụng chưa có nguồn xác minh', () => {
   const items = [
     { id: 'egg', name: 'Trứng gà', unit: 'quả', availableQuantity: 4, energyKcalPer100g: 165.6 },
     { id: 'oil', name: 'Dầu ăn', unit: 'thìa canh', availableQuantity: 5, energyKcalPer100g: 900 },
@@ -63,9 +63,10 @@ test('verifyMealPlan quy đổi đơn vị gia dụng và tính kcal đã xác m
     }],
   };
   const result = verifyMealPlan(plan, items, 1500);
-  assert.equal(result.totalKcal, 255.6);
-  assert.equal(result.confidence, 'estimated');
-  assert.equal(result.unverifiedItems.length, 0);
+  assert.equal(result.totalKcal, null);
+  assert.equal(result.knownKcal, null);
+  assert.equal(result.confidence, 'partial');
+  assert.deepEqual(result.unverifiedItems.map((item) => item.id), ['egg', 'oil']);
 });
 
 test('verifyMealPlan tách kcal đã biết khi còn nguyên liệu thiếu hồ sơ', () => {
@@ -335,20 +336,49 @@ test('generateMealSuggestion gửi bữa và ngân sách vào prompt, verify và
   }
 });
 
-test('generateMealSuggestion báo rõ khi không có item nào đủ dữ liệu để lưu', async () => {
-  const originalFetch = globalThis.fetch;
+test('generateMealSuggestion rejects an empty inventory before contacting AI', async (t) => {
   let calls = 0;
-  globalThis.fetch = async () => { calls += 1; return new Response('{}', { status: 500 }); };
-  try {
-    await assert.rejects(
-      () => generateMealSuggestion({
-        calorieTarget: 1800,
-        items: [{ id: 'banana', name: 'Chuối', unit: 'quả', availableQuantity: 2, energyKcalPer100g: 89 }],
-      }, { apiKey: 'test-key', attempts: 1, timeoutMs: 1000, retryDelayMs: 1 }),
-      (error) => error instanceof AiProviderError && /đủ dữ liệu/i.test(error.message),
-    );
-    assert.equal(calls, 0);
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
+  t.mock.method(globalThis, 'fetch', async () => { calls += 1; throw Error('unexpected fetch'); });
+  await assert.rejects(() => generateMealSuggestion({ items: [], calorieTarget: 1800 }, { apiKey: 'test-key' }),
+    (error) => error instanceof AiProviderError && error.code === 'AI_NO_VERIFIABLE_ITEMS');
+  assert.equal(calls, 0);
+});
+
+test('generateMealSuggestion allows recipes without verified energy and never supplies a zero snapshot', async (t) => {
+  const items = [{ id: 'banana', name: 'Chuối', unit: 'quả', availableQuantity: 2, energyKcalPer100g: null }];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.match(JSON.parse(options.body).messages[1].content, /banana/);
+    return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ meals: [{
+      name: 'Chuối', ingredients: [{ inventoryId: 'banana', quantity: 1, unit: 'quả' }], steps: ['Bóc vỏ.'],
+    }] }) } }] }));
+  });
+  const result = await generateMealSuggestion({ items, calorieTarget: 1800 }, { apiKey: 'test-key', attempts: 1 });
+  assert.equal(result.totalKcal, null);
+  assert.equal(result.knownKcal, null);
+  assert.equal(result.differenceKcal, null);
+  assert.equal(result.confidence, 'partial');
+  assert.equal(result.meals[0].energySnapshot, null);
+});
+
+test('generateMealSuggestion retains known kcal through repair with unknown ingredients', async (t) => {
+  const items = [
+    { id: 'rice', name: 'Gạo', unit: 'g', availableQuantity: 200, energyKcalPer100g: 150 },
+    { id: 'unknown', name: 'Món chưa rõ', unit: 'g', availableQuantity: 100, energyKcalPer100g: null },
+  ];
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.match(JSON.parse(options.body).messages[1].content, /unknown/);
+    calls += 1;
+    const content = calls === 1 ? '{}' : JSON.stringify({ meals: [{ name: 'Món thử', ingredients: [
+      { inventoryId: 'rice', quantity: 100, unit: 'g' }, { inventoryId: 'unknown', quantity: 100, unit: 'g' },
+    ], steps: ['Nấu.'] }] });
+    return new Response(JSON.stringify({ choices: [{ message: { content } }] }));
+  });
+  const result = await generateMealSuggestion({ items, calorieTarget: 1800 }, { apiKey: 'test-key', attempts: 1 });
+  assert.equal(calls, 2);
+  assert.equal(result.totalKcal, null);
+  assert.equal(result.knownKcal, 150);
+  assert.equal(result.differenceKcal, null);
+  assert.equal(result.meals[0].energySnapshot, null);
+  assert.equal(result.meals[0].ingredients[1].kcal, null);
 });

@@ -19,6 +19,7 @@ export class DashboardComponent implements OnInit {
   suggestion = '';
   suggestionError = '';
   suggestionSummary = '';
+  private suggestionKcal: number | null = null;
   mealSuggestions: Meal[] = [];
   unverifiedItems: UnverifiedItem[] = [];
   savingPlan = false;
@@ -55,7 +56,8 @@ export class DashboardComponent implements OnInit {
   }
 
   get canSaveSuggestion(): boolean {
-    return this.mealSuggestions.length > 0 && this.unverifiedItems.length === 0;
+    return this.mealSuggestions.length > 0 && this.unverifiedItems.length === 0
+      && this.suggestionKcal !== null && Number.isFinite(this.suggestionKcal) && this.suggestionKcal >= 0;
   }
 
   openInventory(): void {
@@ -136,6 +138,7 @@ export class DashboardComponent implements OnInit {
     this.suggestion = '';
     this.suggestionError = '';
     this.suggestionSummary = '';
+    this.suggestionKcal = null;
     this.mealSuggestions = [];
     this.unverifiedItems = [];
     this.planSaveMessage = '';
@@ -146,6 +149,7 @@ export class DashboardComponent implements OnInit {
       this.suggestionSlot = result.mealSlot || this.selectedMealSlot;
       this.suggestion = result.suggestion;
       this.mealSuggestions = result.meals;
+      this.suggestionKcal = result.confidence === 'estimated' ? result.totalKcal : null;
       this.unverifiedItems = result.unverifiedItems;
       this.suggestionSummary = this.buildSuggestionSummary(result);
     } catch (error) {

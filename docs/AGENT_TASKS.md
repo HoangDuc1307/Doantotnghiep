@@ -4,6 +4,70 @@ Tệp này là **nguồn trạng thái** cho chế độ “chạy tiếp”. `P
 
 ## Trạng thái chung
 
+### Bàn giao NORM-V2 — 2026-12-24, sau QA/review
+
+- NORM-BACKEND-RESUME, NORM-FRONTEND-RESUME và phần engine/catalog/importer: hoàn tất triển khai trong phạm vi đã duyệt. Lock Boyle/Locke đã giải phóng; không còn agent giữ file. Các mục bên dưới là lịch sử.
+- QA + review độc lập đạt. Team Lead chạy lại full backend có PostgreSQL thật: 114 pass/0 fail/0 skip; frontend 54/54, build `main-WBPCAPXJ.js`; extraction self-check và dry-run đạt. Không import dữ liệu catalog vào DB.
+- Browser 360/768/1440 đã kiểm tra card nguồn và axe (0 violation/0 incomplete lượt cuối). Provider AI thật trả partial đúng cảnh báo và không cho lưu. Selected → sửa số lượng → none có UI/SQL proof; đã dọn 1 account/2 item/5 outcome QA, xác minh còn 0, browser đóng. Dev servers localhost:4000/4200 còn chạy.
+- **NORM-SOURCE-ENERGY còn mở**: 164 metadata tìm kiếm được nhưng 0 hồ sơ kcal mới đủ điều kiện; 19 hồ sơ SMILING cũ bị loại khỏi tính kcal theo snapshot nguồn mâu thuẫn. Cần tài liệu chính thức rõ đơn vị, không tự suy ENERGY thành kcal. Xem `NUTRITION_CATALOG_V2_AUDIT.md`; importer chỉ dry-run cho đến khi có dữ liệu đủ căn cứ và duyệt ghi thật.
+- **NORM-HOUSEHOLD-SOURCE còn mở**: 23 nhóm hệ số cũ chưa có provenance bị cách ly; cần nguồn theo từng thực phẩm trước khi dùng quả/bát/bó/ml tính kcal. Không thêm schema/dependency. Safari/iPhone thật chưa kiểm tra; QR/mic vẫn hoãn.
+- Chưa commit do worktree chứa thay đổi từ trước; không gom toàn bộ bằng `git add .`. Chi tiết lệnh, snapshot và giới hạn ở đầu `PROGRESS.md`.
+
+### Tiếp tục NORM-V2 — 2026-12-24
+
+- Bộ duyệt lệnh phiên trước bị lỗi hạn mức; lượt này đã đọc lại trạng thái và tiếp tục kiểm thử. Hai agent cũ không còn tồn tại, lock cũ được thu hồi.
+- NORM-BACKEND-RESUME: Boyle giữ backend runtime normalization + tests; NORM-FRONTEND-RESUME: Locke giữ inventory/service types + tests, dashboard nếu cần cho kcal một phần. Team Lead giữ engine/catalog/importer/docs và browser QA. Không ghi đè catalog DB đang dùng, không migration/dependency mới.
+- Nguồn thực tế 164 mã khác nhau (trang FAO giới thiệu 162); ENERGY chưa rõ đơn vị nên 164 metadata đang cách ly năng lượng, không tuyên bố có 164 hồ sơ kcal đã xác minh. Cần hoàn tất tích hợp/QA/reviewer trước đánh dấu xong.
+
+### Đang triển khai — NORM-V2, 2026-12-23
+
+- Người dùng duyệt kế hoạch mở rộng nguyên liệu Việt Nam; auto-link chỉ khi khớp duy nhất hồ sơ verified, còn lại cho chọn. QR/mic hoãn.
+- NORM-BACKEND: agent Wegener giữ lock controllers food/inventory/meal-plan/nutrition, nutrition lookup/match và tests; NORM-FRONTEND: James giữ lock component inventory, service types/payload và tests frontend; Team Lead giữ engine, từ điển, nguồn/catalog/importer/tests và docs. Tối đa 2 sub-agent; QA/reviewer rà chéo trước nghiệm thu.
+- Không ghi đè DB đang dùng, không migration/dependency mới. Import chỉ dry-run và fixture transaction rollback cho đến khi có báo cáo chênh lệch và duyệt ghi catalog. Bảo toàn UUID kho và snapshot thực đơn lịch sử.
+
+### Bàn giao mới nhất — triển khai ngày 2026-12-23
+
+| Task | Trạng thái hiện hành | Bằng chứng / phần còn lại |
+|---|---|---|
+| T06 — offline | MVP đã sửa và qua review; còn giới hạn | Scope/token đa tab, queue logout, ID tạm, cache recovery, uncertain/manual retry và chặn lưu lặp có regression; browser mobile thực tế đạt. Chưa transaction nguyên tử, server idempotency hoặc xử lý xung đột giữa thiết bị. |
+| T16 — nutrition API | Đạt phạm vi local đã triển khai | HTTP mock auth/validation/provider lỗi + PostgreSQL SQL ownership/alias/confirm/no-match và rollback sạch; provider ngoài thật chưa nghiệm thu, UI vẫn dùng local. |
+| T17 — hardening | Đã triển khai theo duyệt | Middleware auth10/15 phút/IP, suggest10/phút/user, lookup60/phút/user, 429+Retry-After; gỡ limiter AI cũ trùng; log provider không dữ liệu tra cứu; timeout/retry AI đã có test. Giới hạn một process. |
+| HTTP meal-plan | Đạt kiểm thử bổ sung | Auth, slot, gợi ý/lưu/list/detail/ownership/kcal/vượt kho/lỗi provider bằng HTTP với pool/provider mock; không xem mock là rollback DB thật. |
+| T05/T07 — thiết bị | Còn mở | Camera/QR và transcript mic thật cần điện thoại/quyền thiết bị; không đánh dấu đạt bằng mock. |
+| T08 — báo cáo/slide | Tạm hoãn theo chỉ đạo trước | Không tự coi là hoàn thành. |
+| T09 — ngày bắt đầu | Chưa có | Giữ mốc bàn giao tuần 11/15, không tự suy ra lịch. |
+
+- QA + reviewer độc lập đã rà chéo; finding limiter kép đã tái hiện RED và sửa GREEN. App reconnect hồ sơ được review bổ sung.
+- Backend full suite bật DB thật: 77 pass/0 fail/0 skip; fixture rollback. Browser 360/768/1440 có snapshot card phục hồi, axe 0; đã dọn đúng 1 account/3 item QA do phiên này tạo, browser đã đóng.
+- Frontend cuối sau sửa reconnect: `npm.cmd test` 25/25 pass, build exit 0 (`main-GMQVVUIG.js`, 2026-12-23T16:10:54Z); syntax backend và diff check đạt. API đã restart nạp mã mới, frontend local còn chạy.
+- Lock: không còn agent giữ file; Team Lead tích hợp trực tiếp, chưa commit vì worktree có thay đổi sẵn của người dùng. Không `git add .`.
+- Phần dưới là lịch sử, không dùng các dòng 0/3, blocked hoặc “chưa sửa offline” cũ thay cho mốc này. Bước kế tiếp: nghiệm thu thiết bị thật và lựa chọn phạm vi chống trùng/xung đột đa thiết bị trước khi mở rộng backend.
+
+- QA mới trong lượt đối chiếu: offline regression 3/3 pass trên working tree đang sửa, nhưng mô phỏng Node/VM hai tab vẫn tái hiện queue A dùng token B sau khi localStorage đổi phiên. Offline chưa đạt nghiệm thu. Bước kế tiếp: regression đa tab, ràng buộc queue với chủ phiên, rồi kiểm tra cache/quota/ID tạm và browser. Không có lock sub-agent còn giữ; agent chỉ đọc và đã bàn giao. Kết quả 0/3 dưới đây thuộc mốc mã cũ.
+
+- Đối chiếu kế hoạch gốc ngày 2026-12-23: mốc hiện hành tuần 11/15; offline thuộc tuần 6–8 còn cần nghiệm thu, BMR/TDEE/AI thuộc tuần 9–12 đã có triển khai. Kiểm tra mới: backend 57 pass/1 skip DB/0 fail; frontend production build exit 0. Chưa browser/DB/provider thật trong lượt rà soát. Giữ nguyên thay đổi ứng dụng chưa commit; không tự đánh dấu offline hoàn thành theo nhật ký cũ.
+
+### Tuần 11/15 — đối chiếu ngày 2026-12-23
+
+- Offline regression được giữ tại `frontend/src/app/core/services/inventory.offline.test.cjs`: chạy riêng hiện 0/3 pass, cần sửa root cause và chuyển GREEN; chưa có bản sửa an toàn. Tiếp tục thiết kế journal, khóa nhiều tab, trạng thái chưa rõ và đối chiếu, test quota/cache/legacy/scope/khôi phục.
+- API nutrition: đã thêm `externalLookupStatus` tách nguồn ngoài chưa tra/có kết quả/không có kết quả/không khả dụng; test HTTP mock cả lỗi nguồn, thiếu key, lỗi cache, local match. Backend 57 pass/1 skip/0 fail; chưa kiểm tra DB/provider thật, UI chưa dùng trạng thái mới.
+- Offline: regression tạm tái hiện logout mất queue, đổi tài khoản khi sync và POST trùng khi mất phản hồi; bản sửa và test tạm thu hồi vì còn thiếu UI phục hồi, đồng bộ cache và bảo vệ nhiều tab. Tiếp tục là ưu tiên mở, chưa đánh dấu xong.
+- Cập nhật triển khai: sửa Open Food Facts không biến năng lượng thiếu thành 0 kcal; test RED/GREEN, backend 57 pass/1 skip/0 fail, QA và reviewer độc lập đã kiểm tra. Test barcode và lỗi provider có mock; provider lỗi hiện vẫn giống no-match, cần xử lý phân biệt theo contract phù hợp.
+- Offline chưa sửa: nguy cơ duplicate xảy ra cả khi tạo online mất phản hồi lẫn khi sync. Cần thiết kế trạng thái kết quả chưa rõ/đối chiếu hoặc idempotency bền vững; kiểm thử tối thiểu hai tab, chuyển tài khoản, request treo/mất phản hồi sau commit, crash/reload và thao tác cùng item đang chờ. Không áp schema hay ghi dữ liệu thật trong phiên này.
+- Tuần 11 theo người dùng xác nhận thuộc giai đoạn 4 của kế hoạch: BMR/TDEE, gợi ý AI và kiểm tra năng lượng (tuần 9–12). Chưa có ngày bắt đầu thực tế; không suy ra ngày lịch.
+- Ưu tiên: an toàn dữ liệu offline còn tồn từ giai đoạn trước; hoàn thiện test API dinh dưỡng và phân quyền; rà giới hạn provider, test luồng AI và thiết bị thật. Báo cáo/slide tạm hoãn.
+- Các dòng T03–T07, T16–T17 và bàn giao cũ bên dưới có trạng thái lịch sử; không xem dòng `blocked`/`chưa làm` là mô tả hiện tại nếu trái với bằng chứng mới ở đây và trong PROGRESS.
+- T16: route đang dùng và có xác thực; test HTTP auth/validation, auto-match/no-match và owner/khác owner đã chạy với pool giả lập (backend 56 pass, 1 skip, 0 fail ngày 2026-12-23). Cần kiểm tra SQL/ownership trên DB test thật và lỗi provider trước khi nghiệm thu.
+- T17: AI timeout/retry đã có test; rate limit và xử lý lỗi provider còn cần đánh giá. Không tự áp migration hoặc thay đổi xác thực.
+- Offline: tái hiện logout xóa queue; phân tích code cho thấy có race khi đổi tài khoản trong sync, có thể lặp POST nếu phản hồi mất, và có thể mất hiển thị thay đổi chờ khi list. Chưa sửa; xử lý cần test thứ tự, phiên, máy chung và kết quả không chắc chắn trước khi tuyên bố an toàn.
+
+### Bàn giao rà soát 2026-12-23
+
+- Ưu tiên ứng dụng; báo cáo và slide tạm hoãn theo yêu cầu.
+- T16: giữ `/api/nutrition/*` vì frontend đang sử dụng. Bổ sung test HTTP auth/validation; còn thiếu happy path, phân quyền kết quả và lỗi provider với fixture DB.
+- Offline: đã tái hiện test tạm logout xóa queue chưa đồng bộ; bản sửa thử đã thu hồi sau review vì race khi chuyển tài khoản giữa lúc sync và nguy cơ tạo trùng khi mất phản hồi. Cần thiết kế/kiểm thử lại bảo toàn queue, thứ tự, cache và cách ly tài khoản, kể cả dữ liệu cũ vô chủ và quyền riêng tư máy chung. Mã offline chưa sửa.
+- T17: timeout AI đã có; rà tiếp rate limit và lỗi provider theo mã thực tế. Kiểm thử camera, giọng nói, QR và PWA trên điện thoại thật còn mở.
+
 - Cập nhật: 2026-12-22.
 - Tuần hiện tại: **11 / 15** (Tuần 10 đã đóng và đạt DoD; ngày bắt đầu trong `docs/Dự kiến kế hoạch CNTT Hoàng Minh Đức_Checked (1).docx` vẫn để trống, không tự suy diễn từ ngày).
 - Chế độ: **xanh tự làm, vàng hỏi, đỏ cấm** (xem `AGENTS.md` mục 11).

@@ -48,3 +48,29 @@ test('resolveMealPlanSlot từ chối thiếu bữa, bữa phụ hoặc các mó
   assert.equal(resolveMealPlanSlot([{ mealSlot: 'lunch' }, { mealSlot: 'lunch' }], 'brunch'), null);
   assert.equal(resolveMealPlanSlot([{ mealSlot: 'lunch' }], ''), null);
 });
+
+test('meal inventory uses selected linked profile for mass kcal; legacy and unresolved energy stay unverified', async () => {
+  const { toMealInventoryItem } = await import('./meal-plan.controller.js');
+  const { verifyMealPlan } = await import('../services/ai.service.js');
+  const food = { id: 'profile', description: 'Trứng gà', food_state: 'raw', base_quantity: 100, base_unit: 'g',
+    source: 'TEST', source_id: 'egg', source_version: '1', source_url: 'https://example.test/nutrition', source_locator: 'fixture row', validation_status: 'reference_only',
+    requires_inventory_confirmation: true, energy_kcal_per_100g: '150', quality_flags: '' };
+  const row = { id: 'item', name: 'trứng', unit: 'g', quantity: 100, food_id: food.id, nutrition_food: food,
+    nutrition_proof: { inventory_item_id: 'item', linked_input_name: 'trứng' } };
+  const plan = { meals: [{ name: 'Món thử', ingredients: [{ inventoryId: 'item', quantity: 100, unit: 'g' }], steps: ['Nấu.'] }] };
+  const selected = toMealInventoryItem(row);
+  assert.equal(selected.name, food.description);
+  assert.equal(verifyMealPlan(plan, [selected], 2000).totalKcal, 150);
+  for (const change of [
+    { nutrition_proof: null },
+    { nutrition_proof: { inventory_item_id: 'other', linked_input_name: 'trứng' } },
+    { nutrition_food: { ...food, quality_flags: 'energy_unit_unresolved' } },
+    { nutrition_food: { ...food, quality_flags: 'energy_metadata_unit_erratum_interpreted_not_official' } },
+    { nutrition_food: { ...food, source_id: null } },
+    { nutrition_food: { ...food, energy_kcal_per_100g: null } },
+  ]) {
+    const guarded = toMealInventoryItem({ ...row, ...change });
+    assert.equal(guarded.energyKcalPer100g, null);
+    assert.equal(verifyMealPlan(plan, [guarded], 2000).totalKcal, null);
+  }
+});

@@ -1,5 +1,7 @@
 import { pool } from '../db/pool.js';
-import { normalizeText, resolveCanonicalFoodName } from '../services/nutrition-engine.service.js';
+import { getNutritionSearchNames, normalizeText, resolveCanonicalFoodName } from '../services/nutrition-engine.service.js';
+import { canAutoLinkNutrition } from '../services/nutrition/nutrition-match.service.js';
+import { getCatalogCandidates, resolveLocalNutrition, toCandidate } from '../services/nutrition/nutrition-lookup.service.js';
 
 const baseUrl = 'https://api.dulieuphapluat.vn/v1';
 const source = 'Bảng thành phần thực phẩm Việt Nam (Viện Dinh dưỡng Quốc gia qua DLPL API)';
@@ -34,17 +36,8 @@ export function findSingleExactFood(foods, name) {
   const normalizedName = normalizeFoodName(name);
   if (!normalizedName || !Array.isArray(foods)) return null;
 
-  const exactMatches = foods.filter((food) => normalizeFoodName(food.description) === normalizedName);
-  if (exactMatches.length === 1) return exactMatches[0];
-  if (exactMatches.length > 1) return null;
-
-  const canonical = normalizeFoodName(resolveCanonicalFoodName(name));
-  if (canonical && canonical !== normalizedName) {
-    const aliasMatches = foods.filter((food) => normalizeFoodName(food.description) === canonical);
-    if (aliasMatches.length === 1) return aliasMatches[0];
-  }
-
-  return null;
+  const matches = foods.filter((food) => canAutoLinkNutrition(name, food));
+  return matches.length === 1 ? matches[0] : null;
 }
 
 async function getDlpl(path) {
@@ -67,75 +60,31 @@ async function getDlpl(path) {
 async function saveDlplFood(food) {
   const result = await pool.query(
     `INSERT INTO foods (fdc_id, description, base_quantity, base_unit, energy_kcal_per_100g,
-                        source, source_id, source_code, source_version, source_url, source_locator, quality_flags, retrieved_at)
-     VALUES (NULL, $1, 100, 'g', $2, $3, $4, $4, 'DLPL API', $5, $6, 'auto_exact_name;energy_per_100g', NOW())
+                        source, source_id, source_code, source_version, source_url, source_locator, quality_flags, retrieved_at,
+                        validation_status, requires_inventory_confirmation, normalized_name, food_state)
+     VALUES (NULL, $1, 100, 'g', $2, $3, $4, $4, 'DLPL API', $5, $6, 'energy_per_100g', NOW(), 'reference_only', TRUE, $7, 'not_explicitly_specified')
      ON CONFLICT (source, source_code) WHERE source_code IS NOT NULL
      DO UPDATE SET description = EXCLUDED.description, base_quantity = EXCLUDED.base_quantity, base_unit = EXCLUDED.base_unit,
        energy_kcal_per_100g = EXCLUDED.energy_kcal_per_100g, source_version = EXCLUDED.source_version,
        source_url = EXCLUDED.source_url, source_locator = EXCLUDED.source_locator, quality_flags = EXCLUDED.quality_flags,
        retrieved_at = EXCLUDED.retrieved_at
-     RETURNING id, description, base_quantity, base_unit, energy_kcal_per_100g, source, source_id, source_version, source_url, source_locator, retrieved_at`,
-    [food.description, food.energy_kcal_per_100g, source, food.id, baseUrl, `/nutrition-foods/${food.id}`],
+     RETURNING *`,
+    [food.description, food.energy_kcal_per_100g, source, food.id, baseUrl, `/nutrition-foods/${food.id}`, normalizeFoodName(food.description)],
   );
   return result.rows[0];
-}
-
-function toStoredNutritionFood(food) {
-  return toNutritionFood({
-    id: food?.id,
-    name: food?.description,
-    energy_kcal_per_100g: food?.energy_kcal_per_100g,
-  });
 }
 
 export async function findLocalExactNutritionFood(dbOrName, maybeName) {
   const hasDb = dbOrName && typeof dbOrName.query === 'function';
   const db = hasDb ? dbOrName : pool;
   const name = hasDb ? maybeName : dbOrName;
-  const normalizedName = normalizeFoodName(name);
-  if (!normalizedName) return null;
-  const canonical = resolveCanonicalFoodName(name);
-  const canonicalName = normalizeFoodName(canonical);
-  const names = [...new Set([normalizedName, canonicalName].filter(Boolean))];
-  const local = await db.query(
-    `SELECT f.id, f.description, f.energy_kcal_per_100g,
-            bool_or(lower(trim(f.description)) = ANY($1::text[]) OR f.normalized_name = ANY($1::text[])) AS name_matched,
-            bool_or(a.normalized_alias = ANY($1::text[])) AS alias_matched
-     FROM foods f
-     LEFT JOIN food_aliases a ON a.food_id = f.id
-     WHERE f.energy_kcal_per_100g IS NOT NULL
-       AND (
-         f.normalized_name = ANY($1::text[])
-         OR a.normalized_alias = ANY($1::text[])
-         OR lower(trim(f.description)) = ANY($1::text[])
-       )
-     GROUP BY f.id, f.description, f.energy_kcal_per_100g
-     ORDER BY name_matched DESC, f.description ASC
-     LIMIT 20`,
-    [names],
-  );
-  const rows = local.rows.map((row) => ({ food: toStoredNutritionFood(row), nameMatched: row.name_matched, aliasMatched: row.alias_matched }));
-  const nameMatches = rows.filter((row) => row.nameMatched && row.food).map((row) => row.food);
-  if (nameMatches.length === 1) return nameMatches[0];
-  if (nameMatches.length > 1) return null;
-  const aliasMatches = rows.filter((row) => row.aliasMatched && row.food).map((row) => row.food);
-  return aliasMatches.length === 1 ? aliasMatches[0] : null;
+  if (!normalizeFoodName(name)) return null;
+  const match = await resolveLocalNutrition({ query: name }, db);
+  return match.outcome === 'auto_match' ? match.candidate : null;
 }
 
 export async function findExactNutritionFood(name) {
-  const normalizedName = normalizeFoodName(name);
-  if (!normalizedName) return null;
-  const localMatch = await findLocalExactNutritionFood(name);
-  if (localMatch) return localMatch;
-
-  const targetSearch = resolveCanonicalFoodName(name) || name;
-  const searched = await getDlpl(`/nutrition-foods?q=${encodeURIComponent(targetSearch)}&per_page=10`);
-  const searchedMatch = findSingleExactFood(Array.isArray(searched) ? searched.map(toNutritionFood).filter(Boolean) : [], targetSearch);
-  if (!searchedMatch) return null;
-  const detail = toNutritionFood(await getDlpl(`/nutrition-foods/${encodeURIComponent(searchedMatch.id)}`));
-  const normalizedDetail = detail ? normalizeFoodName(detail.description) : '';
-  const isMatch = normalizedDetail === normalizedName || normalizedDetail === normalizeFoodName(targetSearch);
-  return detail && isMatch ? saveDlplFood(detail) : null;
+  return findLocalExactNutritionFood(name);
 }
 
 export async function search(request, response, next) {
@@ -143,19 +92,22 @@ export async function search(request, response, next) {
   if (query.length < 2 || query.length > 120) return response.status(400).json({ message: 'Nhập ít nhất 2 ký tự để tìm thực phẩm Việt Nam.' });
   try {
     const canonical = resolveCanonicalFoodName(query);
-    const searchTerms = canonical && canonical !== query ? [query, canonical] : [query];
+    const searchTerms = getNutritionSearchNames(query);
 
     const local = await pool.query(
-      `SELECT source_id AS id, description, energy_kcal_per_100g
-       FROM foods
-       WHERE source_id ~ '^(SMILING2013|VN2007|USDA_SR2018):'
-         AND (description ILIKE '%' || $1 || '%' OR description ILIKE '%' || $2 || '%')
-       ORDER BY description ASC LIMIT 8`,
-      [searchTerms[0], searchTerms[1] || searchTerms[0]],
+      `SELECT * FROM foods
+       WHERE source_id IS NOT NULL AND (normalized_name = ANY($1::text[])
+         OR EXISTS (SELECT 1 FROM food_aliases a WHERE a.food_id = foods.id AND a.normalized_alias = ANY($1::text[]))
+         OR description ILIKE ANY($2::text[]) OR source_id = ANY($3::text[]))
+       ORDER BY description ASC LIMIT 40`,
+      [searchTerms, searchTerms.map((name) => `%${name}%`), getCatalogCandidates(query).map((entry) => entry.id)],
     );
-    if (local.rowCount) return response.json(local.rows.map((food) => ({ ...food, energy_kcal_per_100g: Number(food.energy_kcal_per_100g) })));
+    const catalogCandidates = getCatalogCandidates(query, local.rows.map((food) => food.source_id));
+    const respond = (candidates) => response.json(request.query.include_catalog === 'true' ? { candidates, catalogCandidates } : candidates);
+    if (local.rowCount) return respond(local.rows.map((food) => ({ ...toCandidate(food), id: food.source_id })));
+    if (catalogCandidates.length && !process.env.DLPL_API_KEY) return respond([]);
     const foods = await getDlpl(`/nutrition-foods?q=${encodeURIComponent(canonical || query)}&per_page=10`);
-    response.json(Array.isArray(foods) ? foods.map(toNutritionFood).filter(Boolean).slice(0, 8) : []);
+    respond(Array.isArray(foods) ? foods.map(toNutritionFood).filter(Boolean).slice(0, 8) : []);
   } catch (error) {
     if (error instanceof DlplError) return response.status(502).json({ message: error.message });
     next(error);
@@ -166,18 +118,24 @@ export async function select(request, response, next) {
   const sourceId = typeof request.params.sourceId === 'string' ? request.params.sourceId : '';
   if (!/^[A-Za-z0-9:_-]{8,120}$/.test(sourceId)) return response.status(400).json({ message: 'Mã thực phẩm không hợp lệ.' });
   try {
-    if (isReferenceSourceId(sourceId)) {
-      const local = await pool.query(
-        `SELECT id, description, energy_kcal_per_100g FROM foods WHERE source_id = $1
-         AND source_id ~ '^(SMILING2013|VN2007|USDA_SR2018):'`,
-        [sourceId],
-      );
-      if (!local.rowCount) return response.status(404).json({ message: 'Chưa nhập bộ dữ liệu dinh dưỡng tham chiếu.' });
-      return response.json(local.rows[0]);
+    const local = await pool.query('SELECT * FROM foods WHERE source_id = $1', [sourceId]);
+    if (local.rows.length > 1) return response.status(400).json({ message: 'Nguồn có nhiều hồ sơ cùng mã; hãy tra cứu và chọn hồ sơ cụ thể.' });
+    let selected = local.rows[0];
+    if (!selected && isReferenceSourceId(sourceId)) return response.status(404).json({ message: 'Hồ sơ hiện chỉ là tham khảo, chưa có dữ liệu năng lượng được xác minh để chọn.' });
+    if (!selected) {
+      const food = toNutritionFood(await getDlpl(`/nutrition-foods/${encodeURIComponent(sourceId)}`));
+      if (!food) return response.status(502).json({ message: 'Dữ liệu dinh dưỡng Việt Nam trả về không hợp lệ.' });
+      selected = await saveDlplFood(food);
     }
-    const food = toNutritionFood(await getDlpl(`/nutrition-foods/${encodeURIComponent(sourceId)}`));
-    if (!food) return response.status(502).json({ message: 'Dữ liệu dinh dưỡng Việt Nam trả về không hợp lệ.' });
-    response.json(await saveDlplFood(food));
+    if (!['validated', 'reference_only'].includes(selected.validation_status)) return response.status(400).json({ message: 'Hồ sơ chưa được duyệt để liên kết dinh dưỡng.' });
+    const inputName = request.body?.input_name ?? selected.description;
+    if (typeof inputName !== 'string' || inputName.trim().length < 2 || inputName.trim().length > 120) return response.status(400).json({ message: 'Tên thực phẩm không hợp lệ.' });
+    const outcome = await pool.query(
+      `INSERT INTO nutrition_match_outcomes (user_id, input_name, normalized_input_name, outcome, candidate_food_id, candidates, rationale, confirmed_food_id, confirmed_at)
+       VALUES ($1, $2, $3, 'needs_confirmation', $4, $5, $6, $4, NOW()) RETURNING id`,
+      [request.user.id, inputName.trim(), normalizeFoodName(inputName), selected.id, JSON.stringify([toCandidate(selected)]), JSON.stringify({ reason: 'explicit_food_selection' })],
+    );
+    response.json({ ...toCandidate(selected), nutrition_outcome_id: outcome.rows[0].id });
   } catch (error) {
     if (error instanceof DlplError) return response.status(502).json({ message: error.message });
     next(error);

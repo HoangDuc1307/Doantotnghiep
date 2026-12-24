@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "expected_records": 164,
+  "source_url": "https://www.fao.org/fileadmin/templates/food_composition/documents/FCT_SMILING_PROJECT_ASIA/D3_5a_SMILING_FCT_Vietnam_180713_protected.xlsx?download=1",
+  "published_index_count": 162,
+  "count_note": "FAO index lists 162 foods; the downloaded WP3 FCT sheet contains 164 distinct numeric food codes. Preserve all source rows rather than dropping two to fit the index.",
+  "source_sha256": "b0a5ca117dc831ade88b34b6ff998ec885468070c95c3b1ed2aefaf78f77432f",
+  "csv_sha256": "749dee61826e3574c6f00a4cfb8278c840a6a4b5e45e73f9e07f3132f72de775",
+  "source_version": "2013-07-18",
+  "source_sheet": "WP3 FCT",
+  "basis": "100 g edible portion",
+  "importable_energy_records": 0,
+  "quarantined_energy_records": 164,
+  "energy_policy": "ENERGY has contradictory unit definitions in Components description A6:C7. Preserve raw values separately; do not label them kcal or infer calories from macro consistency.",
+  "state_policy": "raw/cooked only when explicitly stated in source English description; otherwise unknown",
+  "source_attribution": "National Institute of Nutrition, Vietnam and Wageningen University; FAO INFOODS SMILING Vietnam 2013"
+}

@@ -1,7 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InventoryInput, InventoryItem, InventoryService, NutritionFood } from '../../core/services/inventory.service';
+import { InventoryInput, InventoryItem, InventoryService, NutritionFood, NutritionLinkMode, NutritionResolveResult } from '../../core/services/inventory.service';
 
 interface FoodForm {
   name: string;
@@ -69,7 +69,16 @@ export class InventoryComponent {
   form: FoodForm = this.blankForm();
   fieldErrors: Partial<Record<FoodField, string>> = {};
   formError = '';
-    nutritionResults: NutritionFood[] = [];
+  nutritionResults: NutritionFood[] = [];
+  nutritionCatalogResults: NutritionFood[] = [];
+  selectedNutrition: NutritionFood | null = null;
+  confirmedNutritionOutcomeId = '';
+  nutritionLinkMode: NutritionLinkMode = 'auto';
+  nutritionFoodState = '';
+  private nutritionGeneration = 0;
+  private nutritionSelectionToken: string | null = null;
+  private nutritionLookupToken: string | null = null;
+  private nutritionLookupName = '';
   nutritionOutcomeId = '';
   searchingNutrition = false;
   nutritionError = '';
@@ -113,6 +122,8 @@ export class InventoryComponent {
   openCreate(): void {
     if (this.saving) return;
     this.dialogOpener = this.captureOpener();
+    this.resetNutrition();
+    this.nutritionFoodState = '';
     this.editing = null;
     this.form = this.blankForm();
     this.clearFormErrors();
@@ -124,7 +135,20 @@ export class InventoryComponent {
   openEdit(item: InventoryItem): void {
     if (this.saving) return;
     this.dialogOpener = this.captureOpener();
+    this.resetNutrition();
+    this.nutritionFoodState = '';
     this.editing = item;
+    this.selectedNutrition = item.food_id ? {
+      id: item.food_id, description: item.food_description || item.name,
+      food_state: item.food_state, source: item.food_source,
+      source_url: item.food_source_url, source_locator: item.food_source_locator,
+      base_quantity: item.food_base_quantity, base_unit: item.food_base_unit,
+      validation_status: item.food_validation_status,
+      requires_inventory_confirmation: item.food_requires_inventory_confirmation ?? undefined,
+      quality_flags: item.food_quality_flags, source_id: item.food_source_id, source_version: item.food_source_version,
+      energy_kcal_per_100g: item.food_energy_kcal_per_100g ?? null,
+      energy_unit_unresolved: item.food_energy_unit_unresolved,
+    } : null;
     this.form = {
       name: item.name,
       quantity: String(item.quantity),
@@ -141,6 +165,7 @@ export class InventoryComponent {
 
   duplicateItem(): void {
     if (!this.editing || this.saving) return;
+    this.resetNutrition();
     const { name, unit } = this.editing;
     this.editing = null;
     this.form = { name, quantity: '1', unit, expiry_date: '', food_id: null, food_description: null };
@@ -166,6 +191,7 @@ export class InventoryComponent {
 
   closeDialog(): void {
     if (this.saving) return;
+    this.resetNutrition();
     this.speechShouldContinue = false;
     if (this.speechListening) this.recognition?.stop();
     this.stopBarcodeScan();
@@ -187,6 +213,8 @@ export class InventoryComponent {
   }
 
   ngOnDestroy(): void {
+    this.resetNutrition();
+    this.dialogOpen = false;
     this.stopBarcodeScan();
     this.speechShouldContinue = false;
     if (this.speechListening) this.recognition?.stop();
@@ -325,6 +353,11 @@ export class InventoryComponent {
 
   async saveItem(event: Event): Promise<void> {
     event.preventDefault();
+    if (this.saving || this.searchingNutrition) return;
+    if (this.confirmedNutritionOutcomeId && this.nutritionSelectionToken !== this.inventory.getToken()) {
+      this.formError = 'Phiên đăng nhập đã thay đổi. Vui lòng tra cứu và chọn lại hồ sơ.';
+      return;
+    }
     this.clearFormErrors();
 
     const name = this.form.name.trim();
@@ -353,11 +386,21 @@ export class InventoryComponent {
 
     this.saving = true;
     const payload: InventoryInput = { name, quantity, unit, expiry_date: this.form.expiry_date || null, food_id: this.form.food_id };
+    if (this.confirmedNutritionOutcomeId) {
+      payload.nutrition_link_mode = 'selected';
+      payload.nutrition_outcome_id = this.confirmedNutritionOutcomeId;
+    } else if (this.nutritionLinkMode === 'none') {
+      payload.nutrition_link_mode = 'none';
+      payload.food_id = null;
+    } else if (!this.editing || this.form.food_id !== this.editing.food_id) {
+      payload.nutrition_link_mode = 'auto';
+    }
     const editing = this.editing;
 
     try {
       const saved = editing ? await this.inventory.update(editing.id, payload) : await this.inventory.create(payload);
       this.dialogOpen = false;
+      this.nutritionGeneration++;
       this.items = this.mergeSavedItem(saved);
       this.itemsChange.emit(this.items);
       this.feedback.emit({
@@ -440,66 +483,167 @@ export class InventoryComponent {
 
   onFoodNameChange(): void {
     this.clearFieldError('name');
-    if (this.form.food_id) this.form = { ...this.form, food_id: null, food_description: null };
-    this.nutritionResults = [];
-    this.nutritionError = '';
-    this.nutritionOutcomeId = '';
+    this.form = { ...this.form, food_id: null, food_description: null };
+    this.resetNutrition();
     this.barcodeMessage = '';
+  }
+
+  onNutritionStateChange(): void {
+    this.form = { ...this.form, food_id: null, food_description: null };
+    this.resetNutrition();
   }
 
   clearNutrition(): void {
     this.form = { ...this.form, food_id: null, food_description: null };
+    this.resetNutrition('none');
+    this.barcodeMessage = '';
+  }
+
+  private resetNutrition(mode: NutritionLinkMode = 'auto'): void {
+    this.nutritionGeneration++;
     this.nutritionResults = [];
+    this.nutritionCatalogResults = [];
     this.nutritionError = '';
     this.nutritionOutcomeId = '';
-    this.barcodeMessage = '';
+    this.confirmedNutritionOutcomeId = '';
+    this.selectedNutrition = null;
+    this.nutritionSelectionToken = null;
+    this.nutritionLookupToken = null;
+    this.nutritionLookupName = '';
+    this.nutritionLinkMode = mode;
+    this.searchingNutrition = false;
+  }
+
+  nutritionEnergyAvailable(food: NutritionFood): boolean {
+    return typeof food.energy_kcal_per_100g === 'number' && Number.isFinite(food.energy_kcal_per_100g)
+      && food.energy_kcal_per_100g >= 0 && food.energy_unit_unresolved !== true
+      && !/energy_unit_unresolved|energy_metadata_unit_erratum_interpreted_not_official/.test(String(food.quality_flags || ''))
+      && Number(food.base_quantity) === 100 && food.base_unit === 'g';
+  }
+
+  nutritionNeedsReview(food: NutritionFood): boolean {
+    return food.catalog_only === true || food.validation_status !== 'validated' || food.requires_inventory_confirmation !== false
+      || (Array.isArray(food.quality_flags) ? food.quality_flags.length > 0 : !!food.quality_flags?.trim())
+      || !food.source?.trim() || !(food.source_id || food.source_code) || !food.source_version
+      || !this.nutritionSourceUrl(food) || !food.source_locator?.trim()
+      || !food.food_state || ['unknown', 'not_explicitly_specified'].includes(food.food_state) || !this.nutritionEnergyAvailable(food);
+  }
+
+  nutritionStateLabel(state?: string | null): string {
+    switch (state) {
+      case 'raw': return 'Sống';
+      case 'cooked': return 'Đã nấu';
+      case 'fresh': return 'Tươi';
+      case 'not_explicitly_specified':
+      case null:
+      case undefined:
+      case '': return 'Nguồn chưa nêu rõ';
+      default: return 'Chưa xác định';
+    }
+  }
+
+  nutritionQualityLabel(food: NutritionFood): string {
+    const flags = String(food.quality_flags || '');
+    const notes: string[] = [];
+    if (/energy_unit_unresolved|energy_metadata_unit_erratum_interpreted_not_official/.test(flags)) {
+      notes.push('Đơn vị năng lượng chưa được xác minh; chưa dùng để tính kcal.');
+    }
+    if (flags.includes('carbohydrate_definition_inconsistent')) {
+      notes.push('Nguồn mô tả chất bột đường chưa thống nhất.');
+    }
+    if (flags.includes('source_not_verified')) notes.push('Nguồn dữ liệu chưa được kiểm chứng.');
+    return notes.join(' ') || 'Nguồn có lưu ý chất lượng; cần kiểm tra tài liệu trước khi sử dụng.';
+  }
+
+  nutritionSourceUrl(food: NutritionFood): string | null {
+    try {
+      const url = new URL(food.source_url || '');
+      return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
+    } catch { return null; }
+  }
+
+  private setNutritionCandidates(result: NutritionResolveResult): void {
+    this.nutritionResults = result.candidates.filter((food) => !food.catalog_only);
+    const sourceIds = new Set(this.nutritionResults.flatMap((food) => [food.source_id, food.source_code].filter(Boolean)));
+    const staged = [...(result.catalogCandidates || []), ...result.candidates.filter((food) => food.catalog_only)];
+    this.nutritionCatalogResults = [...new Map(staged
+      .filter((food) => !sourceIds.has(food.source_id || food.source_code || food.id))
+      .map((food) => [food.source_id || food.source_code || food.id, food])).values()];
+  }
+
+  private nutritionRequestCurrent(generation: number, name: string, token: string | null): boolean {
+    return generation === this.nutritionGeneration && this.dialogOpen
+      && this.form.name.trim() === name && this.inventory.getToken() === token;
+  }
+
+  private applySelectedNutrition(food: NutritionFood, outcomeId: string, token: string | null): void {
+    if (food.catalog_only) throw new Error('Hồ sơ nguồn chưa thể liên kết. Bạn vẫn có thể lưu không liên kết.');
+    this.form = { ...this.form, food_id: food.id, food_description: food.description };
+    this.selectedNutrition = food;
+    this.confirmedNutritionOutcomeId = outcomeId;
+    this.nutritionSelectionToken = token;
+    this.nutritionLinkMode = 'selected';
+    this.nutritionResults = [];
   }
 
   async searchNutrition(): Promise<void> {
     const name = this.form.name.trim();
-    if (name.length < 2 || this.searchingNutrition) {
+    if (this.searchingNutrition || this.saving) return;
+    if (name.length < 2) {
       this.nutritionError = 'Nhập ít nhất 2 ký tự để tra cứu dữ liệu dinh dưỡng.';
       return;
     }
+    this.form = { ...this.form, food_id: null, food_description: null };
+    this.resetNutrition();
+    const generation = this.nutritionGeneration;
+    const token = this.inventory.getToken();
+    this.nutritionLookupToken = token;
+    this.nutritionLookupName = name;
     this.searchingNutrition = true;
-    this.nutritionError = '';
-    this.nutritionResults = [];
     try {
-      const result = await this.inventory.resolveNutrition({ query: name, allow_external: false });
+      const result = await this.inventory.resolveNutrition({ query: name, food_state: this.nutritionFoodState.trim() || undefined, allow_external: false });
+      if (!this.nutritionRequestCurrent(generation, name, token)) return;
       this.nutritionOutcomeId = result.outcomeId;
-      if (result.status === 'auto_match' && result.candidates[0]) {
-        const selected = await this.inventory.confirmNutrition(result.outcomeId, result.candidates[0].id);
-        this.form = { ...this.form, food_id: selected.id, food_description: selected.description };
-      } else if (result.status === 'needs_confirmation' && result.candidates.length) {
-        this.nutritionResults = result.candidates;
-      } else if (result.status === 'needs_confirmation') {
-        this.nutritionError = 'Có nhiều hồ sơ trùng nhưng chưa đủ dữ liệu để chọn. Bạn vẫn có thể lưu kho mà không đối chiếu.';
-      } else {
-        this.nutritionError = 'Chưa tìm thấy thực phẩm phù hợp. Bạn vẫn có thể lưu kho mà không đối chiếu.';
+      this.setNutritionCandidates(result);
+      const candidate = this.nutritionResults[0];
+      if (result.status === 'auto_match' && this.nutritionResults.length === 1 && !this.nutritionNeedsReview(candidate)) {
+        const selected = await this.inventory.confirmNutrition(result.outcomeId, candidate.id);
+        if (!this.nutritionRequestCurrent(generation, name, token)) return;
+        this.applySelectedNutrition(selected, result.outcomeId, token);
+      } else if (!this.nutritionResults.length && !this.nutritionCatalogResults.length) {
+        this.nutritionError = result.status === 'needs_confirmation'
+          ? 'Chưa đủ dữ liệu để chọn hồ sơ. Bạn vẫn có thể lưu kho không liên kết dinh dưỡng.'
+          : 'Chưa tìm thấy thực phẩm phù hợp. Bạn vẫn có thể lưu kho không liên kết dinh dưỡng.';
       }
     } catch (error) {
-      this.nutritionError = this.errorMessage(error);
+      if (this.nutritionRequestCurrent(generation, name, token)) this.nutritionError = this.errorMessage(error);
     } finally {
-      this.searchingNutrition = false;
+      if (generation === this.nutritionGeneration) this.searchingNutrition = false;
       this.changeDetector.markForCheck();
     }
   }
 
   async selectNutrition(food: NutritionFood): Promise<void> {
-    if (this.searchingNutrition) return;
+    if (food.catalog_only || this.searchingNutrition || this.saving || !this.nutritionOutcomeId
+      || !this.nutritionResults.some((candidate) => candidate.id === food.id)) return;
+    if (!this.dialogOpen || this.nutritionLookupToken !== this.inventory.getToken() || this.nutritionLookupName !== this.form.name.trim()) {
+      this.nutritionError = 'Thông tin tra cứu đã thay đổi. Vui lòng tra cứu lại.';
+      return;
+    }
+    const generation = ++this.nutritionGeneration;
+    const token = this.inventory.getToken();
+    const name = this.form.name.trim();
+    const outcomeId = this.nutritionOutcomeId;
     this.searchingNutrition = true;
     this.nutritionError = '';
     try {
-      if (this.nutritionOutcomeId) {
-        const selected = await this.inventory.confirmNutrition(this.nutritionOutcomeId, food.id);
-        this.form = { ...this.form, food_id: selected.id, food_description: selected.description };
-      }
-      this.nutritionResults = [];
-      this.nutritionOutcomeId = '';
+      const selected = await this.inventory.confirmNutrition(outcomeId, food.id);
+      if (!this.nutritionRequestCurrent(generation, name, token)) return;
+      this.applySelectedNutrition(selected, outcomeId, token);
     } catch (error) {
-      this.nutritionError = this.errorMessage(error);
+      if (this.nutritionRequestCurrent(generation, name, token)) this.nutritionError = this.errorMessage(error);
     } finally {
-      this.searchingNutrition = false;
+      if (generation === this.nutritionGeneration) this.searchingNutrition = false;
       this.changeDetector.markForCheck();
     }
   }
@@ -577,27 +721,37 @@ export class InventoryComponent {
   }
 
   private async resolveBarcode(barcode: string): Promise<void> {
+    if (this.saving || !this.dialogOpen) return;
+    this.form = { ...this.form, food_id: null, food_description: null };
+    this.resetNutrition();
+    const generation = this.nutritionGeneration;
+    const token = this.inventory.getToken();
+    const name = this.form.name.trim();
+    this.nutritionLookupToken = token;
+    this.nutritionLookupName = name;
     this.searchingNutrition = true;
     this.nutritionError = '';
     this.nutritionResults = [];
     try {
       const result = await this.inventory.resolveNutrition({ barcode, query: this.form.name.trim() || undefined, allow_external: false });
+      if (!this.nutritionRequestCurrent(generation, name, token)) return;
       this.nutritionOutcomeId = result.outcomeId;
-      if (result.status === 'auto_match' && result.candidates[0]) {
-        const selected = await this.inventory.confirmNutrition(result.outcomeId, result.candidates[0].id);
-        this.form = { ...this.form, food_id: selected.id, food_description: selected.description, name: this.form.name.trim() || selected.description };
+      this.setNutritionCandidates(result);
+      if (result.status === 'auto_match' && this.nutritionResults.length === 1 && !this.nutritionNeedsReview(this.nutritionResults[0])) {
+        const selected = await this.inventory.confirmNutrition(result.outcomeId, this.nutritionResults[0].id);
+        if (!this.nutritionRequestCurrent(generation, name, token)) return;
+        this.applySelectedNutrition(selected, result.outcomeId, token);
         this.barcodeMessage = `Đã đối chiếu mã vạch với: ${selected.description}. Vui lòng xác nhận trước khi lưu.`;
-      } else if (result.status === 'needs_confirmation' && result.candidates.length) {
-        this.nutritionResults = result.candidates;
+      } else if (this.nutritionResults.length) {
         this.barcodeMessage = 'Mã vạch khớp nhiều hồ sơ. Hãy chọn một hồ sơ bên dưới để xác nhận.';
       } else {
         this.nutritionResults = [];
         this.barcodeMessage = 'Mã chưa có trong catalog local, hãy tra cứu theo tên';
       }
     } catch (error) {
-      this.nutritionError = this.errorMessage(error);
+      if (this.nutritionRequestCurrent(generation, name, token)) this.nutritionError = this.errorMessage(error);
     } finally {
-      this.searchingNutrition = false;
+      if (generation === this.nutritionGeneration) this.searchingNutrition = false;
       this.changeDetector.markForCheck();
     }
   }
