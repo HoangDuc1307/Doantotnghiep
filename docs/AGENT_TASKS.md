@@ -4,6 +4,12 @@ Tệp này là **nguồn trạng thái** cho chế độ “chạy tiếp”. `P
 
 ## Trạng thái chung
 
+### Đồng bộ Git phục vụ báo cáo — 2026-12-24
+
+- Người dùng yêu cầu đẩy Git. Mã ứng dụng/test/tài liệu đã commit `7a60d94`; các skill chưa theo dõi giữ local. Bàn giao NORM-V2 bên dưới vẫn là nguồn kết quả nghiệp vụ; dòng “chưa commit” ở lịch sử đã được thay thế bởi mốc này.
+- Lượt đóng gói: backend 111 pass + 3 skip DB; frontend 54 pass; staged diff check đạt. Chuẩn bị push origin/main thông thường sau fetch xác nhận remote không có commit mới cần hợp nhất; kết quả push được xác minh bằng remote HEAD.
+- Khi sửa báo cáo: phân biệt 164 metadata với hồ sơ có kcal đủ căn cứ; không nâng QR/mic/iPhone thật thành đã kiểm thử. Không còn lock agent.
+
 ### Bàn giao NORM-V2 — 2026-12-24, sau QA/review
 
 - NORM-BACKEND-RESUME, NORM-FRONTEND-RESUME và phần engine/catalog/importer: hoàn tất triển khai trong phạm vi đã duyệt. Lock Boyle/Locke đã giải phóng; không còn agent giữ file. Các mục bên dưới là lịch sử.

@@ -1,5 +1,11 @@
 # Tiến độ đồ án
 
+### 2026-12-24 — Đóng gói mã để đồng bộ Git và sửa báo cáo
+
+- Theo yêu cầu đẩy Git: commit `7a60d94` chứa ứng dụng, test, catalog tham chiếu và tài liệu NORM-V2/offline/hardening. Các thư mục skill chưa theo dõi được giữ local, không gom vào commit.
+- Kiểm tra trước commit trong lượt này: backend 111 pass/0 fail/3 skip DB; frontend 54/54 pass; staged diff check đạt. PostgreSQL thật và browser dùng bằng chứng nghiệm thu NORM-V2 bên dưới, không tuyên bố chạy lại trong lượt đẩy Git.
+- Remote origin/main trước push chậm hơn local 28 commit, không có divergence; chuẩn bị fast-forward thông thường, không force. Báo cáo cần giữ đúng giới hạn: 164 metadata mới chưa phải 164 hồ sơ kcal verified; QR/mic và Safari/iPhone thật chưa nghiệm thu.
+
 ### 2026-12-24 — Chốt triển khai NORM-V2 và kiểm thử
 
 - Hoàn tất phần mã của kế hoạch đã duyệt: chỉ auto-link khi duy nhất, verified, đủ provenance và trạng thái rõ; tên rộng/cắt thịt/sống-chín không bị coi tương đương. Chọn thủ công gắn bằng chứng theo owner + item + tên; mode none giữ nguyên khi sửa số lượng. Legacy link nghi vấn không được dùng tính kcal; không thay UUID hoặc snapshot thực đơn cũ.
